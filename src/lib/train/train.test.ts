@@ -251,3 +251,39 @@ describe("train storage", () => {
     });
   });
 });
+
+describe("share and challenge links", async () => {
+  const share = await import("./share");
+
+  it("accepts only sane challenge scores", () => {
+    expect(share.parseSprintBeat("34")).toBe(34);
+    expect(share.parseSprintBeat("0")).toBeNull();
+    expect(share.parseSprintBeat("9999")).toBeNull();
+    expect(share.parseSprintBeat("<script>")).toBeNull();
+    expect(share.parseMarketBeat("2.5")).toBe(2.5);
+    expect(share.parseMarketBeat("-1")).toBe(-1);
+    expect(share.parseMarketBeat("2.55")).toBeNull();
+    expect(share.parseMode("trader")).toBe("trader");
+    expect(share.parseMode("god")).toBeNull();
+  });
+
+  it("builds challenge links that round-trip through the parsers", () => {
+    const url = new URL(share.sprintChallengeUrl(34, "trader"));
+    expect(share.parseSprintBeat(url.searchParams.get("beat") ?? undefined)).toBe(34);
+    expect(url.searchParams.get("mode")).toBe("trader");
+    const m = new URL(share.marketChallengeUrl(2.4999));
+    expect(share.parseMarketBeat(m.searchParams.get("beat") ?? undefined)).toBe(2.5);
+    expect(share.cardImagePath({ drill: "sprint", beat: 34, mode: "trader" })).toBe("/api/og/train?d=sprint&beat=34&mode=trader");
+  });
+
+  it("never puts the puzzle's answer in a share", () => {
+    for (let n = 1; n <= PUZZLES.length; n++) {
+      const p = puzzleByNumber(n);
+      const text = share.puzzleShareText({ n, tries: 2, hinted: false, streak: 3 });
+      expect(text).toContain(`#${n}`);
+      expect(text).not.toContain(p.answerText);
+      expect(text).not.toContain(p.title);
+    }
+    expect(share.puzzleShareText({ n: 1, tries: 1, hinted: true, streak: 1 })).toBe("StrikeLab Daily #1 · Expected value\nSolved first try, with a hint");
+  });
+});

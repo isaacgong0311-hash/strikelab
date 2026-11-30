@@ -3,13 +3,15 @@ import { ActionLink } from "@/components/ui/Action";
 import { MarketTeaser, PuzzleTeaser, SprintTeaser } from "@/components/train/Teasers";
 import styles from "@/components/train/train.module.css";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/seo";
+import { trainMetadata } from "@/lib/train/share";
 import { PUZZLES } from "@/lib/train/puzzles";
 import { MARKET_ROUNDS } from "@/lib/train/market";
 import { PLANNED_SEASON } from "@/lib/seasons/planned";
 import { DrillBest, TrainStatus } from "./TrainStatus";
 
-export const metadata = pageMetadata({
+export const metadata = trainMetadata({
+  card: { drill: "hub" },
   path: "/train",
   title: "Train: daily quant drills",
   description:

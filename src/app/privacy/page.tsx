@@ -104,7 +104,12 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
       <>
         We use Vercel Web Analytics (cookie-free page views and usage events, including starting-point check starts, completions, lesson clicks and opens. Those check events include only an event type and an optional curriculum destination, without answers, scores, names or account IDs) and Sentry for error
         monitoring, which can capture a stack trace and the page you were on
-        when something breaks, so we can fix it.
+        when something breaks, so we can fix it. To count how many people use
+        StrikeLab each day and how many come back, your browser also makes a
+        random ID for itself and tells us, at most once a day per kind, that it
+        was used (a visit, a lesson, a drill). That record has no name, account,
+        email or IP address, and nothing is sent if your browser sends Global
+        Privacy Control or Do Not Track.
       </>
     ),
   },
@@ -169,7 +174,7 @@ export default function PrivacyPage() {
         Privacy Policy
       </h1>
       <p className="text-sm mb-12" style={{ color: "var(--ink-3)" }}>
-        Last updated October 2026. See also our{" "}
+        Last updated November 2026. See also our{" "}
         <Link href="/terms" className="underline underline-offset-2" style={{ color: "var(--grass)" }}>
           Terms of Service
         </Link>

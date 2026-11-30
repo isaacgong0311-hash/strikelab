@@ -60,3 +60,22 @@ export async function copyText(text: string): Promise<boolean> {
     return false;
   }
 }
+
+/**
+ * Opens the phone's share sheet when there is one (iMessage, Discord,
+ * Instagram), else copies the text and link. Cancelling the sheet isn't an
+ * error.
+ */
+export async function shareLink(text: string, url: string): Promise<"shared" | "copied" | "failed"> {
+  const nav = typeof navigator === "undefined" ? null : navigator;
+  const coarse = typeof window !== "undefined" && window.matchMedia?.("(pointer: coarse)").matches;
+  if (nav && typeof nav.share === "function" && coarse) {
+    try {
+      await nav.share({ text, url });
+      return "shared";
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") return "failed";
+    }
+  }
+  return (await copyText(`${text}\n${url}`)) ? "copied" : "failed";
+}

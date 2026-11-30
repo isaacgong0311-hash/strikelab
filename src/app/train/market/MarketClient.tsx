@@ -4,10 +4,9 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/Action";
 import DiceFace from "@/components/train/DiceFace";
-import { copyText, useTrain } from "@/components/train/useTrain";
+import { shareLink, useTrain } from "@/components/train/useTrain";
 import styles from "@/components/train/train.module.css";
 import { trackTrainFinish } from "@/lib/analytics";
-import { SITE_URL } from "@/lib/site";
 import {
   DICE,
   MARKET_ROUNDS,
@@ -28,6 +27,7 @@ import {
   type Quote,
 } from "@/lib/train/market";
 import { freshSeed, seededRandom, type Rand } from "@/lib/train/rng";
+import { marketChallengeUrl, marketShareText } from "@/lib/train/share";
 
 type Phase = "intro" | "quoting" | "filled" | "settled" | "done";
 
@@ -88,7 +88,7 @@ function takeaway(rounds: RoundRecord[]): string {
   return "Good market making: centred quotes, sensible width. Your P&L swings with the dice, but your edge is what you'd earn on average, and that's the number traders care about.";
 }
 
-export default function MarketClient() {
+export default function MarketClient({ challenge = null }: { challenge?: { beat: number } | null }) {
   const { state, hydrated, recordDrill } = useTrain();
   const [phase, setPhase] = useState<Phase>("intro");
   const [round, setRound] = useState(0);
@@ -101,14 +101,14 @@ export default function MarketClient() {
   const [error, setError] = useState<string | null>(null);
   const [showFair, setShowFair] = useState(false);
   const [newBest, setNewBest] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [shared, setShared] = useState<"shared" | "copied" | "failed" | null>(null);
   const randRef = useRef<Rand | null>(null);
 
   const startGame = () => {
     randRef.current = seededRandom(freshSeed());
     setHistory([]);
     setNewBest(false);
-    setCopied(false);
+    setShared(null);
     startRound(0);
   };
 
@@ -170,6 +170,11 @@ export default function MarketClient() {
   if (phase === "intro") {
     return (
       <div>
+        {challenge && (
+          <p className={styles.challenge} role="note">
+            <strong>A friend made {signed(challenge.beat)} edge</strong> over {MARKET_ROUNDS} rounds. Make a better market.
+          </p>
+        )}
         <ul className={styles.rules}>
           <li>Three dice are rolled and hidden. The contract settles at their <strong>sum</strong>, somewhere from 3 to 18.</li>
           <li>You quote a <strong>bid</strong> (where you buy) and an <strong>ask</strong> (where you sell), at most {MAX_WIDTH} apart, in steps of 0.5.</li>
@@ -190,11 +195,20 @@ export default function MarketClient() {
   }
 
   if (phase === "done") {
-    const share = `StrikeLab dice market: ${signed(Math.round(totalEdge * 10) / 10)} edge over ${MARKET_ROUNDS} rounds. Make a better market: ${SITE_URL}/train/market`;
+    const finalEdge = Math.round(totalEdge * 10) / 10;
     return (
       <div className={`${styles.panel} ${styles.result}`} role="status">
         <p className={styles.drillMeta}>{MARKET_ROUNDS} rounds, {MARKET_ROUNDS * DICE} quotes</p>
-        <p className={styles.bigScore}><strong className={totalEdge >= 0 ? styles.pos : styles.neg}>{signed(Math.round(totalEdge * 10) / 10)}</strong><span>edge</span></p>
+        <p className={styles.bigScore}><strong className={finalEdge >= 0 ? styles.pos : styles.neg}>{signed(finalEdge)}</strong><span>edge</span></p>
+        {challenge && (
+          <p className={`${styles.versus} ${finalEdge > challenge.beat ? styles.versusWon : ""}`}>
+            {finalEdge > challenge.beat
+              ? `You beat your friend's ${signed(challenge.beat)} edge.`
+              : finalEdge === challenge.beat
+                ? `Tied with your friend at ${signed(challenge.beat)}.`
+                : `Your friend's ${signed(challenge.beat)} edge still stands. Another game?`}
+          </p>
+        )}
         {newBest ? (
           <p className={styles.newBest}>New personal best</p>
         ) : best !== undefined ? (
@@ -208,8 +222,10 @@ export default function MarketClient() {
         <p className={styles.takeaway}>{takeaway(history)}</p>
         <div className={styles.actions}>
           <Button onClick={startGame}>Play again</Button>
-          <Button variant="ghost" onClick={async () => setCopied(await copyText(share))}>Copy my score</Button>
-          {copied && <span className={styles.copied} role="status">Copied</span>}
+          <Button variant="secondary" onClick={async () => setShared(await shareLink(marketShareText(finalEdge), marketChallengeUrl(finalEdge)))}>
+            Challenge a friend
+          </Button>
+          {shared === "copied" && <span className={styles.copied} role="status">Challenge link copied</span>}
         </div>
       </div>
     );
