@@ -63,6 +63,13 @@ export function trackVisualizerInteraction(param: "S" | "K" | "T" | "r" | "sigma
   track("visualizer_interaction", { param });
 }
 
+// ─── Train (daily drills) ─────────────────────────────────────────────────────
+
+/** A drill finished: a sprint, a market game, or a puzzle solved. */
+export function trackTrainFinish(drill: string, score: number) {
+  track("train_finish", { drill, score, ...getAttribution() });
+}
+
 // ─── Bite-sized sessions ──────────────────────────────────────────────────────
 
 /** Learner opens a session in the session player */

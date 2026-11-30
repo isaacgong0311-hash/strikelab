@@ -3,8 +3,24 @@
    Nothing here is hidden waiting for JavaScript. */
 
 /* ── Hero ───────────────────────────────────────────────────────── */
-.hero { padding: clamp(2.5rem, 5vw, 4rem) 0; border-bottom: 1px solid var(--sl-border); }
-.heroGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.hero { padding: clamp(2.5rem, 5vw, 4rem) 0; }
+.heroGrid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(2rem, 4.5vw, 4rem); align-items: center; }
+/* The copy under the headline lands in two beats on first paint (CSS only,
+   nothing waits on JS). The headline itself is the LCP element, so it is
+   painted at once. */
+.heroLede, .ctaRow { animation: heroIn 600ms var(--sl-ease) both; animation-delay: 60ms; }
+.ctaRow { animation-delay: 140ms; }
+@keyframes heroIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+:global(:root[data-motion="reduce"]) .heroLede,
+:global(:root[data-motion="reduce"]) .ctaRow { animation: none; }
+
+/* ── The numbers strip ──────────────────────────────────────────── */
+.stats { border-block: 1px solid var(--sl-border); background: var(--sl-surface); }
+.statsRow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 auto; }
+.statsRow > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.25rem; padding: 1.25rem 1.25rem 1.25rem 0; }
+.statsRow > div + div { padding-left: 1.25rem; border-left: 1px solid var(--sl-border); }
+.statsRow dt { color: var(--sl-text-muted); font-size: 0.875rem; line-height: 1.4; }
+.statsRow dd { margin: 0; font: 600 clamp(1.75rem, 3.4vw, 2.5rem)/1 var(--sl-font-code); font-variant-numeric: tabular-nums; letter-spacing: -0.04em; }
 .heroCopy { min-width: 0; }
 .status { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 1.25rem; color: var(--sl-text-subtle); font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .dot { width: 6px; height: 6px; flex-shrink: 0; border-radius: var(--sl-radius-pill); background: var(--sl-brand); }
@@ -51,12 +67,27 @@
 .clubActions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
 .trust { margin: 1.75rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--sl-border); color: var(--sl-text-subtle); font-size: 0.875rem; line-height: 1.6; }
 
+/* Section header with a link on the right. */
+.sectionHead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 0.5rem 2rem; margin-bottom: 1.5rem; }
+.sectionHead .body { max-width: 38rem; }
+.sectionTight { padding-top: 0; }
+
+/* Market Lab: copy left, the live model right. */
+.labGrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
+.labCopy { min-width: 0; }
+.checks { list-style: none; margin: 1.25rem 0 0.75rem; padding: 0; display: grid; gap: 0.625rem; }
+.checks li { position: relative; padding-left: 1.75rem; color: var(--sl-text); line-height: 1.5; }
+.checks li::before { content: ""; position: absolute; left: 0; top: 0.3em; width: 1rem; height: 1rem; border-radius: var(--sl-radius-sm); background: var(--sl-brand-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230d5c2e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5'/%3E%3C/svg%3E") center / 0.875rem no-repeat; }
+
 .close { padding-block: clamp(2.5rem, 5vw, 3.5rem); }
 .closeRow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; }
 .closeActions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 @media (max-width: 860px) {
-  .heroGrid, .practice { grid-template-columns: minmax(0, 1fr); }
+  .heroGrid, .practice, .labGrid { grid-template-columns: minmax(0, 1fr); }
+  .statsRow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .statsRow > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .statsRow > div:nth-child(n + 3) { border-top: 1px solid var(--sl-border); }
   .loop { grid-template-columns: minmax(0, 1fr); }
   .step, .step + .step { padding: 1.25rem 0 0.25rem; border-left: 0; }
   .step + .step { border-top: 1px solid var(--sl-border); }
