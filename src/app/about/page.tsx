@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
   path: "/about",
   title: "About",
   description:
-    "Why a high school freshman and AIME qualifier built a quant finance platform for high schoolers — and how StrikeLab has grown since the first commit.",
+    "Why two high school freshmen — an AIME qualifier and a USAJMO qualifier — built a quant finance platform for high schoolers, and how StrikeLab has grown since the first commit.",
 });
 
 // The Season 1 row's state follows the calendar instead of going stale.
@@ -25,9 +25,20 @@ const FOUNDER_JSON_LD = {
   "@type": "Person",
   name: "Isaac Gong",
   jobTitle: "Founder",
-  description: "High school freshman and AIME qualifier; founder and sole developer of StrikeLab.",
+  description: "High school freshman and AIME qualifier; co-founder of StrikeLab.",
   url: "https://strikelab.dev/about",
   sameAs: ["https://github.com/isaacgong0311-hash"],
+  worksFor: { "@id": "https://strikelab.dev/#organization" },
+};
+
+const COFOUNDER_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Reyansh Gupta",
+  jobTitle: "Founder",
+  description: "High school freshman and USAJMO qualifier; co-founder of StrikeLab.",
+  url: "https://strikelab.dev/about",
+  sameAs: ["https://github.com/reyanshgup"],
   worksFor: { "@id": "https://strikelab.dev/#organization" },
 };
 
@@ -93,14 +104,15 @@ export default function AboutPage() {
     <div className={styles.page}>
       <JsonLd data={breadcrumbJsonLd([{ name: "About", path: "/about" }])} />
       <JsonLd data={FOUNDER_JSON_LD} />
+      <JsonLd data={COFOUNDER_JSON_LD} />
       <Breadcrumbs trail={[{ name: "About", path: "/about" }]} />
 
       <header className={styles.header}>
-        <h1 className={styles.title}>Built by a high schooler<br />for high schoolers.</h1>
+        <h1 className={styles.title}>Built by high schoolers<br />for high schoolers.</h1>
         <p className={styles.lede}>
           StrikeLab started as a personal pricing engine — a way to actually understand
           what Black-Scholes does, not just stare at it on a textbook page. The platform
-          you&rsquo;re looking at is the version I wish I&rsquo;d had a year ago.
+          you&rsquo;re looking at is the version we wish we&rsquo;d had a year ago.
         </p>
       </header>
 
