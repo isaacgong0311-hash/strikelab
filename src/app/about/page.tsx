@@ -131,6 +131,31 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className={styles.founder} aria-labelledby="about-founder-reyansh">
+        <div className={styles.nameplate}>
+          <p className={styles.role}>Founder</p>
+          <h2 id="about-founder-reyansh" className={styles.name}>Reyansh<br />Gupta</h2>
+          <dl className={styles.facts}>
+            <div><dt>School</dt><dd>High-school freshman</dd></div>
+            <div><dt>Math</dt><dd>USAJMO qualifier</dd></div>
+            <div><dt>Writes</dt><dd>C++, Python, R, SQL</dd></div>
+          </dl>
+        </div>
+        <div className={styles.story}>
+          <p>
+            Olympiad math taught me to care about proofs, not just answers. Qualifying for
+            USAJMO meant learning to sit with a hard problem until I could explain exactly why
+            something is true. When I first saw an options pricing model, I wanted to understand
+            it the same way.
+          </p>
+          <p>
+            That&rsquo;s what I bring to StrikeLab: taking the math seriously and making sure every
+            lesson earns its rigor. If you like competition math and wonder where it leads,
+            I&rsquo;m building this for you too.
+          </p>
+        </div>
+      </section>
+
       <section className={styles.section} aria-labelledby="about-mission">
         <h2 id="about-mission" className={styles.h2}>Quant finance shouldn&rsquo;t require the right zip code.</h2>
         <p className={styles.body}>
