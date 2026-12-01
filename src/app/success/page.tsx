@@ -87,7 +87,7 @@ function SuccessContent() {
             <p className={styles.text}>Your 7-day free trial has started. You now have access to:</p>
             <ul className={styles.list}>
               {[
-                "Weekly office hours with the founder",
+                "Weekly office hours with the founders",
                 "Priority email support",
               ].map((item) => (
                 <li key={item}><Check />{item}</li>
