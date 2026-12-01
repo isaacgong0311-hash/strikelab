@@ -95,7 +95,7 @@ export const FAQ_GROUPS: FAQGroup[] = [
       },
       {
         q: "Who built this?",
-        a: "Isaac Gong, a high school freshman and AIME qualifier. See /about for the full story and why this project exists.",
+        a: "Isaac Gong and Reyansh Gupta, two high school freshmen (an AIME qualifier and a USAJMO qualifier). See /about for the full story and why this project exists.",
       },
     ],
   },
