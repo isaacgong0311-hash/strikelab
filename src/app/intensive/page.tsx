@@ -31,7 +31,7 @@ export default function IntensivePage() {
           <ul className={styles.checks} style={{ maxWidth: "44rem" }}>
             <li><strong>$349</strong> for the six weeks. Nothing is charged now: we take payment only once a cohort has enough students.</li>
             <li>Starts in January 2027. Exact dates are set when the cohort fills.</li>
-            <li>Led by StrikeLab&apos;s founder with a paid college mentor. The reviewer team and exact dates will be confirmed before enrollment.</li>
+            <li>Led by StrikeLab&apos;s founders with a paid college mentor. The reviewer team and exact dates will be confirmed before enrollment.</li>
             <li>Built on StrikeLab&apos;s free lessons, so you can see the material first at <a className={styles.textLink} href="/lessons">strikelab.dev/lessons</a>.</li>
             <li>Students need a laptop or Chromebook and about 3 hours a week.</li>
           </ul>
@@ -53,7 +53,7 @@ export default function IntensivePage() {
             </div>
             <div className={styles.card}>
               <h3 className={styles.h3}>Get feedback and revise</h3>
-              <p className={styles.body}>The founder and college mentor review the work. Students use that feedback to improve the code and explanation.</p>
+              <p className={styles.body}>The founders and college mentor review the work. Students use that feedback to improve the code and explanation.</p>
             </div>
           </div>
         </div>
@@ -64,7 +64,7 @@ export default function IntensivePage() {
           <h2 id="intensive-defense" className={styles.h2}>The capstone defense</h2>
           <p className={styles.lede}>At the end, each student gets 10 minutes to explain the question they chose, walk through their code and results, and answer questions about assumptions and limits.</p>
           <ul className={styles.checks} style={{ maxWidth: "44rem" }}>
-            <li>The founder and college mentor review the capstone and the student&apos;s explanation.</li>
+            <li>The founders and college mentor review the capstone and the student&apos;s explanation.</li>
             <li>A parent or guardian consents before any live call with a minor.</li>
             <li>The call is never private one-on-one: two adults are present, or it is recorded with parent or guardian consent.</li>
           </ul>
