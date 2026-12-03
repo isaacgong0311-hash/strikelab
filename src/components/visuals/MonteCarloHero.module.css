@@ -1,0 +1,83 @@
+/* The homepage Monte Carlo card. Flat panel, hairlines, mono for numbers.
+   Out-of-the-money paths are ink at low opacity; in-the-money paths and the
+   bars above the strike carry the one accent. Paths draw in once (pathLength
+   normalised to 1), the histogram fills after, and the readout lands last.
+   Under reduced motion everything is simply drawn. */
+.card { min-width: 0; margin: 0; padding: clamp(1rem, 2.6vw, 1.375rem); color: var(--sl-text); background: var(--sl-surface); border: 1px solid var(--sl-border); border-radius: var(--sl-radius-lg); box-shadow: var(--sl-shadow-2); }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--sl-border); color: var(--sl-text-subtle); font-size: 0.8125rem; }
+.app { color: var(--sl-text); font-weight: 700; }
+.params { font-family: var(--sl-font-code); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+
+.chart { display: block; width: 100%; height: auto; margin-top: 0.5rem; overflow: visible; }
+.grid { stroke: var(--sl-border); stroke-width: 1; }
+.tick { fill: var(--sl-text-subtle); font: 500 11px var(--sl-font-code); font-variant-numeric: tabular-nums; }
+.strike { stroke: var(--sl-text); stroke-width: 1.25; stroke-dasharray: 5 4; opacity: 0.7; }
+.strikeLabel { fill: var(--sl-text); font: 600 11px var(--sl-font-code); paint-order: stroke; stroke: var(--sl-surface); stroke-width: 4px; stroke-linejoin: round; }
+.spot { fill: var(--sl-text); }
+
+.path {
+  fill: none;
+  stroke-width: 1.35;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: draw 1.7s var(--sl-ease) both;
+  animation-delay: calc(var(--i) * 26ms);
+}
+.otm { stroke: var(--sl-text-subtle); opacity: 0.28; }
+.itm { stroke: var(--sl-brand); opacity: 0.62; }
+
+.bar {
+  fill: var(--sl-border-strong);
+  opacity: 0.55;
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: grow 650ms var(--sl-ease) both;
+  animation-delay: calc(1250ms + var(--i) * 22ms);
+}
+.barItm { fill: var(--sl-brand); opacity: 0.7; }
+
+.readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0.75rem; border-top: 1px solid var(--sl-border); }
+.readout > div { display: flex; flex-direction: column; gap: 0.125rem; padding: 0.75rem 0.75rem 0 0; animation: land 500ms var(--sl-ease) both; }
+.readout > div + div { padding-left: 0.875rem; border-left: 1px solid var(--sl-border); }
+.readout > div:nth-child(1) { animation-delay: 1500ms; }
+.readout > div:nth-child(2) { animation-delay: 1620ms; }
+.readout > div:nth-child(3) { animation-delay: 1740ms; }
+.label { color: var(--sl-text-subtle); font-size: 0.75rem; font-weight: 600; }
+.value { font: 600 1.5rem/1.15 var(--sl-font-code); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.bs { color: var(--sl-brand-strong); }
+.sub { color: var(--sl-text-subtle); font-size: 0.75rem; }
+
+.bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin-top: 0.875rem; padding-top: 0.75rem; border-top: 1px solid var(--sl-border); }
+.bottom > span:first-child { max-width: 21rem; color: var(--sl-text-muted); font-size: 0.8125rem; line-height: 1.5; }
+.actions { display: inline-flex; align-items: center; gap: 1rem; }
+.rerun {
+  min-height: 2.25rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--sl-border-strong);
+  border-radius: var(--sl-radius-md);
+  background: var(--sl-surface);
+  color: var(--sl-text);
+  font: 700 0.875rem/1 var(--sl-font-body);
+  cursor: pointer;
+  transition: background var(--sl-motion-fast) var(--sl-ease);
+}
+.rerun:hover { background: var(--sl-surface-raised); }
+.link { display: inline-flex; align-items: center; min-height: var(--sl-tap); color: var(--sl-brand-strong); font-size: 0.875rem; font-weight: 700; text-decoration: none; }
+.link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.card :is(a, button):focus-visible { outline: 3px solid var(--sl-focus); outline-offset: 3px; }
+
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes land { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+:global(:root[data-motion="reduce"]) .card * { animation: none !important; }
+
+@media (max-width: 30rem) {
+  /* The chart scales to about half size on a phone; keep the labels legible. */
+  .tick, .strikeLabel { font-size: 18px; }
+  .readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .readout > div:nth-child(3) { grid-column: 1 / -1; padding-left: 0; border-left: 0; border-top: 1px solid var(--sl-border); margin-top: 0.75rem; }
+  .value { font-size: 1.25rem; }
+}

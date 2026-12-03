@@ -1,0 +1,122 @@
+---
+title: "Expected Value: The One Idea Behind Every Trade"
+description: "Expected value explained for students: what it is, why linearity makes hard problems easy, how it decides when to stop, and why every option price is an expected value in disguise."
+date: "2026-11-29"
+author: "StrikeLab"
+tags: ["probability", "trading"]
+targetKeyword: "expected value explained"
+relatedLesson: "12"
+---
+
+If you only learn one idea before you start thinking about markets, make it
+expected value. Pricing a bet, deciding whether to keep going, valuing an
+option, sizing a position: underneath, each of these is the same question.
+What is this worth on average?
+
+## The definition
+
+The expected value of a random outcome is the probability-weighted average of
+everything that can happen:
+
+```
+E[X] = Σ p(x) · x
+```
+
+Roll a fair die. Each face comes up with probability 1/6, so
+
+```
+E[die] = (1 + 2 + 3 + 4 + 5 + 6) / 6 = 3.5
+```
+
+Notice that you can never actually roll a 3.5. Expected value isn't a
+prediction of the next outcome. It's what the average settles down to if you
+repeat the thing many times, and that makes it the right number to use for a
+*price*: a fair price for a bet is one where neither side wins on average.
+
+## Linearity: the shortcut that solves hard problems
+
+The most useful property of expected value is that it adds up:
+
+```
+E[X + Y] = E[X] + E[Y]
+```
+
+This holds **even when X and Y depend on each other**, which is what makes it
+so powerful. Here's a classic. Shuffle a deck and turn cards over until the
+first ace. How many cards come before it, on average?
+
+Tracking the whole shuffle is a mess. Instead, look at one non-ace card,
+say the 7 of clubs, together with the four aces. All five orderings of those
+five cards are equally likely, so the 7 of clubs comes before every ace with
+probability 1/5. There are 48 non-aces, each contributing 1/5 to the count:
+
+```
+E[cards before the first ace] = 48 × 1/5 = 9.6
+```
+
+No conditional probabilities, no casework. Break the quantity into small
+pieces, find the expected value of each piece, and add.
+
+## Expected value decides when to stop
+
+Here's a game. Roll a die and win that many dollars, or throw the roll away
+and roll once more, keeping the second result. When should you roll again?
+
+Compare what you have with what continuing is worth. A fresh roll is worth
+3.5 on average, so keep anything above 3.5 and reroll a 1, 2 or 3:
+
+```
+Value = (4 + 5 + 6)/6 + (3/6) × 3.5 = 2.5 + 1.75 = 4.25
+```
+
+Allow a third roll and the same logic runs backwards: with two rolls left the
+game is worth 4.25, so on your first roll you keep only a 5 or 6. "Keep it if
+it beats the expected value of continuing" is the rule behind every optimal
+stopping problem, from this dice game to deciding when to exercise an American
+option.
+
+## Prices are expected values
+
+In a classic market-making game, you quote prices on the sum of three hidden
+dice, which is worth 3 × 3.5 = 10.5 on average. When one die is shown, the price moves:
+if it's a 6, the sum is now worth 6 + 3.5 + 3.5 = 13. A good market maker
+re-centres their quote on the new expected value every time information
+arrives. (You can try exactly this in StrikeLab's
+[dice market game](/train/market).)
+
+Options work the same way, with one twist. An option's fair value is its
+**expected payoff, discounted to today**, where the expectation is taken in
+the risk-neutral world from Black-Scholes:
+
+```
+Call value = e^(−rT) · E[ max(S_T − K, 0) ]
+```
+
+Black-Scholes evaluates that expectation with a formula. Monte Carlo
+simulation evaluates it by brute force: simulate thousands of possible stock
+prices, average the payoffs, discount. Same expected value, two ways to
+compute it.
+
+## Expected value isn't everything
+
+A bet can have positive expected value and still ruin you. Suppose a coin
+lands heads 60% of the time and pays even money. Every bet on heads has
+positive expected value, but if you bet everything each time, one tail wipes
+you out. The question of *how much* to bet is answered by the Kelly criterion,
+which maximises the long-run growth of your money. For an even-money bet it
+says to bet a fraction 2p − 1 of your bankroll: here, 0.2, or 20%.
+
+So the full picture is: expected value tells you *whether* a bet is good, and
+variance tells you *how much* of it you can afford.
+
+## Practise it
+
+Expected value becomes useful once it's automatic, and that takes reps. Two
+ways to get them on StrikeLab:
+
+- The [daily puzzle](/train/puzzle): one probability or expected-value problem
+  a day, with a hint and a worked solution.
+- The [dice market](/train/market): quote three hidden dice and get scored on
+  your edge, which is expected value by another name.
+
+<TryItCTA href="/lesson/12" lessonTitle="Monte Carlo Pricing" />

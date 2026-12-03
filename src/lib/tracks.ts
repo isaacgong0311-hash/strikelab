@@ -42,7 +42,7 @@ export const TRACKS: Track[] = [
     color: "var(--grass)",
     icon: "∂",
     lessons: OPTIONS_LESSONS,
-    contentUpdated: "2026-06-08",
+    contentUpdated: "2026-11-29",
   },
   {
     id: "quant",

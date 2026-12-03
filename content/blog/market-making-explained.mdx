@@ -1,0 +1,110 @@
+---
+title: "How Market Making Works: Spreads, Edge and the Trader Who Knows More"
+description: "Market making explained with three dice: what a bid and an ask are, how a market maker earns the spread, why the trades you get aren't random, and how to quote when someone knows more than you."
+date: "2026-11-29"
+author: "StrikeLab"
+tags: ["markets", "trading"]
+targetKeyword: "how market making works"
+relatedLesson: "inv-2"
+---
+
+Every time you buy a stock, someone sells it to you, and that someone may well
+be a market maker: a trader whose job is to stand ready to buy and sell at the
+same time, all day. The idea is simple to state and surprisingly deep to do
+well, and the cleanest way to see it is with a game anyone can play: three
+dice.
+
+## Bid, ask and spread
+
+Three dice are rolled and hidden. A contract pays the sum of the dice, which
+can be anything from 3 to 18. A market maker quotes two prices:
+
+- the **bid**, the price they will **buy** at,
+- the **ask**, the price they will **sell** at.
+
+Say you quote **10 bid, 11 ask**. The gap between the two, here 1, is the
+**spread**.
+
+Now suppose one customer buys a contract from you at 11 and another sells one
+to you at 10. When the dice are revealed and the contract settles at some sum
+S, you made
+
+```
+(11 − S) + (S − 10) = 1
+```
+
+whatever S turned out to be. The dice cancel. That 1 is the spread, and
+collecting it from people trading on both sides is how a market maker earns a
+living. Notice that you didn't need to predict anything.
+
+## Where to centre the market
+
+Of course, customers don't arrive in neat pairs. If you only sell, you are
+short the contract and exposed to the dice. So the middle of your market
+should sit at your best estimate of what the contract is worth: its expected
+value.
+
+Each unseen die averages 3.5, so before anything is shown:
+
+```
+fair value = 3 × 3.5 = 10.5
+```
+
+A market of 10 bid, 11 ask is centred exactly there. When a die is turned
+over, the fair value moves. If it shows a 5, the sum is now worth
+5 + 3.5 + 3.5 = 12, and a market still sitting at 10 / 11 is badly off.
+
+## The trader who knows more
+
+Here's the part that makes market making hard. Not everyone who trades with
+you is a customer with their own reasons. Some traders know more than you.
+
+Suppose a trader has already seen the first die, and it's a 6. To them, the
+sum is worth 6 + 3.5 + 3.5 = 13. Your ask of 11 looks cheap, so they buy.
+On average you just sold something worth 13 for 11:
+
+```
+expected P&L = 11 − 13 = −2
+```
+
+And if the die had been a 3? Their value would be 10, inside your market, and
+they would simply not trade. **An informed trader only trades when your price
+is wrong.** This is called **adverse selection**, and it means the fills you
+get are not a random sample: a trade is information. When someone hits your
+quote, a good market maker asks what they might know.
+
+## Width is a trade-off
+
+So why not quote very wide, say 7 bid and 14 ask, and never get picked off?
+Because customers won't trade on a market that wide, and customers are where
+the spread comes from. Quoting is a balance:
+
+- **Too tight**: lots of customer flow, but informed traders take more from
+  you than the spread brings in.
+- **Too wide**: safe, but nobody trades with you, so you earn nothing.
+- **Off-centre**: the worst of all. Informed traders pick you off on every
+  quote.
+
+StrikeLab's dice game is built on exactly this trade-off. Customers trade
+more often on tighter markets, one trader in four is informed and has seen one
+more die than you, and the desk caps your market at 3 wide. In that game, a
+market centred on your expected value and about 2 wide earns a small positive
+edge per quote, while a 0.5-wide market loses money on average even when it's
+perfectly centred. Our tests check both.
+
+## P&L versus edge
+
+One last idea that traders care about. Your **P&L** is what you actually made
+once the dice settled, and it swings with luck. Your **edge** is what your
+trades were worth on average at the moment you made them, measured against
+the best information anyone in the trade had. Over a handful of rounds, P&L is
+mostly noise. Edge tells you whether you were quoting well. That's why the
+dice game scores you on edge.
+
+## Try it
+
+The fastest way to understand market making is to be bad at it for ten
+minutes. [Play the dice market](/train/market): three quotes a round, five
+rounds, and a breakdown of who traded with you and what they knew.
+
+<TryItCTA href="/lesson/inv-2" lessonTitle="How Markets Work" />

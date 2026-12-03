@@ -1,0 +1,13 @@
+.art { display: block; width: 132px; height: 60px; flex-shrink: 0; overflow: visible; }
+.axis { stroke: var(--sl-border-strong); stroke-width: 1; }
+.zero { stroke: var(--sl-border); stroke-width: 1; stroke-dasharray: 3 3; }
+.line { fill: none; stroke: var(--sl-brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: draw 1.2s var(--sl-ease) both; }
+.muted { stroke: var(--sl-text-subtle); stroke-width: 1.25; opacity: 0.7; }
+.dot { fill: var(--sl-surface); stroke: var(--sl-brand-strong); stroke-width: 1.5; animation: pop 300ms var(--sl-ease) 1s both; }
+.scatter { fill: var(--sl-text-subtle); opacity: 0.55; animation: fade 400ms var(--sl-ease) both; }
+
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pop { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 0.55; } }
+
+:global(:root[data-motion="reduce"]) .art * { animation: none !important; }
