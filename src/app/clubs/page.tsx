@@ -141,7 +141,7 @@ export default function ClubsPage() {
           <Faq items={FAQS} />
           <div className={clubs.ctas}>
             <ActionLink href="/pilot?src=clubs-cta">Set up your club</ActionLink>
-            <TrackedAnchor href={pilotCallHref("clubs")} event="pilot_call_click" eventProps={{ page: "clubs" }} className={buttonClassName({ variant: "secondary" })}>Talk to the founder</TrackedAnchor>
+            <TrackedAnchor href={pilotCallHref("clubs")} event="pilot_call_click" eventProps={{ page: "clubs" }} className={buttonClassName({ variant: "secondary" })}>Talk to the founders</TrackedAnchor>
           </div>
         </div>
       </section>

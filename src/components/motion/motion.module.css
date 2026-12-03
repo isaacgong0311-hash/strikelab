@@ -1,0 +1,13 @@
+/* Scroll reveal. Content is visible in the server HTML; the Reveal component
+   only hides a block that starts below the fold, then fades it up once it
+   scrolls in. Nothing is hidden without JavaScript, for crawlers, or under
+   reduced motion. */
+.reveal {
+  transition:
+    opacity 560ms var(--sl-ease) var(--reveal-delay, 0ms),
+    transform 560ms var(--sl-ease) var(--reveal-delay, 0ms);
+}
+.reveal[data-reveal="hidden"] { opacity: 0; transform: translateY(14px); }
+
+:global(:root[data-motion="reduce"]) .reveal { transition: none; }
+:global(:root[data-motion="reduce"]) .reveal[data-reveal="hidden"] { opacity: 1; transform: none; }

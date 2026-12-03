@@ -5,6 +5,7 @@
 -- for a server-only table; investigate it rather than adding broad access.
 with expected(table_name) as (
   values
+    ('activity_days'),
     ('ai_usage'),
     ('assignments'),
     ('capstone_access_log'),

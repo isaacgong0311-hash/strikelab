@@ -69,3 +69,7 @@
 
 .notes { margin: 0; padding-left: 1.25rem; list-style: disc; color: var(--sl-text-muted); line-height: var(--sl-leading-body); }
 .notes code { font-size: 0.875em; }
+
+/* Usage and retention section (activity_days). */
+.section { display: flex; flex-direction: column; gap: 0.75rem; }
+.tile dd.small { font-size: 1.25rem; }

@@ -22,12 +22,15 @@ export default function WeeklyChart({
   unit,
   kind,
   points,
+  period = "week",
 }: {
   title: string;
   /** Plural noun for the readout, e.g. "active students". */
   unit: string;
   kind: "columns" | "line";
   points: WeeklyPoint[];
+  /** What each point covers; the key is a week's Monday or a single day. */
+  period?: "week" | "day";
 }) {
   const wrap = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(560);
@@ -54,7 +57,7 @@ export default function WeeklyChart({
   const labels = xLabelIndexes(n, Math.max(2, Math.floor(plotW / 64)));
   const last = n - 1;
 
-  const readout = (i: number) => `Week of ${shortWeek(points[i].week)}: ${points[i].value} ${unit}`;
+  const readout = (i: number) => `${period === "week" ? "Week of " : ""}${shortWeek(points[i].week)}: ${points[i].value} ${unit}`;
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (n === 0) return;
@@ -159,7 +162,7 @@ export default function WeeklyChart({
           >
             <strong>{points[active].value}</strong>
             <span>
-              {unit} · week of {shortWeek(points[active].week)}
+              {unit} · {period === "week" ? "week of " : ""}{shortWeek(points[active].week)}
             </span>
           </div>
         ) : null}

@@ -10,6 +10,7 @@ import styles from "@/components/marketing/marketing.module.css";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { friendlyPythonError } from "@/lib/pythonErrors";
 import { loadPythonRuntime } from "@/lib/pythonRuntime";
+import { logActivity } from "@/lib/activity/client";
 import { secondsLeftAt, serverOffsetMs } from "@/lib/seasons/clock";
 import { draftKey } from "@/lib/seasons/draft";
 import { forgetFunctionProgram } from "@/lib/seasons/practice";
@@ -86,6 +87,7 @@ export default function AttemptClient({ challengeId }: { challengeId: string }) 
   const runChecks = useCallback(
     async (code: string): Promise<ChecksOutcome> => {
       if (!attempt) return { ok: false, text: "" };
+      logActivity("season");
       try {
         const runtime = await loadPythonRuntime();
         // A function the student has since deleted or renamed must not keep passing from an earlier run.

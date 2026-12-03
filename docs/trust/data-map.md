@@ -34,6 +34,7 @@ Enforced in the database with row-level security (RLS): each rule below is a dat
 | Certificates (name, track, date) | `certificates` | Yes | Yes | No | Only someone the student gives the certificate link to |
 | Subscription status (if a paid plan) | `subscriptions` | No card data | Yes | No | No |
 | Request counters for abuse limits | `rate_limits` | No | No | No | No |
+| Anonymous activity days: a random device id made by the browser, the date, and the kind of activity (visit, lesson, drill). No account, name, email or IP; nothing is sent when the browser sends Global Privacy Control or Do Not Track (migration 0027) | `activity_days` | No | No | No | Only the founder, as totals (daily users, retention) |
 | Optional Discord webhook URL | `profiles.discord_webhook_url` | No | Yes | No | No |
 | Leaderboard handle (chosen by the student; never a real name) | `profiles.handle` | Pseudonym | Yes | Yes, on the chapter board | The handle and season score appear on leaderboards |
 | Season challenge attempts (code, explanation, timing, official score) | `season_attempts` | Student work | Yes | No | Only the handle and total score, on leaderboards |

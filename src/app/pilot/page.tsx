@@ -48,7 +48,7 @@ export default function PilotPage() {
           </p>
           <div className={styles.ctaRow}>
             <Link href={SETUP_HREF} className={styles.primary}>Create your club</Link>
-            <TrackedAnchor href={pilotCallHref("pilot")} event="pilot_call_click" eventProps={{ page: "pilot" }} className={styles.secondary}>Talk to the founder first</TrackedAnchor>
+            <TrackedAnchor href={pilotCallHref("pilot")} event="pilot_call_click" eventProps={{ page: "pilot" }} className={styles.secondary}>Talk to the founders first</TrackedAnchor>
           </div>
           <p className={styles.fine}>
             Setup takes a few minutes. Want to look around first? <Link href="/demo" className={styles.textLink}>See the demo</Link>.
@@ -120,7 +120,7 @@ export default function PilotPage() {
                 <li>Season 1 challenges and your club&apos;s handle-only board</li>
                 <li>The optional six-week meeting plan, free for every student</li>
                 <li>A scorecard and CSV of your club&apos;s progress</li>
-                <li>A demo and a way to ask the founder for help</li>
+                <li>A demo and a way to ask the founders for help</li>
               </ul>
             </div>
           </div>
@@ -133,7 +133,7 @@ export default function PilotPage() {
           <Faq items={FAQS} />
           <div className={`${styles.ctaRow}`}>
             <Link href={SETUP_HREF} className={styles.primary}>Create your club</Link>
-            <TrackedAnchor href={pilotCallHref("pilot-faq")} event="pilot_call_click" eventProps={{ page: "pilot-faq" }} className={styles.secondary}>Talk to the founder</TrackedAnchor>
+            <TrackedAnchor href={pilotCallHref("pilot-faq")} event="pilot_call_click" eventProps={{ page: "pilot-faq" }} className={styles.secondary}>Talk to the founders</TrackedAnchor>
           </div>
         </div>
       </section>
