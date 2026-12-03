@@ -145,7 +145,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: "One honest disclaimer",
     body: (
       <>
-        StrikeLab is built and run by one high schooler, not a legal team.
+        StrikeLab is built and run by two high schoolers, not a legal team.
         This page describes what the product actually does, in plain
         language, as accurately as we can — it isn&rsquo;t a substitute for
         professional legal advice. If something here seems off or you have

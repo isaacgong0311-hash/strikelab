@@ -60,7 +60,7 @@ export default function TrustPage() {
           ))}
         </ul>
         <p className={styles.body}>
-          <strong>StrikeLab staff</strong> (the founder) can read the database to run and support the service. The founder records
+          <strong>StrikeLab staff</strong> (the founders) can read the database to run and support the service. The founders record
           verification results after review; support and debugging can also require access. Pilot reports use aggregate numbers only.
         </p>
       </section>

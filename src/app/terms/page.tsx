@@ -88,8 +88,8 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     body: (
       <>
         StrikeLab is provided as-is. We try hard to keep the pricing engine
-        and lessons correct, but this is an educational tool built by one
-        person — verify anything you plan to rely on outside a classroom
+        and lessons correct, but this is an educational tool built by two
+        people — verify anything you plan to rely on outside a classroom
         setting, and don&rsquo;t use the playground&rsquo;s example pricing as
         a stand-in for real market data.
       </>
@@ -116,7 +116,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
         <Link href="/privacy" className="underline underline-offset-2" style={{ color: "var(--grass)" }}>
           privacy policy
         </Link>
-        : this is written by a high schooler describing what the product
+        : this is written by high schoolers describing what the product
         actually does, not a law firm. Questions →{" "}
         <a href="mailto:hello@strikelab.app" className="underline underline-offset-2" style={{ color: "var(--grass)" }}>
           hello@strikelab.app

@@ -1,0 +1,124 @@
+---
+title: "The Sharpe Ratio: Telling Skill From Luck"
+description: "What the Sharpe ratio measures, why it's annualized with √252, and why a single year of returns says almost nothing about a strategy's real Sharpe — with Python."
+date: "2026-11-30"
+author: "Isaac Gong"
+tags: ["quant", "sharpe-ratio"]
+targetKeyword: "sharpe ratio"
+relatedLesson: "inv-5"
+---
+
+Every fund pitch, every backtest, and most quant interviews eventually land on
+the same number: the Sharpe ratio. It's the standard answer to "was that return
+worth the risk?" — and it gets quoted with far more confidence than the
+statistics behind it support.
+
+## What the Sharpe ratio measures
+
+```
+Sharpe = (R − Rf) / σ
+```
+
+- **R** — the strategy's average return
+- **Rf** — the risk-free rate (what Treasury bills pay for doing nothing)
+- **σ** — the standard deviation of the strategy's returns, its volatility
+
+The numerator is the **excess return**: what you earned for taking risk at
+all. The denominator is how much risk you took to earn it. A Sharpe of 1 means
+one unit of excess return per unit of volatility. The S&P 500 has historically
+run around 0.4–0.5; a Sharpe of 1 sustained for years is very good; above 2 is
+rare enough to be suspicious before it's impressive.
+
+The reason Sharpe beats raw return is leverage. Borrow and double any
+position, and you double its excess return — but you double σ too, so the
+Sharpe doesn't move. It measures the *quality* of a return stream, not how
+hard it's being pushed.
+
+## Why it's quoted annually
+
+Sharpe is usually computed from daily returns and quoted per year. Average
+returns scale linearly with time (252 trading days → 252× the daily mean),
+while volatility scales with the *square root* of time (√252× the daily σ).
+Divide one by the other and:
+
+```
+Sharpe_annual = Sharpe_daily × √252
+```
+
+A daily Sharpe of 0.06 looks like nothing; annualized, it's about 0.95.
+Annualizing monthly returns with √252 instead of √12 is one of the most common
+quiet bugs in student backtests.
+
+## Why one year of returns tells you almost nothing
+
+The Sharpe you compute is an *estimate*, built from a finite number of noisy
+returns. Simulate a strategy whose true Sharpe is exactly 1.0 for one year,
+five separate times, and you get: 2.68, 0.63, 0.11, −0.51, −0.36. Same edge
+every time. One year it looks like a star fund; another year it loses money.
+
+Lo (2002) gives the size of that noise. Over *T* years, the standard error of
+the annual Sharpe is roughly:
+
+```
+SE(Sharpe) ≈ √( (1 + Sharpe² / 2) / T )
+```
+
+For a true Sharpe of 1, one year of data gives a standard error of about 1.2 —
+larger than the Sharpe itself. To be 95% confident a Sharpe is above zero
+(about two standard errors), you need roughly:
+
+- **True Sharpe 0.5** — 18 years of data
+- **True Sharpe 1.0** — 6 years
+- **True Sharpe 2.0** — 3 years
+
+Searching makes it worse. Backtest 20 strategy variations with *no edge at
+all* over two years and keep the best one, and the winner's Sharpe averages
+around 1.3 — a fundable-looking number produced entirely by luck. That's the
+problem the *deflated Sharpe ratio* (Bailey and López de Prado) was built to
+correct.
+
+## Computing the Sharpe ratio in Python
+
+```python
+import math, random, statistics
+
+def annualized_sharpe(daily_returns, rf_annual=0.0):
+    rf_daily = rf_annual / 252
+    excess = [r - rf_daily for r in daily_returns]
+    return statistics.mean(excess) / statistics.stdev(excess) * math.sqrt(252)
+
+# A strategy with a true Sharpe of exactly 1.0, at 15% annual volatility
+random.seed(42)
+true_sr, vol = 1.0, 0.15
+mu = true_sr * vol / 252          # daily mean return
+sigma = vol / math.sqrt(252)      # daily volatility
+
+for trial in range(5):
+    year = [random.gauss(mu, sigma) for _ in range(252)]
+    print(round(annualized_sharpe(year), 2))
+# 2.68, 0.63, 0.11, -0.51, -0.36
+```
+
+Change `range(252)` to `range(252 * 10)` and rerun: with ten years per trial,
+the five estimates bunch much closer to 1.0. That's the standard-error formula
+showing up in practice.
+
+## What the Sharpe ratio gets wrong
+
+Sharpe treats volatility as the whole story of risk, and volatility only sees
+how *spread out* returns are, not their shape. A strategy that sells
+out-of-the-money options collects small, steady premiums almost every month,
+then occasionally gives back years of gains in a week. Until that week, its σ
+is tiny and its Sharpe looks spectacular. Two common patches:
+
+- **Sortino ratio** — divides by *downside* deviation only, so upside swings
+  aren't punished as risk
+- **Maximum drawdown** — the worst peak-to-trough loss, which catches exactly
+  the blow-up risk that σ smooths over
+
+None of this makes the Sharpe ratio wrong to use. It's the right first
+question — return per unit of risk — and a dangerous final answer, which is
+why every serious desk reports it next to drawdown and the number of years it
+was measured over.
+
+<TryItCTA href="/lesson/inv-5" lessonTitle="Risk, Return, and Diversification" />
