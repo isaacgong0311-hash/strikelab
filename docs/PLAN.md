@@ -51,7 +51,7 @@ No new strategy documents. No new tracks. No new integrations. No features befor
 3. [x] Design polish rows 4, 5, 6 *(remodel v2: #93, #95, #96, #98, #99, #101)* (`polish-ui` skill, `docs/superpowers/plans/2026-11-19-design-polish-plan.md`).
 4. [ ] Draft PR #79: rebase or close with a one-line reason. *(Dec 2: recommend close. It adds an options track and an AI mistake-coaching route, both against the stop-doing list, plus outreach drafts in Isaac's voice. Waiting on Isaac to close it.)*
 5. [x] Triage the `npm audit` findings beyond Next: which are production dependencies, which are dev-only. *(Dec 2: `docs/trust/npm-audit-2026-12-02.md`. Nothing reachable at runtime. `npm audit fix` is lockfile-only but includes minor bumps (Sentry 10.67 → 10.78), so it waits for Isaac's OK.)*
-6. [ ] Delete legacy `globals.css` selectors as pages move to tokens (R5). *(About 1,400 lines gone across #93, #96, #98, #100; settings, dashboard db-*, playground pg-* remain.)*
+6. [ ] Delete legacy `globals.css` selectors as pages move to tokens (R5). *(About 1,400 lines gone across #93, #96, #98, #100. Dec 3: the dashboard's `db-*` rules moved to `dashboard.module.css`, 557 more lines; only the shared `db-panel*` and `db-mini-bar*` stay global. Next: the settings and class-page `assign-*`/`assignment-*` blocks.)*
 
 **Tools in the repo.** Skills: `ship`, `season-preflight`, `polish-ui`, `season-watch`, `fan-out`. Subagents (`.claude/agents/`): `qa-walkthrough`, `pr-reviewer`, `season-doctor`, `claims-auditor`. Codex gets the same skills in `.agents/skills/` and the same reviewers in `.codex/agents/`; when you change one copy, change the other.
 

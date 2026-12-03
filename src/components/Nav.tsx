@@ -7,7 +7,7 @@ import { useAuth } from "@/lib/auth/AuthProvider";
 import BrandMark from "@/components/BrandMark";
 import AccessibilityMenu from "@/components/accessibility/AccessibilityMenu";
 import { ActionLink } from "@/components/ui/Action";
-import { PLANNED_SEASON, shortSeasonDate } from "@/lib/seasons/planned";
+import { announcementText } from "@/lib/seasons/planned";
 import styles from "./Nav.module.css";
 
 type NavItem = { href: string; label: string };
@@ -104,7 +104,8 @@ export default function Nav() {
   const { user, displayName, signOut } = useAuth();
   // Rendered on the server for these paths (no layout shift for visitors),
   // then hidden once a signed-in user is known.
-  const showAnnounce = ANNOUNCE_PATHS.has(path) && !user;
+  const announcement = announcementText(new Date());
+  const showAnnounce = ANNOUNCE_PATHS.has(path) && !user && announcement !== null;
   // Progress earns its place in the bar; a first-time visitor isn't greeted
   // by a "0" streak and "0 XP" next to the sign-up button.
   const hasProgress = xp > 0 || streak > 0;
@@ -204,7 +205,7 @@ export default function Nav() {
         <div className={styles.announce} role="region" aria-label="Season announcement">
           <Link href="/seasons?src=announce" className={styles.announceLink}>
             <span className={styles.announceText}>
-              {PLANNED_SEASON.title} starts {shortSeasonDate(PLANNED_SEASON.startsOn)}: free, timed, ranked under a handle
+              {announcement}
             </span>
             <span aria-hidden="true" className={styles.announceArrow}>→</span>
           </Link>

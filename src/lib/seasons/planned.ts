@@ -28,3 +28,15 @@ export function seasonPhase(now: Date, startsOn: string, endsOn: string): Season
   if (t < start) return { kind: "upcoming", days: Math.ceil((start - t) / 86_400_000) };
   return t < end ? { kind: "live" } : { kind: "ended" };
 }
+
+/**
+ * The site-wide announcement bar. It used to say "starts Nov 30" all season
+ * long; now it follows the same phase as the homepage. Null once the season
+ * is over, so the bar disappears instead of advertising a finished season.
+ */
+export function announcementText(now: Date, season: { title: string; startsOn: string; endsOn: string } = PLANNED_SEASON): string | null {
+  const phase = seasonPhase(now, season.startsOn, season.endsOn);
+  if (phase.kind === "upcoming") return `${season.title} starts ${shortSeasonDate(season.startsOn)}: free, timed, ranked under a handle`;
+  if (phase.kind === "live") return `${season.title} is live through ${shortSeasonDate(season.endsOn)}: free, timed, ranked under a handle`;
+  return null;
+}

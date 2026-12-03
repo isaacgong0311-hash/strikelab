@@ -219,7 +219,7 @@
 
 /* Legacy screens used opacity to make already-muted microcopy fainter. That
    drops essential labels and data below 4.5:1 on the unified canvas. */
-:root[data-ui="v3"] :where(.db-tab-prog, .pg-param-desc, .pg-chart-axis) {
+:root[data-ui="v3"] :where(.pg-param-desc, .pg-chart-axis) {
   opacity: 1;
 }
 
@@ -267,7 +267,7 @@
     outline-color: Highlight !important;
   }
 
-  :root[data-ui="v3"] :where(.sl-status, .db-next-badge) {
+  :root[data-ui="v3"] :where(.sl-status) {
     border: 1px solid currentColor;
   }
 }

@@ -10,6 +10,7 @@ import ActivityHeatmap from "@/components/ActivityHeatmap";
 import { ACHIEVEMENTS, isUnlocked } from "@/lib/achievements";
 import { ActionLink } from "@/components/ui/Action";
 import signedOut from "./signedOut.module.css";
+import styles from "./dashboard.module.css";
 
 const LEVEL_COLORS: Record<string, string> = {
   Beginner:     "var(--sky)",
@@ -73,12 +74,12 @@ function CertificateCTA({ trackId, color }: { trackId: string; color: string }) 
 
   return (
     <div
-      className="db-cert-cta"
+      className={styles.certCta}
       style={{ borderColor: `${color}40`, background: `${color}10` }}
     >
       <div>
-        <div className="db-cert-cta-title" style={{ color }}>Track complete</div>
-        <div className="db-cert-cta-sub" role={state === "error" ? "alert" : undefined}>
+        <div className={styles.certCtaTitle} style={{ color }}>Track complete</div>
+        <div className={styles.certCtaSub} role={state === "error" ? "alert" : undefined}>
           {state === "error"
             ? "Something went wrong — try again."
             : "Claim your certificate of completion, shareable on LinkedIn."}
@@ -87,7 +88,7 @@ function CertificateCTA({ trackId, color }: { trackId: string; color: string }) 
       <button
         onClick={claim}
         disabled={state === "loading"}
-        className="db-cert-cta-btn"
+        className={styles.certCtaBtn}
         style={{ background: color }}
       >
         {state === "loading" ? "Claiming…" : "Claim certificate →"}
@@ -202,103 +203,103 @@ export default function DashboardClient() {
   if (!user && !hasLocalProgress) return <SignedOutDashboard />;
 
   return (
-    <div className="db">
+    <div className={styles.root}>
 
       {/* ── HERO ─────────────────────────────────────────── */}
-      <div className="db-hero">
-        <div className="db-hero-content">
-          <div className="db-hero-eyebrow">
+      <div className={styles.hero}>
+        <div className={styles.heroContent}>
+          <div className={styles.heroEyebrow}>
             {hydrated && streak > 0 ? (
               <>
                 <FlameIcon size={12} style={{ color: "var(--coral)" }} /> {streak}-day streak · keep it up
               </>
             ) : "Learning Dashboard"}
           </div>
-          <h1 className="db-hero-h">
+          <h1 className={styles.heroH}>
             {dashboardHeading(firstName, hydrated && (completedCount > 0 || xp > 0 || streak > 0))}
           </h1>
-          <p className="db-hero-sub">
+          <p className={styles.heroSub}>
             {completedCount === 0
               ? `${totalLessons} lessons ahead of you — start anywhere`
               : `${completedCount} of ${totalLessons} lessons complete · ${overallPct}% of the way through`}
           </p>
-          <div className="db-hero-actions">
+          <div className={styles.heroActions}>
             {cohort ? (
-              <Link href={`/cohort/${cohort.id}`} className="db-cta-btn">
+              <Link href={`/cohort/${cohort.id}`} className={styles.ctaBtn}>
                 This week in {cohort.name} <span>→</span>
               </Link>
             ) : (
-              <Link href={nextLesson ? `/lesson/${nextLesson.id}` : "/lessons"} className="db-cta-btn">
+              <Link href={nextLesson ? `/lesson/${nextLesson.id}` : "/lessons"} className={styles.ctaBtn}>
                 {completedCount === 0 ? "Start learning" : "Continue"} <span>→</span>
               </Link>
             )}
-            <Link href="/lessons" className="db-ghost-btn">View learning path</Link>
+            <Link href="/lessons" className={styles.ghostBtn}>View learning path</Link>
             {hydrated && !user && (
-              <Link href="/sign-in?next=%2Fdashboard" className="db-ghost-btn">Sign in to sync your progress</Link>
+              <Link href="/sign-in?next=%2Fdashboard" className={styles.ghostBtn}>Sign in to sync your progress</Link>
             )}
           </div>
         </div>
-        <div className="db-hero-progress-wrap">
+        <div className={styles.heroProgressWrap}>
           <MiniBar pct={overallPct} color="var(--grass)" label="Overall curriculum progress" />
         </div>
       </div>
 
       {/* ── METRIC TILES ─────────────────────────────────── */}
-      <div className="db-metrics">
-        <div className="db-metric">
-          <div className="db-metric-v">{completedCount}</div>
-          <div className="db-metric-l">Lessons done</div>
+      <div className={styles.metrics}>
+        <div className={styles.metric}>
+          <div className={styles.metricV}>{completedCount}</div>
+          <div className={styles.metricL}>Lessons done</div>
         </div>
-        <div className="db-metric">
-          <div className="db-metric-v">{hydrated ? streak : 0}</div>
-          <div className="db-metric-l">Day streak</div>
+        <div className={styles.metric}>
+          <div className={styles.metricV}>{hydrated ? streak : 0}</div>
+          <div className={styles.metricL}>Day streak</div>
         </div>
-        <div className="db-metric">
-          <div className="db-metric-v">{hydrated ? xp.toLocaleString() : "0"}</div>
-          <div className="db-metric-l">Total XP</div>
+        <div className={styles.metric}>
+          <div className={styles.metricV}>{hydrated ? xp.toLocaleString() : "0"}</div>
+          <div className={styles.metricL}>Total XP</div>
         </div>
-        <div className="db-metric">
-          <div className="db-metric-v" style={{ color: level.color, fontSize: 20 }}>{level.label}</div>
-          <div className="db-metric-l">Level {levelNum}</div>
+        <div className={styles.metric}>
+          <div className={styles.metricV} style={{ color: level.color, fontSize: 20 }}>{level.label}</div>
+          <div className={styles.metricL}>Level {levelNum}</div>
         </div>
       </div>
 
       {/* ── XP RING  +  ACTIVITY ─────────────────────────── */}
-      <div className="db-row2">
+      <div className={styles.row2}>
 
         {/* XP Level panel */}
         <div className="db-panel">
           <div className="db-panel-head">
             <h2 className="db-panel-title">Level &amp; XP</h2>
-            <span className="db-level-chip" style={{ background: `${level.color}20`, color: level.color }}>Lv.{levelNum}</span>
+            <span className={styles.levelChip} style={{ background: `${level.color}20`, color: level.color }}>Lv.{levelNum}</span>
           </div>
-          <div className="db-ring-layout">
-            <div className="db-ring-wrap">
+          <div className={styles.ringLayout}>
+            <div className={styles.ringWrap}>
               <XPRing pct={xpProgress} color={level.color} />
-              <div className="db-ring-label" style={{ color: level.color }}>
-                <span className="db-ring-pct">{xpProgress}%</span>
-                <span className="db-ring-sub">to next</span>
+              <div className={styles.ringLabel} style={{ color: level.color }}>
+                <span className={styles.ringPct}>{xpProgress}%</span>
+                <span className={styles.ringSub}>to next</span>
               </div>
             </div>
-            <div className="db-ring-info">
-              <div className="db-ring-name" style={{ color: level.color }}>{level.label}</div>
-              <div className="db-ring-xp">{hydrated ? xp.toLocaleString() : 0} XP total</div>
+            <div className={styles.ringInfo}>
+              <div className={styles.ringName} style={{ color: level.color }}>{level.label}</div>
+              <div className={styles.ringXp}>{hydrated ? xp.toLocaleString() : 0} XP total</div>
               {xpNeeded > 0 && (
-                <div className="db-ring-needed">{xpNeeded} XP → {XP_LEVELS[levelNum]?.label ?? "Max"}</div>
+                <div className={styles.ringNeeded}>{xpNeeded} XP → {XP_LEVELS[levelNum]?.label ?? "Max"}</div>
               )}
-              <div className="db-level-track" aria-hidden="true">
+              <div className={styles.levelTrack} aria-hidden="true">
                 {XP_LEVELS.map((l, i) => (
                   <div
                     key={l.label}
-                    className="db-level-pip"
+                    className={styles.levelPip}
                     style={{ background: i < levelNum ? l.color : "var(--line-2)" }}
                     title={`Lv.${i + 1} ${l.label}`}
                   />
                 ))}
               </div>
-              <div className="db-level-labels" aria-hidden="true">
+              <div className={styles.levelLabels} aria-hidden="true">
                 {XP_LEVELS.map((l, i) => (
-                  <span key={i} className="db-level-lbl" style={{ color: i < levelNum ? l.color : "var(--ink-3)" }}>
+                  <span key={i} className={styles.levelLbl} style={{ color: i < levelNum ? l.color : "var(--ink-3)" }}>
                     {i + 1}
                   </span>
                 ))}
@@ -311,19 +312,19 @@ export default function DashboardClient() {
         <div className="db-panel">
           <div className="db-panel-head">
             <h2 className="db-panel-title">Solved by difficulty</h2>
-            <span className="db-section-meta">{completedCount} / {totalLessons}</span>
+            <span className={styles.sectionMeta}>{completedCount} / {totalLessons}</span>
           </div>
-          <div className="db-tier-list">
+          <div className={styles.tierList}>
             {TRACKS.map((track) => {
               const done = hydrated ? track.lessons.filter(l => completed.has(l.id)).length : 0;
               const total = track.lessons.length;
               const pct = total ? Math.round((done / total) * 100) : 0;
               const color = LEVEL_COLORS[track.level] ?? "var(--grass)";
               return (
-                <div key={track.id} className="db-tier-row">
-                  <div className="db-tier-head">
-                    <span className="db-tier-name" style={{ color }}>{track.level}</span>
-                    <span className="db-tier-count">{done}<span className="db-tier-count-sep">/{total}</span></span>
+                <div key={track.id}>
+                  <div className={styles.tierHead}>
+                    <span className={styles.tierName} style={{ color }}>{track.level}</span>
+                    <span className={styles.tierCount}>{done}<span className={styles.tierCountSep}>/{total}</span></span>
                   </div>
                   <MiniBar pct={pct} color={color} label={`${track.title} progress`} />
                 </div>
@@ -337,22 +338,22 @@ export default function DashboardClient() {
       <div className="db-panel" style={{ marginBottom: 16 }}>
         <div className="db-panel-head">
           <h2 className="db-panel-title">Activity</h2>
-          <span className="db-streak-pill" style={{ color: streak > 0 ? "var(--coral)" : "var(--ink-3)" }}>
+          <span className={styles.streakPill} style={{ color: streak > 0 ? "var(--coral)" : "var(--ink-3)" }}>
             {streak > 0 ? <><FlameIcon size={12} /> {streak} day streak</> : "No active streak"}
           </span>
         </div>
         <ActivityHeatmap activityByDate={activityByDate ?? {}} />
-        <p className="db-panel-note">Finish at least one lesson each day to grow your streak.</p>
+        <p className={styles.panelNote}>Finish at least one lesson each day to grow your streak.</p>
       </div>
 
       {/* ── CURRICULUM PROGRESS ──────────────────────────── */}
-      <div className="db-section-head">
-        <h2 className="db-section-title">Curriculum</h2>
-        <span className="db-section-meta">{completedCount} / {totalLessons} lessons</span>
+      <div className={styles.sectionHead}>
+        <h2 className={styles.sectionTitle}>Curriculum</h2>
+        <span className={styles.sectionMeta}>{completedCount} / {totalLessons} lessons</span>
       </div>
 
       {/* Track tab bar */}
-      <div className="db-tabs" role="tablist" aria-label="Curriculum tracks">
+      <div className={styles.tabs} role="tablist" aria-label="Curriculum tracks">
         {TRACKS.map((track, i) => {
           const done = hydrated ? track.lessons.filter(l => completed.has(l.id)).length : 0;
           const pct = Math.round((done / track.lessons.length) * 100);
@@ -365,7 +366,7 @@ export default function DashboardClient() {
               aria-controls={`dashboard-panel-${track.id}`}
               aria-selected={activeTrackIdx === i}
               tabIndex={activeTrackIdx === i ? 0 : -1}
-              className={`db-tab ${activeTrackIdx === i ? "active" : ""}`}
+              className={activeTrackIdx === i ? `${styles.tab} ${styles.active}` : styles.tab}
               style={{ "--tc": track.color } as React.CSSProperties}
               onClick={() => setActiveTrackIdx(i)}
               onKeyDown={(event) => {
@@ -380,9 +381,9 @@ export default function DashboardClient() {
                 event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[nextIndex]?.focus();
               }}
             >
-              <span className="db-tab-glyph">{track.icon}</span>
-              <span className="db-tab-name">{track.title}</span>
-              <span className="db-tab-prog">{pct}%</span>
+              <span className={styles.tabGlyph}>{track.icon}</span>
+              <span className={styles.tabName}>{track.title}</span>
+              <span className={styles.tabProg}>{pct}%</span>
             </button>
           );
         })}
@@ -402,21 +403,21 @@ export default function DashboardClient() {
             aria-labelledby={`dashboard-tab-${track.id}`}
             tabIndex={0}
             hidden={ti !== activeTrackIdx}
-            className="db-track-panel"
+            className={styles.trackPanel}
           >
-            <div className="db-track-top">
+            <div className={styles.trackTop}>
               <div>
-                <h3 className="db-track-title" style={{ color: track.color }}>{track.title}</h3>
-                <div className="db-track-sub">{track.subtitle} · {track.level}</div>
+                <h3 className={styles.trackTitle} style={{ color: track.color }}>{track.title}</h3>
+                <div className={styles.trackSub}>{track.subtitle} · {track.level}</div>
               </div>
-              <div className="db-track-count">
+              <div className={styles.trackCount}>
                 <span style={{ color: track.color }}>{done}</span>
-                <span className="db-track-count-sep">/{track.lessons.length}</span>
+                <span className={styles.trackCountSep}>/{track.lessons.length}</span>
               </div>
             </div>
             <MiniBar pct={pct} color={track.color} label={`${track.title} progress`} />
             {pct === 100 && <CertificateCTA trackId={track.id} color={track.color} />}
-            <div className="db-lesson-list">
+            <div className={styles.lessonList}>
               {track.lessons.map((l, li) => {
                 const isDone = hydrated && completed.has(l.id);
                 const isCurrent = nextInTrack?.id === l.id;
@@ -424,12 +425,12 @@ export default function DashboardClient() {
                   <Link
                     key={l.id}
                     href={`/lesson/${l.id}`}
-                    className={`db-lesson-row ${isDone ? "done" : ""} ${isCurrent ? "current" : ""}`}
+                    className={[styles.lessonRow, isDone && styles.done, isCurrent && styles.current].filter(Boolean).join(" ")}
                     aria-label={`${l.title}. ${isDone ? "Completed" : isCurrent ? "Recommended next lesson" : "Available"}. ${l.duration}.`}
                     style={{ "--tc": track.color } as React.CSSProperties}
                   >
                     <div
-                      className="db-lesson-circle"
+                      className={styles.lessonCircle}
                       style={{
                         background: isDone ? `${track.color}22` : isCurrent ? `${track.color}14` : "var(--bg2)",
                         color: isDone || isCurrent ? track.color : "var(--ink-3)",
@@ -438,16 +439,16 @@ export default function DashboardClient() {
                     >
                       {isDone ? "✓" : li + 1}
                     </div>
-                    <div className="db-lesson-text">
-                      <div className="db-lesson-name" style={{ color: isDone ? "var(--ink-3)" : "var(--ink)" }}>
+                    <div className={styles.lessonText}>
+                      <div className={styles.lessonName} style={{ color: isDone ? "var(--ink-3)" : "var(--ink)" }}>
                         {l.title}
                       </div>
-                      <div className="db-lesson-dur">{l.duration} · +100 XP</div>
+                      <div className={styles.lessonDur}>{l.duration} · +100 XP</div>
                     </div>
                     {isCurrent && (
-                      <span className="db-next-badge" style={{ background: track.color }}>Next →</span>
+                      <span className={styles.nextBadge} style={{ background: track.color }}>Next →</span>
                     )}
-                    {isDone && <span className="db-done-tick" style={{ color: track.color }}>✓</span>}
+                    {isDone && <span className={styles.doneTick} style={{ color: track.color }}>✓</span>}
                   </Link>
                 );
               })}
@@ -457,62 +458,62 @@ export default function DashboardClient() {
       })}
 
       {/* ── UP NEXT  +  QUICK ACTIONS ─────────────────────── */}
-      <div className="db-bottom">
+      <div className={styles.bottom}>
 
         {/* Featured up-next lesson */}
-        <div className="db-feat">
-          <div className="db-feat-label">Up next</div>
-          <h2 className="db-feat-title">{nextLesson?.title ?? "All done!"}</h2>
-          <p className="db-feat-sub">{nextLesson?.subtitle}</p>
-          <div className="db-feat-pills">
+        <div className={styles.feat}>
+          <div className={styles.featLabel}>Up next</div>
+          <h2 className={styles.featTitle}>{nextLesson?.title ?? "All done!"}</h2>
+          <p className={styles.featSub}>{nextLesson?.subtitle}</p>
+          <div className={styles.featPills}>
             {nextLesson && <>
-              <span className="db-pill">⏱ {nextLesson.duration}</span>
-              <span className="db-pill">✦ +100 XP</span>
-              <span className="db-pill">1 exercise</span>
+              <span className={styles.pill}>⏱ {nextLesson.duration}</span>
+              <span className={styles.pill}>✦ +100 XP</span>
+              <span className={styles.pill}>1 exercise</span>
             </>}
           </div>
           <Link
             href={nextLesson ? `/lesson/${nextLesson.id}` : "/lessons"}
-            className="db-feat-btn"
+            className={styles.featBtn}
           >
             {completedCount === 0 ? "Start" : "Continue"} <span>→</span>
           </Link>
         </div>
 
         {/* Quick actions */}
-        <div className="db-actions">
+        <div className={styles.actions}>
           {[
             { href: "/lessons",    glyph: "≡", title: "Learning path",    sub: "Duolingo-style path view" },
             { href: "/playground", glyph: "∂", title: "Playground",       sub: "Live Black-Scholes sandbox" },
             { href: "/roadmap",    glyph: "→", title: "Roadmap",          sub: "What's shipping next" },
           ].map(q => (
-            <Link key={q.href} href={q.href} className="db-action">
-              <span className="db-action-icon" aria-hidden="true">{q.glyph}</span>
-              <div className="db-action-copy">
-                <div className="db-action-t">{q.title}</div>
-                <div className="db-action-s">{q.sub}</div>
+            <Link key={q.href} href={q.href} className={styles.action}>
+              <span className={styles.actionIcon} aria-hidden="true">{q.glyph}</span>
+              <div className={styles.actionCopy}>
+                <div className={styles.actionT}>{q.title}</div>
+                <div className={styles.actionS}>{q.sub}</div>
               </div>
-              <span className="db-action-arr">›</span>
+              <span className={styles.actionArr}>›</span>
             </Link>
           ))}
         </div>
       </div>
 
       {/* ── ACHIEVEMENTS ─────────────────────────────────── */}
-      <div className="db-section-head" style={{ marginTop: 8 }}>
-        <h2 className="db-section-title">Achievements</h2>
-        <span className="db-section-meta">{unlockedAch} / {ACHIEVEMENTS.length} unlocked</span>
+      <div className={styles.sectionHead} style={{ marginTop: 8 }}>
+        <h2 className={styles.sectionTitle}>Achievements</h2>
+        <span className={styles.sectionMeta}>{unlockedAch} / {ACHIEVEMENTS.length} unlocked</span>
       </div>
-      <div className="db-ach-grid">
+      <div className={styles.achGrid}>
         {ACHIEVEMENTS.map(a => {
           const unlocked = hydrated && isUnlocked(a, completed);
           return (
-            <div key={a.id} className={`db-ach ${unlocked ? "unlocked" : ""}`} title={a.desc}>
-              <div className="db-ach-icon">{a.icon}</div>
-              <div className="db-ach-name">{a.name}</div>
-              <div className="db-ach-desc">{a.desc}</div>
+            <div key={a.id} className={unlocked ? `${styles.ach} ${styles.unlocked}` : styles.ach} title={a.desc}>
+              <div className={styles.achIcon}>{a.icon}</div>
+              <div className={styles.achName}>{a.name}</div>
+              <div className={styles.achDesc}>{a.desc}</div>
               <span className="sl-visually-hidden">{unlocked ? "Unlocked" : "Locked"}</span>
-              {unlocked && <div className="db-ach-check">✓</div>}
+              {unlocked && <div className={styles.achCheck}>✓</div>}
             </div>
           );
         })}
