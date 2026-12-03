@@ -12,13 +12,24 @@ import {
 } from "./investingUnit";
 
 describe("investing unit", () => {
-  it("has five days numbered in order", () => {
-    expect(INVESTING_UNIT.map((d) => d.day)).toEqual([1, 2, 3, 4, 5]);
+  it("has seven days numbered in order", () => {
+    expect(INVESTING_UNIT.map((d) => d.day)).toEqual([1, 2, 3, 4, 5, 6, 7]);
   });
 
   it("fits one 50-minute period", () => {
     const total = Object.values(PERIOD_PLAN).reduce((a, b) => a + b, 0);
     expect(total).toBe(50);
+  });
+
+  it("gives each day's reading enough time", () => {
+    for (const day of INVESTING_UNIT) {
+      const minutes = day.lessonIds.reduce((sum, id) => {
+        const match = /^(\d+) min$/.exec(resolveLesson(id).duration);
+        expect(match, `${id} duration`).not.toBeNull();
+        return sum + Number(match![1]);
+      }, 0);
+      expect(minutes, `day ${day.day}`).toBeLessThanOrEqual(PERIOD_PLAN.read);
+    }
   });
 
   it("only uses Investing Fundamentals lessons that exist", () => {
@@ -63,6 +74,7 @@ describe("investing unit", () => {
     }
   });
 
+  // The sandbox drops trailing zeros ($852.8); the key writes money the usual way ($852.80).
   it("quotes the answer-key numbers the checks produce", () => {
     const money = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 2, minimumFractionDigits: n % 1 ? 2 : 0 });
     for (const day of INVESTING_UNIT) {

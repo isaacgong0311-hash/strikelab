@@ -39,7 +39,7 @@
 
 /* One day. */
 .day { scroll-margin-top: 4.5rem; }
-.dayLabel { margin: 0 0 0.375rem; color: var(--sl-brand-strong); font: 600 0.875rem/1 var(--sl-font-code); letter-spacing: 0.02em; }
+.dayLabel { margin: 0 0 0.375rem; color: var(--sl-text-subtle); font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 
 .meta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 1rem var(--unit-gap); margin: 1.5rem 0 0; }
 .meta dt { margin-bottom: 0.375rem; color: var(--sl-text-subtle); font-size: 0.8125rem; font-weight: 700; }
@@ -68,15 +68,19 @@
 /* Answer keys stay closed on screen so the page can be projected. */
 .key { margin-top: 1rem; border: 1px solid var(--sl-border); border-radius: var(--sl-radius-md); background: var(--sl-canvas-subtle); }
 .key summary {
-  min-height: 44px;
+  min-height: var(--sl-tap);
   display: flex;
   align-items: center;
   padding: 0 1rem;
   cursor: pointer;
   font-weight: 700;
   font-size: 0.9375rem;
+  list-style: none;
 }
-.key summary:focus-visible { outline: 2px solid var(--sl-focus); outline-offset: 2px; border-radius: var(--sl-radius-md); }
+.key summary::-webkit-details-marker { display: none; }
+.key summary::after { content: "+"; margin-left: auto; padding-left: 1rem; color: var(--sl-text-subtle); font-size: 1.25rem; font-weight: 600; }
+.key[open] summary::after { content: "–"; }
+.key summary:focus-visible { outline: 3px solid var(--sl-focus); outline-offset: -3px; border-radius: var(--sl-radius-md); }
 .key > p, .key > ol { margin: 0; padding: 0 1rem 1rem; line-height: 1.6; }
 .key > ol.answers { padding-left: 2.25rem; list-style: decimal; display: grid; gap: 0.5rem; }
 
@@ -88,7 +92,8 @@
   .day { break-before: page; }
   .tableWrap { overflow: visible; border: 0; }
   .table { min-width: 0; }
-  .key { border-color: #999; background: none; }
+  .key { border-color: var(--sl-border-strong); background: none; }
   .key summary { min-height: 0; padding-top: 0.5rem; }
+  .key summary::after { content: none; }
   .step, .ticket > li { break-inside: avoid; }
 }

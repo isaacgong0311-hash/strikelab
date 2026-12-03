@@ -3,7 +3,7 @@ import { QUIZZES, type QuizQuestion } from "@/lib/quizzes";
 import { buildLessonToc } from "@/lib/lessonToc";
 
 /**
- * A five-period investing unit for high-school personal finance courses,
+ * A seven-period investing unit for high-school personal finance courses,
  * built entirely from the Investing Fundamentals lessons that already exist.
  * Nothing here is new curriculum: each day points at real lessons, a real
  * formula sandbox, and the lessons' own quiz questions as the exit ticket.
@@ -71,16 +71,19 @@ export interface UnitDay {
   exitTicket: [string, number][];
 }
 
-/** Minutes per block; the four add up to one 50-minute period. */
+/**
+ * Minutes per block; the four add up to one 50-minute period. Each day reads
+ * one lesson, and a test checks its listed duration fits `read`.
+ */
 export const PERIOD_PLAN = { warmup: 5, read: 20, activity: 15, exitTicket: 10 } as const;
 
 export const INVESTING_UNIT: UnitDay[] = [
   {
     day: 1,
     title: "What you own when you buy a stock",
-    lessonIds: ["inv-1", "inv-2"],
-    goal: "Explain what a share is, what sets its price, and what an index like the S&P 500 measures.",
-    standards: ["12-2", "12-5", "12-13"],
+    lessonIds: ["inv-1"],
+    goal: "Explain what a share is, how returns reach its owner, and why its price moves.",
+    standards: ["12-2", "12-5"],
     warmup: "Name a company you bought something from this week. If you owned one share of it, what would you actually own?",
     activity: {
       lessonId: "inv-1",
@@ -98,10 +101,35 @@ export const INVESTING_UNIT: UnitDay[] = [
         "No. Market cap is $1,000,000,000,000 both times. A split cuts each slice in half and doubles the number of slices; the pizza is the same size. Only a change in what investors expect the company to earn moves the total.",
     },
     discuss: "A company reports record earnings and its stock falls. How can both be true?",
-    exitTicket: [["inv-1", 0], ["inv-1", 1], ["inv-2", 0], ["inv-2", 2]],
+    exitTicket: [["inv-1", 0], ["inv-1", 1], ["inv-1", 2]],
   },
   {
     day: 2,
+    title: "How a trade actually happens",
+    lessonIds: ["inv-2"],
+    goal: "Describe how buyers and sellers meet on an exchange, what the bid-ask spread costs, and what an index like the S&P 500 measures.",
+    standards: ["12-7", "12-13"],
+    warmup: "You want to sell a used phone today, not next month. Would you take less than it's worth? How much less?",
+    activity: {
+      lessonId: "inv-2",
+      sandboxTitle: "Bid-Ask Spread",
+      steps: [
+        "A heavily traded large company: set the bid to $149.99 and the ask to $150.00.",
+        "A thinly traded small company: set the bid to $19.80 and the ask to $20.20.",
+      ],
+      question: "You buy 100 shares of each and sell them a minute later at an unchanged price. What did the round trip cost you?",
+      checks: [
+        { label: "Large company", values: { bid: 149.99, ask: 150 }, expected: 0.01 },
+        { label: "Small company", values: { bid: 19.8, ask: 20.2 }, expected: 0.4 },
+      ],
+      answer:
+        "The spreads are $0.01 and $0.40 a share, so 100 shares cost $1 against $40. On the small company that's 2% of the money gone before the price moves at all: the spread is a real cost of trading.",
+    },
+    discuss: "Why does almost every news report on \"the market\" quote the S&P 500 instead of one stock?",
+    exitTicket: [["inv-2", 0], ["inv-2", 1], ["inv-2", 2]],
+  },
+  {
+    day: 3,
     title: "Risk, return and diversification",
     lessonIds: ["inv-5"],
     goal: "Compare two investments by return per unit of risk, and say which kind of risk diversification removes.",
@@ -126,7 +154,7 @@ export const INVESTING_UNIT: UnitDay[] = [
     exitTicket: [["inv-5", 1], ["inv-5", 2]],
   },
   {
-    day: 3,
+    day: 4,
     title: "Building a portfolio, and why time matters most",
     lessonIds: ["inv-6"],
     goal: "Describe a simple index-fund portfolio and show with numbers how compounding rewards starting early.",
@@ -148,14 +176,14 @@ export const INVESTING_UNIT: UnitDay[] = [
         "About $67,275 after 20 years and $452,593 after 40: doubling the time gives roughly 6.7 times the money, because the second 20 years compound on everything the first 20 built.",
     },
     discuss: "Why might a three-fund index portfolio beat most professionally picked portfolios over decades?",
-    exitTicket: [["inv-6", 0], ["inv-6", 1], ["inv-6", 2]],
+    exitTicket: [["inv-6", 0], ["inv-6", 2]],
   },
   {
-    day: 4,
-    title: "Bonds and retirement accounts",
-    lessonIds: ["inv-7", "inv-8"],
-    goal: "Explain why bond prices fall when rates rise, and how a Roth or traditional account changes what you keep.",
-    standards: ["12-5", "12-8"],
+    day: 5,
+    title: "Bonds: lending instead of owning",
+    lessonIds: ["inv-7"],
+    goal: "Explain why bond prices fall when interest rates rise, and why longer bonds fall further.",
+    standards: ["12-5"],
     warmup: "You lent a friend $100 at 4% a year. Now banks pay 6%. Would anyone pay you $100 for your IOU?",
     activity: {
       lessonId: "inv-7",
@@ -175,11 +203,36 @@ export const INVESTING_UNIT: UnitDay[] = [
       answer:
         "The 10-year bond falls from $922.78 to $852.80 (about $70). The 30-year falls from $846.28 to $724.70 (about $122). The longer bond has more fixed payments locked in below the new rate, so it loses more.",
     },
-    discuss: "You earn $3,000 this summer. Why might a Roth IRA make more sense for you now than it will at 45?",
-    exitTicket: [["inv-7", 0], ["inv-7", 1], ["inv-8", 0], ["inv-8", 2]],
+    discuss: "Why would anyone own bonds if stocks have earned more over long periods?",
+    exitTicket: [["inv-7", 0], ["inv-7", 1], ["inv-7", 2]],
   },
   {
-    day: 5,
+    day: 6,
+    title: "Retirement accounts and tax drag",
+    lessonIds: ["inv-8"],
+    goal: "Compare Roth and traditional accounts, and put a dollar figure on what taxes cost a long-term investment.",
+    standards: ["12-8"],
+    warmup: "Would you rather pay a tax of 10% now or 25% later on the same money? Does it depend on how much the money grows?",
+    activity: {
+      lessonId: "inv-8",
+      sandboxTitle: "Compound Growth",
+      steps: [
+        "Set $6,000 invested at 9% for 40 years: the full return, inside a retirement account.",
+        "Lower the return to 8%: the same investments in a taxable account losing one point a year to taxes.",
+      ],
+      question: "What does one point of tax drag cost over 40 years?",
+      checks: [
+        { label: "9% for 40 years", values: { initial: 6000, rate: 9, years: 40 }, expected: 188457 },
+        { label: "8% for 40 years", values: { initial: 6000, rate: 8, years: 40 }, expected: 130347 },
+      ],
+      answer:
+        "$188,457 against $130,347: one point a year costs about $58,110, nearly a third of the ending balance. The investments were identical; only the account around them changed.",
+    },
+    discuss: "You earn $3,000 this summer. Why might a Roth IRA make more sense for you now than it will at 45?",
+    exitTicket: [["inv-8", 0], ["inv-8", 1], ["inv-8", 2]],
+  },
+  {
+    day: 7,
     title: "The mistakes that cost the most",
     lessonIds: ["inv-9"],
     goal: "Name common investing mistakes, put a dollar figure on fees, and write a plan that guards against them.",

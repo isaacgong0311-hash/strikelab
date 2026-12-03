@@ -19,15 +19,15 @@ import {
 
 export const metadata = pageMetadata({
   path: "/investing-unit",
-  title: "A five-day investing unit for personal finance classes",
+  title: "A seven-day investing unit for personal finance classes",
   description:
-    "Five 50-minute class periods on stocks, risk, compounding, bonds and investing mistakes. Free lessons, hands-on calculators, exit tickets and answer keys. No student accounts needed.",
+    "Seven 50-minute class periods on stocks, trading costs, risk, compounding, bonds, retirement accounts and investing mistakes. Free lessons, hands-on calculators, exit tickets and answer keys. No student accounts needed.",
 });
 
 const ROOT_ID = "investing-unit";
 
 const FACTS = [
-  "Five 50-minute periods",
+  "Seven 50-minute periods",
   "No student accounts needed",
   "Exit tickets with answer keys",
   "Mapped to the 2021 national standards",
@@ -38,7 +38,7 @@ const BLOCKS = [
   ["Warm-up", PERIOD_PLAN.warmup, "One question on the board to get students talking."],
   ["Read together", PERIOD_PLAN.read, "Project the lesson, or have students read it on their own devices."],
   ["Hands-on activity", PERIOD_PLAN.activity, "Students set the lesson's calculator to given numbers and explain what changed."],
-  ["Exit ticket", PERIOD_PLAN.exitTicket, "Multiple-choice questions from the lesson's own quiz, with an answer key."],
+  ["Exit ticket", PERIOD_PLAN.exitTicket, "Multiple-choice questions from the lesson's knowledge check. Students saw them while reading, so this checks what stuck."],
 ] as const;
 
 const FAQS = [
@@ -48,11 +48,11 @@ const FAQS = [
   },
   {
     q: "Does this replace my personal finance curriculum?",
-    a: "No. It's one unit you can drop into the investing part of the course you already teach. Use all five days, or pick the ones you need.",
+    a: "No. It's one unit you can drop into the investing part of the course you already teach. Use all seven days, or pick the ones you need.",
   },
   {
     q: "Do I need to know how to code or trade?",
-    a: "No. These lessons have no coding, and the math is pre-algebra. Each day's answer key explains the answer in plain words.",
+    a: "No. These lessons have no coding, and the calculators do the arithmetic. Day 3's lesson shows the formulas for volatility; you can skip them and keep the ideas. Each answer key explains the answer in plain words.",
   },
   {
     q: "Can I print it?",
@@ -70,11 +70,12 @@ export default function InvestingUnitPage() {
       <section className={unit.hero}>
         <div className={styles.wrap}>
           <p className={styles.kicker}>For personal finance teachers</p>
-          <h1 className={styles.h1}>A five-day investing unit, ready to teach.</h1>
+          <h1 className={styles.h1}>A seven-day investing unit, ready to teach.</h1>
           <p className={styles.lede}>
-            Five class periods on stocks, risk, compounding, bonds and the mistakes that cost the most. Each day has a
-            goal, a warm-up, a hands-on calculator activity, a discussion question and an exit ticket, all with answer
-            keys. The lessons are StrikeLab&apos;s free Investing Fundamentals track.
+            Seven class periods on stocks, trading costs, risk, compounding, bonds, retirement accounts and the mistakes
+            that cost the most. Each day has a goal, a warm-up, one short lesson, a discussion question, a hands-on
+            calculator activity and an exit ticket. The activity and the exit ticket come with answer keys. The lessons
+            are StrikeLab&apos;s free Investing Fundamentals track.
           </p>
           <div className={unit.ctas}>
             <PrintUnitButton rootId={ROOT_ID} />
@@ -168,13 +169,9 @@ export default function InvestingUnitPage() {
                   <h3 className={unit.stepTitle}>Read together <span className={unit.subtle}>{PERIOD_PLAN.read} min</span></h3>
                   <p className={styles.body}>
                     Read{" "}
-                    {lessons.map((l, i) => (
-                      <span key={l.id}>
-                        {i > 0 && (i === lessons.length - 1 ? " and " : ", ")}
-                        <Link href={l.href} className={styles.textLink}>{l.title}</Link>
-                      </span>
-                    ))}
-                    . Pause on each heading and ask one student to say it back in their own words. Then: {d.discuss}
+                    {lessons.map((l) => (
+                      <Link key={l.id} href={l.href} className={styles.textLink}>{l.title}</Link>
+                    ))}. Pause on each heading and ask one student to say it back in their own words. Then: {d.discuss}
                   </p>
                 </div>
 
@@ -189,7 +186,7 @@ export default function InvestingUnitPage() {
                   </ol>
                   <p className={styles.body}><strong>Ask:</strong> {d.activity.question}</p>
                   <details className={unit.key}>
-                    <summary>Answer key</summary>
+                    <summary>Answer key<span className="sr-only"> for the Day {d.day} activity</span></summary>
                     <p>{d.activity.answer}</p>
                   </details>
                 </div>
@@ -209,7 +206,7 @@ export default function InvestingUnitPage() {
                     ))}
                   </ol>
                   <details className={unit.key}>
-                    <summary>Answer key</summary>
+                    <summary>Answer key<span className="sr-only"> for the Day {d.day} exit ticket</span></summary>
                     <ol className={unit.answers}>
                       {ticket.map((q) => (
                         <li key={q.question}>
@@ -248,11 +245,12 @@ export default function InvestingUnitPage() {
         <div className={styles.wrap}>
           <h2 id="unit-track" className={styles.h2}>Want to see who finished?</h2>
           <p className={styles.lede}>
-            Set up a free class, share one join link, and assign each day&apos;s lessons. Your class page shows which
-            students completed each assignment, with a CSV export for your gradebook.
+            Set up a free class and share one join link. Setup offers to schedule a six-week quant lab: choose
+            &ldquo;I don&apos;t have a date yet&rdquo; to skip it. Then assign each day&apos;s lesson from your class
+            page, which shows who completed each one, with a CSV export for your gradebook.
           </p>
           <div className={unit.ctas}>
-            <ActionLink href="/pilot?src=investing-unit">Set up a free class</ActionLink>
+            <ActionLink href="/teach/new?src=investing-unit">Set up a free class</ActionLink>
             <ActionLink href="/demo" variant="secondary">See the teacher view</ActionLink>
           </div>
         </div>

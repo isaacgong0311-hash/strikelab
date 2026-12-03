@@ -117,7 +117,7 @@ export default function ClubsPage() {
             </div>
           </div>
           <p className={styles.fine}>These are curriculum connections, not an official AP endorsement. <Link href="/lessons" className={styles.textLink}>Browse the lessons</Link>.</p>
-          <p className={styles.fine}>Teaching personal finance? <Link href="/investing-unit" className={styles.textLink}>Use the five-day investing unit</Link>, with exit tickets and answer keys.</p>
+          <p className={styles.fine}>Teaching personal finance? <Link href="/investing-unit" className={styles.textLink}>Use the seven-day investing unit</Link>, with exit tickets and answer keys.</p>
         </div>
       </section>
 
