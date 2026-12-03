@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Action";
-import { copyText, useTrain } from "@/components/train/useTrain";
+import { shareLink, useTrain } from "@/components/train/useTrain";
 import styles from "@/components/train/train.module.css";
 import { trackTrainFinish } from "@/lib/analytics";
 import { localDateKey } from "@/lib/progress/streak";
-import { SITE_URL } from "@/lib/site";
 import { dateForPuzzle, isCorrectAnswer, puzzleByNumber, puzzleNumberFor, type Puzzle } from "@/lib/train/puzzles";
+import { puzzleShareText, puzzleShareUrl } from "@/lib/train/share";
 
 const ARCHIVE_DAYS = 30;
 
@@ -25,13 +25,13 @@ function Level({ level }: { level: 1 | 2 | 3 }) {
   );
 }
 
-function PuzzleCard({ n, puzzle, solvedBefore, onSolved }: { n: number; puzzle: Puzzle; solvedBefore: boolean; onSolved: () => void }) {
+function PuzzleCard({ n, puzzle, solvedBefore, streak, onSolved }: { n: number; puzzle: Puzzle; solvedBefore: boolean; streak: number; onSolved: () => void }) {
   const [input, setInput] = useState("");
   const [result, setResult] = useState<"right" | "wrong" | null>(null);
   const [tries, setTries] = useState(0);
   const [hint, setHint] = useState(false);
   const [revealed, setRevealed] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [shared, setShared] = useState<"shared" | "copied" | "failed" | null>(null);
   const solved = result === "right";
   const open = solved || revealed;
 
@@ -48,7 +48,6 @@ function PuzzleCard({ n, puzzle, solvedBefore, onSolved }: { n: number; puzzle: 
     }
   };
 
-  const share = `StrikeLab puzzle #${n} (${puzzle.title}): solved in ${tries} ${tries === 1 ? "try" : "tries"}${hint ? " with a hint" : ""}. ${SITE_URL}/train/puzzle?n=${n}`;
 
   return (
     <article className={`${styles.panel} ${styles.puzzleCard}`} aria-labelledby="puzzle-title">
@@ -110,9 +109,14 @@ function PuzzleCard({ n, puzzle, solvedBefore, onSolved }: { n: number; puzzle: 
             {puzzle.solution.map((s, i) => <li key={i}>{s}</li>)}
           </ol>
           {solved && (
-            <div className={styles.linkRow}>
-              <button type="button" className={styles.ghostBtn} onClick={async () => setCopied(await copyText(share))}>Copy my result</button>
-              {copied && <span className={styles.copied} role="status">Copied</span>}
+            <div className={styles.shareBox}>
+              <pre className={styles.shareText} aria-label="Your result, ready to share">{puzzleShareText({ n, tries, hinted: hint, streak })}</pre>
+              <div className={styles.linkRow} style={{ marginTop: 0 }}>
+                <Button onClick={async () => setShared(await shareLink(puzzleShareText({ n, tries, hinted: hint, streak }), puzzleShareUrl(n)))}>
+                  Share without spoilers
+                </Button>
+                {shared === "copied" && <span className={styles.copied} role="status">Copied: paste it in your group chat</span>}
+              </div>
             </div>
           )}
         </section>
@@ -137,7 +141,7 @@ export default function PuzzleClient({ requested, serverToday }: { requested: nu
 
   return (
     <>
-      <PuzzleCard key={n} n={n} puzzle={puzzle} solvedBefore={!!state.solved[puzzle.id]} onSolved={() => recordPuzzle(puzzle.id)} />
+      <PuzzleCard key={n} n={n} puzzle={puzzle} solvedBefore={!!state.solved[puzzle.id]} streak={streak} onSolved={() => recordPuzzle(puzzle.id)} />
 
       {hydrated && (
         <p className={styles.fine}>

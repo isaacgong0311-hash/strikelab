@@ -9,6 +9,7 @@ import styles from "@/components/marketing/marketing.module.css";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { friendlyPythonError } from "@/lib/pythonErrors";
 import { loadPythonRuntime } from "@/lib/pythonRuntime";
+import { logActivity } from "@/lib/activity/client";
 import { markReadiness } from "@/lib/seasons/checklist";
 import { browserStorage, clearDraft, draftKey } from "@/lib/seasons/draft";
 import {
@@ -97,6 +98,7 @@ function Round() {
   const runChecks = useCallback(
     async (code: string): Promise<ChecksOutcome> => {
       lastResult.current = null;
+      logActivity("practice");
       try {
         const runtime = await loadPythonRuntime();
         // A function the student has since deleted or renamed must not keep passing from an earlier run.

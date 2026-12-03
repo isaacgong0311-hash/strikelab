@@ -3,10 +3,9 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Action";
-import { copyText, useTrain } from "@/components/train/useTrain";
+import { shareLink, useTrain } from "@/components/train/useTrain";
 import styles from "@/components/train/train.module.css";
 import { trackTrainFinish } from "@/lib/analytics";
-import { SITE_URL } from "@/lib/site";
 import {
   OP_LABELS,
   SPRINT_MODES,
@@ -19,12 +18,13 @@ import {
   type SprintQuestion,
 } from "@/lib/train/mentalMath";
 import { freshSeed, seededRandom, type Rand } from "@/lib/train/rng";
+import { sprintChallengeUrl, sprintShareText } from "@/lib/train/share";
 
 type Phase = "ready" | "running" | "done";
 
-export default function SprintClient() {
+export default function SprintClient({ challenge = null }: { challenge?: { beat: number; mode: SprintMode } | null }) {
   const { state, hydrated, recordDrill } = useTrain();
-  const [mode, setMode] = useState<SprintMode>("standard");
+  const [mode, setMode] = useState<SprintMode>(challenge?.mode ?? "standard");
   const [phase, setPhase] = useState<Phase>("ready");
   const [question, setQuestion] = useState<SprintQuestion | null>(null);
   const [input, setInput] = useState("");
@@ -33,7 +33,7 @@ export default function SprintClient() {
   const [qKey, setQKey] = useState(0);
   const [flash, setFlash] = useState<"ok" | "skip" | null>(null);
   const [newBest, setNewBest] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [shared, setShared] = useState<"shared" | "copied" | "failed" | null>(null);
 
   const randRef = useRef<Rand | null>(null);
   const endsAtRef = useRef(0);
@@ -54,7 +54,7 @@ export default function SprintClient() {
     answersRef.current = [];
     setAnswers([]);
     setNewBest(false);
-    setCopied(false);
+    setShared(null);
     endsAtRef.current = performance.now() + SPRINT_SECONDS * 1000;
     setMsLeft(SPRINT_SECONDS * 1000);
     setPhase("running");
@@ -106,12 +106,17 @@ export default function SprintClient() {
   const correct = answers.filter((a) => a.correct).length;
   const secondsLeft = Math.ceil(msLeft / 1000);
   const label = SPRINT_MODES[mode].label;
+  // A friend's score only counts as the target in the mode it was set in.
+  const target = challenge && challenge.mode === mode ? challenge.beat : null;
 
   if (phase === "running" && question) {
     return (
       <div className={`${styles.panel} ${styles.arena}`}>
         <div className={styles.arenaBar}>
-          <span className={styles.arenaStat}>Right<strong aria-live="off">{correct}</strong></span>
+          <span className={styles.arenaStat}>
+            Right<strong aria-live="off">{correct}</strong>
+            {target !== null && <span className={styles.target}>{correct > target ? "Ahead of your friend" : `Friend: ${target}`}</span>}
+          </span>
           <span className={styles.arenaStat}>
             Time left
             <strong>{Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, "0")}</strong>
@@ -145,12 +150,20 @@ export default function SprintClient() {
     const s = summarize(answers);
     const slowest = s.byOp[0];
     const maxSeconds = Math.max(...s.byOp.map((o) => o.seconds), 1);
-    const share = `StrikeLab mental math sprint (${label}): ${s.correct} right in 2 minutes. Beat it: ${SITE_URL}/train/sprint`;
     const best = state.best[`sprint-${mode}`];
     return (
       <div className={`${styles.panel} ${styles.result}`} role="status">
         <p className={styles.drillMeta}>{label} sprint, 2 minutes</p>
         <p className={styles.bigScore}><strong>{s.correct}</strong><span>right</span></p>
+        {target !== null && (
+          <p className={`${styles.versus} ${s.correct > target ? styles.versusWon : ""}`}>
+            {s.correct > target
+              ? `You beat your friend's ${target} by ${s.correct - target}.`
+              : s.correct === target
+                ? `Tied with your friend at ${target}.`
+                : `${target - s.correct} short of your friend's ${target}. One more go?`}
+          </p>
+        )}
         {newBest ? (
           <p className={styles.newBest}>New personal best</p>
         ) : best !== undefined ? (
@@ -180,14 +193,13 @@ export default function SprintClient() {
         )}
         <div className={styles.actions}>
           <Button onClick={start}>Play again</Button>
-          <Button variant="secondary" onClick={() => setPhase("ready")}>Change mode</Button>
-          <Button
-            variant="ghost"
-            onClick={async () => setCopied(await copyText(share))}
-          >
-            Copy my score
-          </Button>
-          {copied && <span className={styles.copied} role="status">Copied</span>}
+          <Button variant="ghost" onClick={() => setPhase("ready")}>Change mode</Button>
+          {s.correct > 0 && (
+            <Button variant="secondary" onClick={async () => setShared(await shareLink(sprintShareText(s.correct, label), sprintChallengeUrl(s.correct, mode)))}>
+              Challenge a friend
+            </Button>
+          )}
+          {shared === "copied" && <span className={styles.copied} role="status">Challenge link copied</span>}
         </div>
       </div>
     );
@@ -195,6 +207,11 @@ export default function SprintClient() {
 
   return (
     <div>
+      {challenge && (
+        <p className={styles.challenge} role="note">
+          <strong>A friend got {challenge.beat} right</strong> in {SPRINT_MODES[challenge.mode].label} mode. Beat it.
+        </p>
+      )}
       <fieldset className={styles.modeGrid}>
         <legend>Pick a mode</legend>
         {(Object.keys(SPRINT_MODES) as SprintMode[]).map((m) => {

@@ -248,6 +248,14 @@
 .archiveTopic { display: block; color: var(--sl-text-subtle); font-size: 0.8125rem; font-weight: 500; }
 .check { color: var(--sl-brand-strong); font-size: 0.8125rem; font-weight: 700; }
 
+/* ── Challenges ─────────────────────────────────────────────────── */
+.challenge { margin: 0 0 0.25rem; padding: 0.875rem 1rem; border: 1px solid var(--sl-brand); border-left-width: 3px; border-radius: var(--sl-radius-md); background: var(--sl-brand-soft); color: var(--sl-text); line-height: 1.5; animation: rise 320ms var(--sl-ease); }
+.target { display: block; margin-top: 0.125rem; color: var(--sl-text-subtle); font-size: 0.75rem; font-weight: 700; }
+.versus { margin: 0.75rem 0 0; font-weight: 700; color: var(--sl-text); }
+.versusWon { color: var(--sl-brand-strong); }
+.shareBox { display: grid; gap: 0.75rem; margin-top: 1.25rem; padding: 1rem; border: 1px solid var(--sl-border); border-radius: var(--sl-radius-md); background: var(--sl-canvas); }
+.shareText { margin: 0; white-space: pre-wrap; font: 600 0.9375rem/1.55 var(--sl-font-code); color: var(--sl-text); }
+
 /* ── Motion ─────────────────────────────────────────────────────── */
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes promptIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
