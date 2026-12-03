@@ -20,6 +20,7 @@
 .facts dd { margin: 0; text-align: right; font-weight: 600; }
 .story p { margin: 0; color: var(--sl-text-muted); line-height: 1.7; }
 .story p + p { margin-top: 1rem; }
+.founder + .founder { margin-top: 1.5rem; }
 @media (max-width: 40rem) { .founder { grid-template-columns: minmax(0, 1fr); } }
 
 .values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }

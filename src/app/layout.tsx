@@ -1,3 +1,4 @@
+import ActivityBeacon from "@/components/ActivityBeacon";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -83,8 +84,8 @@ export const metadata: Metadata = {
     "CAPM",
     "free quant finance course",
   ],
-  authors: [{ name: "Isaac Gong" }],
-  creator: "Isaac Gong",
+  authors: [{ name: "Isaac Gong" }, { name: "Reyansh Gupta" }],
+  creator: "Isaac Gong and Reyansh Gupta",
   verification: {
     google: "dxWqdFnQfkMopeBF2ZXbCzTOfY3A5gxR6oGKyciJ-JM",
   },
@@ -139,7 +140,10 @@ const STRUCTURED_DATA = {
       name: SITE_NAME,
       url: SITE_URL,
       description: SITE_DESCRIPTION,
-      founder: { "@type": "Person", name: "Isaac Gong" },
+      founder: [
+        { "@type": "Person", name: "Isaac Gong" },
+        { "@type": "Person", name: "Reyansh Gupta" },
+      ],
       sameAs: ["https://github.com/isaacgong0311-hash/strikelab"],
     },
     {
@@ -183,6 +187,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </AuthProvider>
         </AccessibilityProvider>
         <Analytics />
+        <ActivityBeacon />
       </body>
     </html>
   );

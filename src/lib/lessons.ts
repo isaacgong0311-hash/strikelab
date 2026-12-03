@@ -1,3 +1,5 @@
+import { MONTE_CARLO_LESSON } from "./monteCarloLesson";
+
 export interface SandboxVariable {
   key: string;
   label: string;
@@ -1582,6 +1584,7 @@ print("Tests passed!")
 `,
     },
   },
+  MONTE_CARLO_LESSON,
 ];
 
 export function getLessonById(id: string): Lesson | undefined {

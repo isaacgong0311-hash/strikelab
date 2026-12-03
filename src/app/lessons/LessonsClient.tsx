@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ActionLink } from "@/components/ui/Action";
+import TrackArt from "@/components/visuals/TrackArt";
 import { useProgress } from "@/lib/useProgress";
 import { useSessionResults } from "@/lib/sessions/useSessionResults";
 import { filterHubTracks, hubLessonState, nextHubLesson, type HubTrack, type LessonFilter } from "@/lib/learningHub";
@@ -146,8 +147,21 @@ export default function LessonsClient({ tracks }: { tracks: HubTrack[] }) {
           ) : visible.map((track) => (
             <section className={styles.track} id={track.id} key={track.id} aria-labelledby={`track-title-${track.id}`}>
               <div className={styles.trackHead}>
-                <h2 id={`track-title-${track.id}`}>{track.title}</h2>
-                <p>{track.level} · <span className="sl-num">{track.lessons.length}</span> lessons. {TRACK_OUTCOMES[track.id] ?? track.subtitle}</p>
+                <div className={styles.trackHeadText}>
+                  <h2 id={`track-title-${track.id}`}>{track.title}</h2>
+                  <p>{track.level} · <span className="sl-num">{track.lessons.length}</span> lessons. {TRACK_OUTCOMES[track.id] ?? track.subtitle}</p>
+                  {hasProgress && (() => {
+                    const full = tracks.find((item) => item.id === track.id) ?? track;
+                    const done = full.lessons.filter((lesson) => knownCompleted.has(lesson.id)).length;
+                    return (
+                      <div className={styles.trackProgress}>
+                        <span className={styles.trackBar} aria-hidden="true"><i style={{ width: `${(done / full.lessons.length) * 100}%` }} /></span>
+                        <span className="sl-num">{done} of {full.lessons.length} done</span>
+                      </div>
+                    );
+                  })()}
+                </div>
+                <TrackArt trackId={track.id} />
               </div>
               <ol className={styles.lessonList}>{track.lessons.map((lesson) => {
                 const state = hubLessonState(lesson, knownCompleted, results);
@@ -185,6 +199,13 @@ export default function LessonsClient({ tracks }: { tracks: HubTrack[] }) {
           <section className={styles.tools} aria-labelledby="tools-title">
             <h2 id="tools-title" className={styles.toolsTitle}>Also in the workspace</h2>
             <div className={styles.toolGrid}>
+              <Link href="/train?src=lessons" className={styles.toolCard}>
+                <span className={styles.toolBody}>
+                  <strong>Train</strong>
+                  <span>Daily drills: a mental math sprint, a dice market game and a probability puzzle.</span>
+                </span>
+                <Chevron />
+              </Link>
               <Link href="/lab" className={styles.toolCard}>
                 <span className={styles.toolBody}>
                   <strong>Market Lab</strong>

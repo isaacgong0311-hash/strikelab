@@ -2,6 +2,10 @@ import { getImageProps } from "next/image";
 import Link from "next/link";
 import HomeLabPreview from "@/components/lab/HomeLabPreview";
 import LearningNextStep from "@/components/LearningNextStep";
+import Reveal, { CountUp } from "@/components/motion/Reveal";
+import { MarketTeaser, PuzzleTeaser, SprintTeaser } from "@/components/train/Teasers";
+import train from "@/components/train/train.module.css";
+import MonteCarloHero from "@/components/visuals/MonteCarloHero";
 import { ActionLink, buttonClassName } from "@/components/ui/Action";
 import TrackedLink from "@/components/marketing/TrackedLink";
 import styles from "@/components/marketing/marketing.module.css";
@@ -10,6 +14,7 @@ import { EXAMPLE_CAPSTONES } from "@/lib/demo/exampleCapstones";
 import { TRACKS } from "@/lib/tracks";
 import { PRACTICE_MINUTES } from "@/lib/seasons/practice";
 import { PLANNED_SEASON, seasonPhase, shortSeasonDate } from "@/lib/seasons/planned";
+import { PUZZLES } from "@/lib/train/puzzles";
 
 const TOTAL_LESSONS = TRACKS.reduce((n, t) => n + t.lessons.length, 0);
 const seasonDates = `${shortSeasonDate(PLANNED_SEASON.startsOn)} to ${shortSeasonDate(PLANNED_SEASON.endsOn)}`;
@@ -28,13 +33,20 @@ const { props: shotMobile } = getImageProps({
   src: "/home/practice-round-mobile.png", width: 684, height: 524, alt: SHOT_ALT_MOBILE, sizes: "100vw",
 });
 
+const DRILLS = [
+  { href: "/train/sprint?src=home-drills", title: "Mental math sprint", meta: "2 minutes", body: "As many right answers as you can before the clock runs out.", teaser: <SprintTeaser /> },
+  { href: "/train/market?src=home-drills", title: "Make a market", meta: "About 5 minutes", body: "Quote three hidden dice while a better-informed trader hunts for your mistake.", teaser: <MarketTeaser /> },
+  { href: "/train/puzzle?src=home-drills", title: "Daily puzzle", meta: "One a day", body: "Probability and expected value, with a hint and a worked solution.", teaser: <PuzzleTeaser /> },
+];
+
 /**
- * The homepage, remodel v2 (2026-11-22). One screen of hero, then the three
- * things a student does here (train, compete, prove) with the real practice
- * workspace as the picture, then one short door for clubs and one line on
- * student data. Everything else lives on its own page. Server-rendered, no
- * reveal animation, and every number comes from the curriculum or the season
- * constants, never typed by hand.
+ * The homepage, remodel v3 (2026-11-29). The hero's picture is a live Monte
+ * Carlo simulation (the idea the curriculum builds to), then the numbers, the
+ * train-compete-prove loop, the daily drills, Market Lab, the real practice
+ * workspace, and one door for clubs. Server-rendered and readable without
+ * JavaScript; blocks below the fold fade up once, and every animation stops
+ * under reduced motion. Every number comes from the curriculum, the puzzle
+ * bank or the season constants, never typed by hand.
  */
 export default function HomeView() {
   const [capstone] = EXAMPLE_CAPSTONES;
@@ -53,9 +65,8 @@ export default function HomeView() {
             <p className={home.status}><span className={home.dot} aria-hidden="true" />{seasonStatus} · free for students</p>
             <h1 id="home-title" className={home.headline}>Learn quant finance.<br /><em>Then prove it.</em></h1>
             <p className={home.heroLede}>
-              Short lessons and real Python in your browser. Then free timed
-              challenges with numbers only you get, ranked under a handle, and
-              a record you can show.
+              Short lessons and real Python in your browser. Daily drills that train the way traders think. Then free timed
+              challenges with numbers only you get, ranked under a handle, and a record you can show.
             </p>
             <div className={home.ctaRow}>
               <TrackedLink href="/seasons/practice?src=home-hero" event="hero_cta" eventProps={{ target: "practice-round" }} className={buttonClassName({ className: home.cta })}>
@@ -70,51 +81,122 @@ export default function HomeView() {
             </p>
             <LearningNextStep />
           </div>
-          <HomeLabPreview />
+          <MonteCarloHero />
         </div>
+      </section>
+
+      {/* ── The numbers, all from the code ─────────────────────── */}
+      <section className={home.stats} aria-label="StrikeLab in numbers">
+        <dl className={`${styles.wrap} ${home.statsRow}`}>
+          <div><dt>Lessons with real Python</dt><dd><CountUp value={TOTAL_LESSONS} /></dd></div>
+          <div><dt>Daily puzzles, worked solutions</dt><dd><CountUp value={PUZZLES.length} /></dd></div>
+          <div><dt>Drills to train every day</dt><dd><CountUp value={DRILLS.length} /></dd></div>
+          <div><dt>Installs needed</dt><dd>0</dd></div>
+        </dl>
       </section>
 
       {/* ── What a student does: train, compete, prove ─────────── */}
       <section className={home.section} aria-labelledby="home-loop">
         <div className={styles.wrap}>
-          <h2 id="home-loop" className={home.h2}>Train, compete, prove it.</h2>
-          <ol className={home.loop}>
-            <li className={home.step}>
-              <span className={home.stepNum} aria-hidden="true">01</span>
-              <h3 className={home.h3}>Train</h3>
-              <p className={home.body}>
-                {TOTAL_LESSONS} short lessons. Fill in the missing function, press Run, and tests tell you whether your model is right.
-              </p>
-              <ul className={home.tracks} aria-label="Tracks">
-                {TRACKS.map((t) => (
-                  <li key={t.id}><span>{t.title}</span><span className={home.trackCount}>{t.lessons.length}</span></li>
-                ))}
-              </ul>
-              <Link href="/lessons?src=home-loop" className={home.more}>Browse the lessons<span aria-hidden="true"> →</span></Link>
-            </li>
-            <li className={home.step}>
-              <span className={home.stepNum} aria-hidden="true">02</span>
-              <h3 className={home.h3}>Compete</h3>
-              <p className={home.body}>
-                {PLANNED_SEASON.title} {seasonRuns} {seasonDates}: one timed challenge a week, with numbers nobody else gets and
-                the AI tutor off. StrikeLab scores it after you submit, and you&apos;re ranked under a handle.
-              </p>
-              <Link href="/seasons?src=home-loop" className={home.more}>How seasons work<span aria-hidden="true"> →</span></Link>
-            </li>
-            <li className={home.step}>
-              <span className={home.stepNum} aria-hidden="true">03</span>
-              <h3 className={home.h3}>Prove</h3>
-              <p className={home.body}>
-                Explain why your code works. Top finishes and capstones are checked in a short live conversation before they
-                count, so your record means something.
-              </p>
-              <Link href={`/demo/capstone/${capstone.slug}`} className={home.more}>Read an example capstone<span aria-hidden="true"> →</span></Link>
-            </li>
-          </ol>
+          <Reveal><h2 id="home-loop" className={home.h2}>Train, compete, prove it.</h2></Reveal>
+          <Reveal delay={80}>
+            <ol className={home.loop}>
+              <li className={home.step}>
+                <span className={home.stepNum} aria-hidden="true">01</span>
+                <h3 className={home.h3}>Train</h3>
+                <p className={home.body}>
+                  {TOTAL_LESSONS} short lessons. Fill in the missing function, press Run, and tests tell you whether your model is right.
+                </p>
+                <ul className={home.tracks} aria-label="Tracks">
+                  {TRACKS.map((t) => (
+                    <li key={t.id}><span>{t.title}</span><span className={home.trackCount}>{t.lessons.length}</span></li>
+                  ))}
+                </ul>
+                <Link href="/lessons?src=home-loop" className={home.more}>Browse the lessons<span aria-hidden="true"> →</span></Link>
+              </li>
+              <li className={home.step}>
+                <span className={home.stepNum} aria-hidden="true">02</span>
+                <h3 className={home.h3}>Compete</h3>
+                <p className={home.body}>
+                  {PLANNED_SEASON.title} {seasonRuns} {seasonDates}: one timed challenge a week, with numbers nobody else gets and
+                  the AI tutor off. StrikeLab scores it after you submit, and you&apos;re ranked under a handle.
+                </p>
+                <Link href="/seasons?src=home-loop" className={home.more}>How seasons work<span aria-hidden="true"> →</span></Link>
+              </li>
+              <li className={home.step}>
+                <span className={home.stepNum} aria-hidden="true">03</span>
+                <h3 className={home.h3}>Prove</h3>
+                <p className={home.body}>
+                  Explain why your code works. Top finishes and capstones are checked in a short live conversation before they
+                  count, so your record means something.
+                </p>
+                <Link href={`/demo/capstone/${capstone.slug}`} className={home.more}>Read an example capstone<span aria-hidden="true"> →</span></Link>
+              </li>
+            </ol>
+          </Reveal>
+        </div>
+      </section>
 
-          <div className={home.practice}>
+      {/* ── Daily drills ──────────────────────────────────────── */}
+      <section className={`${home.section} ${home.band}`} aria-labelledby="home-drills">
+        <div className={styles.wrap}>
+          <Reveal className={home.sectionHead}>
+            <div>
+              <h2 id="home-drills" className={home.h2}>Warm up like a trader.</h2>
+              <p className={home.body}>
+                Three short drills on the skills trading desks lean on: quick arithmetic, expected value, and pricing a bet
+                when someone might know more than you. No account, a few minutes a day.
+              </p>
+            </div>
+            <Link href="/train?src=home-drills" className={home.more}>All drills<span aria-hidden="true"> →</span></Link>
+          </Reveal>
+          <Reveal delay={100}>
+            <ul className={train.drills}>
+              {DRILLS.map((d) => (
+                <li key={d.href} className={train.drill}>
+                  <div className={train.drillPreview}>{d.teaser}</div>
+                  <div className={train.drillBody}>
+                    <p className={train.drillMeta}>{d.meta}</p>
+                    <h3 className={train.h3}><Link href={d.href} className={train.drillLink}>{d.title}</Link></h3>
+                    <p className={train.body}>{d.body}</p>
+                    <div className={train.drillFoot}>
+                      <span />
+                      <span className={train.drillGo} aria-hidden="true">Play <span>→</span></span>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── Market Lab: the model, live ───────────────────────── */}
+      <section className={home.section} aria-labelledby="home-lab">
+        <div className={`${styles.wrap} ${home.labGrid}`}>
+          <Reveal className={home.labCopy}>
+            <h2 id="home-lab" className={home.h2}>Change one number. Watch the price move.</h2>
+            <p className={home.body}>
+              Market Lab is the pricing model with the hood up. Drag volatility, time or the stock price and watch the option
+              value answer, then run the experiments that explain why.
+            </p>
+            <ul className={home.checks}>
+              <li>Three guided experiments: volatility, time and direction</li>
+              <li>The same model the lessons have you build in Python</li>
+              <li>No account, nothing to install</li>
+            </ul>
+            <Link href="/lab?src=home-lab" className={home.more}>Open Market Lab<span aria-hidden="true"> →</span></Link>
+          </Reveal>
+          <Reveal delay={120}><HomeLabPreview /></Reveal>
+        </div>
+      </section>
+
+      {/* ── The practice round: real product UI is the picture ─── */}
+      <section className={`${home.section} ${home.sectionTight}`} aria-labelledby="home-practice">
+        <div className={styles.wrap}>
+          <Reveal className={home.practice}>
             <div className={home.practiceCopy}>
-              <h3 className={home.h3}>Try the practice round first</h3>
+              <h2 id="home-practice" className={home.h2Small}>Try the practice round first</h2>
               <p className={home.body}>
                 The same workspace as a season challenge: your own numbers, a {PRACTICE_MINUTES}-minute clock that
                 doesn&apos;t pause, and checks you run yourself. Nothing is scored, and no account is needed.
@@ -132,7 +214,7 @@ export default function HomeView() {
               </picture>
               <figcaption>The practice round, with sample numbers.</figcaption>
             </figure>
-          </div>
+          </Reveal>
         </div>
       </section>
 

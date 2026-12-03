@@ -49,11 +49,11 @@ No new strategy documents. No new tracks. No new integrations. No features befor
 1. [x] Season 1 pre-flight on a staging build (`season-preflight` skill): invite, join, handle, timed attempt, official score, record page, defense sign-off. Fix what breaks. *(Nov 22: code blockers fixed in #94. Nov 27: full re-check after #104-#107 — all season-integrity rules confirmed, no product regressions in 646 vitest + 33 Playwright specs, production matches master. Still unverified end to end: a real signed-in browser attempt through /record (the Nov 23 rehearsal verified this directly against the production DB instead). `docs/gtm/season-preflight-2026-11-27.md`.)*
 2. [x] R4: reach the first Run sooner on lessons, and check coding on a phone *(#96, Nov 22)* (`docs/superpowers/plans/2026-11-16-remodel-work-plan.md`).
 3. [x] Design polish rows 4, 5, 6 *(remodel v2: #93, #95, #96, #98, #99, #101)* (`polish-ui` skill, `docs/superpowers/plans/2026-11-19-design-polish-plan.md`).
-4. [ ] Draft PR #79: rebase or close with a one-line reason.
-5. [ ] Triage the `npm audit` findings beyond Next: which are production dependencies, which are dev-only.
+4. [ ] Draft PR #79: rebase or close with a one-line reason. *(Dec 2: recommend close. It adds an options track and an AI mistake-coaching route, both against the stop-doing list, plus outreach drafts in Isaac's voice. Waiting on Isaac to close it.)*
+5. [x] Triage the `npm audit` findings beyond Next: which are production dependencies, which are dev-only. *(Dec 2: `docs/trust/npm-audit-2026-12-02.md`. Nothing reachable at runtime. `npm audit fix` is lockfile-only but includes minor bumps (Sentry 10.67 → 10.78), so it waits for Isaac's OK.)*
 6. [ ] Delete legacy `globals.css` selectors as pages move to tokens (R5). *(About 1,400 lines gone across #93, #96, #98, #100; settings, dashboard db-*, playground pg-* remain.)*
 
-**Tools in the repo.** Skills: `ship`, `season-preflight`, `polish-ui`, `season-watch`, `fan-out`. Subagents (`.claude/agents/`): `qa-walkthrough`, `pr-reviewer`, `season-doctor`, `claims-auditor`.
+**Tools in the repo.** Skills: `ship`, `season-preflight`, `polish-ui`, `season-watch`, `fan-out`. Subagents (`.claude/agents/`): `qa-walkthrough`, `pr-reviewer`, `season-doctor`, `claims-auditor`. Codex gets the same skills in `.agents/skills/` and the same reviewers in `.codex/agents/`; when you change one copy, change the other.
 
 ## Weekly (30 minutes, same slot)
 Contacts, replies, calls, yeses, payer split (`npm run pipeline`); the single biggest bottleneck; one decision, logged in `docs/gtm/decision-log.md`.

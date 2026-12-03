@@ -49,6 +49,13 @@ export const STORED_DATA: StoredData[] = [
     others: "Someone with an active link sees the handle and verified items, never the token's owner id or private notes",
   },
   {
+    what: "Anonymous activity days: a random id the browser makes for itself, the date, and the kind of activity (a visit, a lesson, a drill). No name, account, email or IP address, and nothing is sent when the browser asks not to be tracked",
+    tables: ["activity_days"],
+    student: "No: it isn't linked to their account",
+    leader: "No",
+    others: "Only the founder, as totals: how many people use StrikeLab each day and how many come back",
+  },
+  {
     what: "Intensive waitlist (a parent's email, the student's grade, an optional note)",
     tables: ["intensive_waitlist"],
     student: "No",

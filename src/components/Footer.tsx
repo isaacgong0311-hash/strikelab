@@ -21,6 +21,7 @@ const NAV_GROUPS: { title: string; links: FooterLink[] }[] = [
     title: "Product",
     links: [
       { href: "/lessons",    label: "Lessons" },
+      { href: "/train",      label: "Train" },
       { href: "/lab",        label: "Market Lab" },
       { href: "/playground", label: "Playground" },
       { href: "/seasons",    label: "Seasons" },

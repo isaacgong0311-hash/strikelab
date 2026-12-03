@@ -15,6 +15,7 @@ type NavItem = { href: string; label: string };
 const PRIMARY: NavItem[] = [
   { href: "/dashboard",   label: "Dashboard" },
   { href: "/lessons",     label: "Lessons" },
+  { href: "/train",       label: "Train" },
   { href: "/lab",         label: "Market Lab" },
   { href: "/playground",  label: "Playground" },
   { href: "/seasons",     label: "Seasons" },
@@ -41,6 +42,7 @@ const TEACHER: NavItem[] = [
 const VISITOR: NavItem[] = [
   { href: "/seasons",    label: "Seasons" },
   { href: "/lessons",    label: "Lessons" },
+  { href: "/train",      label: "Train" },
   { href: "/lab",        label: "Market Lab" },
   { href: "/clubs",      label: "For clubs" },
   { href: "/intensive",  label: "For parents" },

@@ -10,6 +10,7 @@
  */
 
 import { track } from "@vercel/analytics";
+import { logActivity } from "./activity/client";
 import { getAttribution } from "./attribution";
 import { isLearningDestination, readLearningNextStep } from "./learningNextStep";
 
@@ -24,6 +25,7 @@ export function trackLessonStart(lessonId: string) {
 /** User passes the coding exercise unit tests */
 export function trackTestsPassed(lessonId: string) {
   track("tests_passed", { lessonId });
+  logActivity("lesson");
 }
 
 /** User clicks "Next lesson" — lesson fully complete */
@@ -63,6 +65,14 @@ export function trackVisualizerInteraction(param: "S" | "K" | "T" | "r" | "sigma
   track("visualizer_interaction", { param });
 }
 
+// ─── Train (daily drills) ─────────────────────────────────────────────────────
+
+/** A drill finished: a sprint, a market game, or a puzzle solved. */
+export function trackTrainFinish(drill: string, score: number) {
+  track("train_finish", { drill, score, ...getAttribution() });
+  logActivity(drill.startsWith("sprint") ? "train_sprint" : drill === "market" ? "train_market" : "train_puzzle");
+}
+
 // ─── Bite-sized sessions ──────────────────────────────────────────────────────
 
 /** Learner opens a session in the session player */
@@ -79,6 +89,7 @@ export function trackStepAnswered(sessionId: string, stepId: string, kind: strin
 /** Learner reaches the session-complete screen */
 export function trackSessionComplete(sessionId: string, accuracy: number, durationMs: number) {
   track("session_complete", { sessionId, accuracy, durationSec: Math.round(durationMs / 1000) });
+  logActivity("session");
 }
 
 // ─── Leader funnel (frontend plan FE-11) ──────────────────────────────────────

@@ -5,6 +5,7 @@ import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { privatePageMetadata } from "@/lib/seo";
 import { isFounder } from "@/lib/admin/founder";
 import { loadFounderMetrics, type FounderCohortRow } from "@/lib/admin/loadFounderMetrics";
+import { COHORT_WEEKS, formatRate, loadActivityMetrics } from "@/lib/admin/activityMetrics";
 import { shortWeek } from "@/lib/admin/chartScale";
 import WeeklyChart from "./WeeklyChart";
 import styles from "./metrics.module.css";
@@ -36,7 +37,7 @@ export default async function FounderMetricsPage() {
     );
   }
 
-  const { cohorts, growth } = await loadFounderMetrics(admin);
+  const [{ cohorts, growth }, activity] = await Promise.all([loadFounderMetrics(admin), loadActivityMetrics(admin)]);
   const latest = growth.at(-1);
   const previous = growth.at(-2);
 
@@ -145,6 +146,94 @@ export default async function FounderMetricsPage() {
           </div>
         </>
       )}
+
+      <section aria-labelledby="usage" className={styles.section}>
+        <h2 id="usage" className={styles.h2}>Usage and retention</h2>
+        <p className={styles.muted}>
+          Everyone, not just cohorts: anonymous device counts from <code>activity_days</code> (migration 0027), production
+          only. A learner is a device that did something (a lesson, a short session, a drill, a practice round or a season
+          attempt); a visitor only loaded a page. Days are each device&apos;s local day. For scale, a16z&apos;s published
+          &ldquo;good&rdquo; bar for social apps is D1 60%, D7 40%, D30 25%{" "}
+          (<a href="https://a16z.com/do-you-have-lightning-in-a-bottle-how-to-benchmark-your-social-app/" rel="noopener noreferrer" target="_blank">source</a>).
+        </p>
+        {activity.status === "missing" ? (
+          <p className={styles.muted}>
+            Nothing is being counted yet. Apply <code>supabase/migrations/0027_activity_days.sql</code> in the Supabase SQL
+            editor and numbers start the same day.
+          </p>
+        ) : activity.status === "error" ? (
+          <p className={styles.muted}>Couldn&apos;t read activity: {activity.message}</p>
+        ) : (
+          <>
+            <dl className={styles.kpis}>
+              <div className={`${styles.tile} ${styles.hero}`}>
+                <dt>Learners, last 7 days</dt>
+                <dd>{activity.metrics.wau}</dd>
+                <span className={styles.delta}>
+                  {activity.metrics.wowPct === null ? "No prior week yet" : `${change(activity.metrics.wowPct)} vs the 7 days before`}
+                </span>
+              </div>
+              <div className={styles.tile}>
+                <dt>Learners today</dt>
+                <dd>{activity.metrics.learnersToday}</dd>
+              </div>
+              <div className={styles.tile}>
+                <dt>New learners, last 7 days</dt>
+                <dd>{activity.metrics.newLearnersWeek}</dd>
+              </div>
+              <div className={styles.tile}>
+                <dt>Visitors, last 7 days</dt>
+                <dd>{activity.metrics.visitorsWeek}</dd>
+              </div>
+            </dl>
+            <dl className={styles.kpis}>
+              <div className={styles.tile}><dt>Day-1 retention</dt><dd className={styles.small}>{formatRate(activity.metrics.d1)}</dd></div>
+              <div className={styles.tile}><dt>Day-7 retention</dt><dd className={styles.small}>{formatRate(activity.metrics.d7)}</dd></div>
+              <div className={styles.tile}><dt>Day-30 retention</dt><dd className={styles.small}>{formatRate(activity.metrics.d30)}</dd></div>
+              <div className={styles.tile}><dt>Learners ever</dt><dd>{activity.metrics.totalLearners}</dd></div>
+            </dl>
+            <div className={styles.charts}>
+              <WeeklyChart
+                title="Learners per day, last 28 days"
+                unit="learners"
+                kind="columns"
+                period="day"
+                points={activity.metrics.daily.map((d) => ({ week: d.day, value: d.learners }))}
+              />
+              <WeeklyChart
+                title="Visitors per day, last 28 days"
+                unit="visitors"
+                kind="line"
+                period="day"
+                points={activity.metrics.daily.map((d) => ({ week: d.day, value: d.visitors }))}
+              />
+            </div>
+            {activity.metrics.cohorts.length > 0 && (
+              <div className={styles.tableWrap}>
+                <table className={styles.table}>
+                  <caption>Weekly cohorts: share of each week&apos;s new learners active again in later weeks</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">First week</th>
+                      <th scope="col">Learners</th>
+                      {Array.from({ length: COHORT_WEEKS }, (_, i) => <th key={i} scope="col">Week {i}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {activity.metrics.cohorts.map((c) => (
+                      <tr key={c.week}>
+                        <th scope="row">{shortWeek(c.week)}</th>
+                        <td>{c.size}</td>
+                        {c.weeks.map((w, i) => <td key={i}>{w === null ? "" : `${w}%`}</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </>
+        )}
+      </section>
 
       <section aria-labelledby="elsewhere">
         <h2 id="elsewhere" className={styles.h2}>Not on this page</h2>
