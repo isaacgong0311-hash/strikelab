@@ -11,6 +11,7 @@ const PUBLIC_ROUTES = [
   "/settings",
   "/pricing",
   "/clubs",
+  "/investing-unit",
   "/pilot",
   "/demo",
   "/demo?view=student",

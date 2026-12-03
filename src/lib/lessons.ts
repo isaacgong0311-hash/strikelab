@@ -17,7 +17,7 @@ export interface SandboxVariable {
  * the end. `afterSectionId` matches a slugified <h2> id from the lesson's
  * table of contents (see src/lib/lessonToc.ts).
  *
- * `computeId` keys into the registry in FormulaSandbox.tsx rather than
+ * `computeId` keys into the registry in src/lib/sandboxCompute.ts rather than
  * holding an actual function — this data flows from a Server Component
  * (the lesson page) into a Client Component prop, and functions can't cross
  * that boundary (they're not serializable).
