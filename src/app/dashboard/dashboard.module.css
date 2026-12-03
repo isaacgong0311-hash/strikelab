@@ -1,0 +1,556 @@
+/*
+ * The full learning dashboard: shown to a signed-out visitor who has progress
+ * saved on this device. (Signed-in students get StudentHomeClient instead.)
+ * Moved out of globals.css (R5). `.db-panel*` and `.db-mini-bar*` stay global
+ * because the class pages and settings share them.
+ */
+
+.root {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 36px 24px 100px;
+  font-family: var(--font-ui), system-ui, sans-serif;
+}
+
+/* ── Hero ── */
+.hero {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.heroContent { padding: 32px 36px 28px; }
+.heroEyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-bottom: 10px;
+}
+.heroH {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(26px, 3.8vw, 40px);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+.heroSub { font-size: 14px; color: var(--ink-2); margin-bottom: 22px; }
+.heroActions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 24px;
+  background: var(--grass);
+  color: #fff;
+  border-radius: var(--r-sm);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background var(--sl-motion-fast) var(--sl-ease);
+  box-shadow: none;
+}
+.ctaBtn:hover { background: var(--grass-d); }
+.ghostBtn {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  /* Quiet via color, not opacity: 0.7 opacity on ink-2 fell to 3.5:1. */
+  color: var(--muted);
+  transition: color .12s;
+}
+.ghostBtn:hover { color: var(--ink); }
+.heroProgressWrap { padding: 0; }
+
+/* thin progress bar at bottom of hero */
+/* ── Metric tiles ── */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.metric {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+}
+.metricV {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.1;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.metricL {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-top: 6px;
+}
+
+/* ── Row 2: XP ring + heatmap ── */
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.levelChip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--r-full);
+}
+.streakPill {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+.panelNote { font-size: 13px; color: var(--ink-3); line-height: 1.5; margin-top: 12px; }
+
+/* XP ring layout */
+.ringLayout { display: flex; align-items: center; gap: 22px; }
+.ringWrap { position: relative; flex-shrink: 0; }
+.ringLabel {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  pointer-events: none;
+}
+.ringPct {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+.ringSub {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-top: 3px;
+}
+.ringInfo { flex: 1; }
+.ringName {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 21px;
+  line-height: 1.1;
+  margin-bottom: 5px;
+  letter-spacing: -0.03em;
+}
+.ringXp { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); margin-bottom: 3px; }
+.ringNeeded { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); margin-bottom: 14px; }
+.levelTrack { display: flex; gap: 6px; margin-bottom: 5px; }
+.levelPip {
+  flex: 1; height: 4px;
+  border-radius: var(--r-full);
+  transition: background .4s;
+}
+.levelLabels {
+  display: flex;
+  gap: 6px;
+}
+.levelLbl {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+/* Difficulty-tier breakdown */
+.tierList { display: flex; flex-direction: column; gap: 18px; }
+.tierHead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; }
+.tierName { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; }
+.tierCount { font-family: var(--font-display), Georgia, serif; font-weight: 700; font-size: 16px; color: var(--ink); }
+.tierCountSep { font-size: 13px; color: var(--ink-3); font-weight: 400; }
+
+/* ── Section headers ── */
+.sectionHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 28px 0 14px;
+}
+.sectionTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+}
+.sectionMeta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+/* ── Track tabs ── */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.tab:hover {
+  border-color: var(--tc, var(--grass));
+  color: var(--ink);
+}
+.tab.active {
+  border-color: var(--tc, var(--grass));
+  background: color-mix(in srgb, var(--tc, var(--grass)) 10%, var(--card));
+  color: var(--ink);
+}
+.tabGlyph { font-size: 14px; }
+.tabName { font-weight: 600; }
+/* Full opacity: 0.55 dropped this label below 4.5:1 (was a v3 override in foundation.css). */
+.tabProg { margin-left: 4px; font-size: 11px; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1, "zero" 1; }
+
+/* ── Track panel ── */
+.trackPanel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--sl-shadow-1);
+}
+.trackTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.trackTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  margin-bottom: 3px;
+}
+.trackSub { font-size: 13px; color: var(--ink-2); }
+.trackCount {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1;
+  text-align: right;
+}
+.trackCountSep {
+  font-size: 20px;
+  color: var(--ink-3);
+  font-weight: 400;
+}
+
+/* track mini-bar gap */
+.trackPanel :global(.db-mini-bar) { margin: 0 0 18px; border-radius: var(--r-full); }
+.trackPanel :global(.db-mini-bar-fill) { border-radius: var(--r-full); }
+
+/* certificate claim CTA — shown once a track hits 100% */
+.certCta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid;
+  border-radius: var(--r-lg);
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.certCtaTitle {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+.certCtaSub { font-size: 12px; color: var(--ink-2); }
+.certCtaBtn {
+  flex-shrink: 0;
+  padding: 9px 16px;
+  border: none;
+  border-radius: var(--r-sm);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+.certCtaBtn:hover { opacity: 0.85; }
+.certCtaBtn:disabled { opacity: 0.6; cursor: default; }
+
+/* A divided list inside the card rather than a stack of grey slabs. */
+.lessonList { display: flex; flex-direction: column; gap: 2px; }
+.lessonRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  background: transparent;
+  transition: background .15s, border-color .15s;
+  text-decoration: none;
+}
+.lessonRow + .lessonRow:not(.current) { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--sl-text, #17201b) 7%, transparent); }
+.lessonRow:hover {
+  border-color: color-mix(in srgb, var(--tc, var(--grass)) 35%, transparent);
+  background: color-mix(in srgb, var(--tc, var(--grass)) 6%, transparent);
+}
+.lessonRow.current {
+  border-color: color-mix(in srgb, var(--tc, var(--grass)) 60%, transparent);
+  background: color-mix(in srgb, var(--tc, var(--grass)) 8%, var(--card));
+}
+.lessonRow.done { opacity: 0.6; }
+.lessonCircle {
+  width: 28px; height: 28px;
+  border-radius: var(--r-sm);
+  display: grid; place-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  transition: all .15s;
+}
+.lessonText { flex: 1; min-width: 0; }
+.lessonName {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color .15s;
+}
+.lessonDur {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+.nextBadge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: white;
+  padding: 3px 8px;
+  border-radius: var(--r-full);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.doneTick { font-size: 13px; flex-shrink: 0; }
+
+/* ── Bottom: up-next + quick actions ── */
+.bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+/* Featured next lesson */
+.feat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--sl-shadow-1);
+  position: relative;
+  overflow: hidden;
+}
+.featLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--grass);
+  margin-bottom: 10px;
+}
+.featTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+.featSub {
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.55;
+  margin-bottom: 16px;
+  flex: 1;
+}
+.featPills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  background: var(--bg2);
+  padding: 4px 10px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--line);
+}
+.featBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px;
+  background: var(--grass);
+  color: white;
+  border-radius: var(--r-md);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  transition: background var(--sl-motion-fast) var(--sl-ease);
+  box-shadow: none;
+}
+.featBtn:hover { background: var(--grass-d); }
+
+/* Quick actions */
+.actions { display: flex; flex-direction: column; gap: 10px; }
+.action {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sl-shadow-1);
+  transition: border-color .12s;
+  flex: 1;
+}
+.action:hover { border-color: var(--line-2); }
+.actionIcon {
+  width: 44px; height: 44px;
+  border-radius: var(--sl-radius-sm);
+  display: grid; place-items: center;
+  /* One neutral tile, not three tinted ones (design polish plan, row 2). */
+  border: 1px solid var(--sl-border);
+  color: var(--sl-brand-strong);
+  font: 500 20px/1 var(--sl-font-code);
+  flex-shrink: 0;
+}
+.actionCopy { flex: 1; }
+.actionT {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+}
+.actionS { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+.actionArr { font-size: 20px; color: var(--ink-3); }
+
+/* ── Achievements ── */
+.achGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 48px;
+}
+.ach {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 20px 14px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-align: center;
+  transition: all .2s;
+  overflow: hidden;
+}
+/* Unlocked reads as a crisp brand outline, not an amber glow (design polish plan, row 2). */
+.ach.unlocked { border-color: var(--sl-brand); }
+.achIcon {
+  font-size: 30px;
+  line-height: 1;
+  filter: grayscale(1) opacity(0.28);
+  transition: filter .25s;
+}
+.ach.unlocked .achIcon { filter: none; }
+.achName {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.2;
+}
+.ach.unlocked .achName { color: var(--ink); }
+.achDesc {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-3);
+  line-height: 1.45;
+}
+.achCheck {
+  position: absolute;
+  top: 10px; right: 10px;
+  font: 700 12px/1 var(--sl-font-code);
+  color: var(--sl-brand);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .achGrid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 700px) {
+  .metrics { grid-template-columns: repeat(2, 1fr); }
+  .row2 { grid-template-columns: 1fr; }
+  .bottom { grid-template-columns: 1fr; }
+  .achGrid { grid-template-columns: repeat(2, 1fr); }
+  .heroContent { padding: 24px 22px 22px; }
+}
+@media (max-width: 480px) {
+  .metrics { grid-template-columns: 1fr 1fr; }
+  .achGrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (forced-colors: active) {
+  .nextBadge { border: 1px solid currentColor; }
+}
