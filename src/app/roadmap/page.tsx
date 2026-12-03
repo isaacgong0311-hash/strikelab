@@ -212,7 +212,7 @@ export default function RoadmapPage() {
             Request feature →
           </ActionLink>
           <ActionLink href="/about" variant="secondary">
-            About the founder
+            About the founders
           </ActionLink>
         </div>
       </div>
