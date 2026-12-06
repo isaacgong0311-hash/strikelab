@@ -59,7 +59,7 @@ No new strategy documents. No new tracks. No new integrations. No features befor
 
 7. [x] `/investing-unit`: a seven-period investing unit (one lesson a day) for high-school personal finance courses, built only from the existing Investing Fundamentals lessons, sandboxes and quizzes, mapped to the 2021 national grade-12 Investing standards. *(Dec 3: Isaac approved pitching it as "the investing unit alongside the course you already teach", not as financial literacy. Answer keys are tested against the sandbox math in `src/lib/teach/investingUnit.test.ts`.)*
 8. [x] Season 1 finale (#119, Dec 6): a recap for each student once the last week closes, and a "tell me when Season 2 opens" list that stays reachable after Season 2 is seeded. Needs migration 0028.
-9. [ ] Daily scoring without a laptop (#121): a GitHub Actions workflow, off until Isaac adds its secrets.
+9. [x] Daily scoring without a laptop (#121, merged Dec 6): the `Season scoring` workflow, off until Isaac adds its three secrets. A manual dry run on Dec 6 with no secrets skipped every step after the gate and passed, as designed.
 10. [ ] Dec 20: the Season 1 report (`season-watch`). **Prepared Dec 6:** the draft is `docs/gtm/season-1-report.md` and its one-paste query is `scripts/metrics/season-1-report.sql` (tested in `season1Report.db.test.ts`). Left: keep section 5 current through Dec 20, then fill the blanks once Isaac has run the query.
 
 **Tools in the repo.** Skills: `ship`, `season-preflight`, `polish-ui`, `season-watch`, `fan-out`. Subagents (`.claude/agents/`): `qa-walkthrough`, `pr-reviewer`, `season-doctor`, `claims-auditor`. Codex gets the same skills in `.agents/skills/` and the same reviewers in `.codex/agents/`; when you change one copy, change the other.

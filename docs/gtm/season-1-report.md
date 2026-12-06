@@ -2,7 +2,7 @@
 
 A skeleton with blanks. Every blank names where its number comes from. Most come from one paste of `scripts/metrics/season-1-report.sql` into the production Supabase SQL editor; "row N" means the row whose `ord` is N. Leave a blank empty until its query has filled it. Never write a zero for "not run yet".
 
-**Run the queries only after** week 3 has closed (Dec 20, 23:59 New York) **and** a scoring run has happened since: `npm run season:score -- --apply`, or the `Season scoring` workflow from PR #121 once it's merged and its three secrets are set. Rows 18 and 19 should then read 0. If either doesn't, the scores below aren't final: say so in the first line of the report.
+**Run the queries only after** week 3 has closed (Dec 20, 23:59 New York) **and** a scoring run has happened since: `npm run season:score -- --apply`, or the `Season scoring` workflow (#121) once its three secrets are set. Rows 18 and 19 should then read 0. If either doesn't, the scores below aren't final: say so in the first line of the report.
 
 | Run details | Value |
 |---|---|
@@ -87,7 +87,7 @@ Filled from what has been checked so far. Add anything a leader or student repor
 | Date | What happened | Who it hit | Fix | Still open? |
 |---|---|---|---|---|
 | Dec 6 | Vercel's runtime-error view showed no errors for the 7 days before Dec 6, its longest window. How far back this plan keeps logs isn't confirmed, and Sentry wasn't checked. The support log was empty. | | | |
-| Season-long | Official scores post only when someone runs the scorer against production. Until then, submitted work shows as waiting. | Every player, for as long as each gap lasted | PR #121: a daily scheduled scorer that does nothing until its three repository secrets are added | |
+| Season-long | Official scores post only when someone runs the scorer against production. Until then, submitted work shows as waiting. | Every player, for as long as each gap lasted | #121 (merged Dec 6): a daily scheduled scorer that does nothing until its three repository secrets are added | |
 | Dec 6 | The "Tell me when Season 2 opens" button stays hidden until migration 0028 is applied. | Players in the last week | Apply 0028 | |
 
 ## 6. The next change
