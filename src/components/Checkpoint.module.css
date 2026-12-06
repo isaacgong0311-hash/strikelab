@@ -1,0 +1,131 @@
+/* Inline checkpoints: a single retrieval question dropped between lesson
+   sections. Styled as an aside that interrupts the reading flow deliberately;
+   it should feel like a pause, not like another paragraph.
+   Moved from globals.css (.cp-*) and foundation.css (.cp-fieldset) unchanged. */
+
+.root {
+  margin: 28px 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line-2);
+  border-left: 3px solid var(--sky);
+  border-radius: var(--r-lg);
+  background: var(--paper-3);
+}
+.root.correct { border-left-color: var(--grass); background: var(--grass-tint); }
+.root.wrong   { border-left-color: var(--coral); background: var(--coral-tint); }
+
+.head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 9px;
+}
+.label {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3);
+}
+.verdict {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700;
+}
+.root.correct .verdict { color: var(--grass); }
+.root.wrong   .verdict { color: var(--coral); }
+
+.question {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 15px; font-weight: 600; line-height: 1.45;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 640px) { .options { grid-template-columns: 1fr; } }
+
+.opt {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 13px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  background: var(--paper-2);
+  color: var(--ink);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 13px; line-height: 1.4; text-align: left;
+  cursor: pointer;
+  transition: border-color .12s, background .12s, transform .1s, opacity .12s;
+}
+.opt:hover:not(:disabled) {
+  border-color: var(--grass);
+  background: var(--grass-tint);
+  transform: translateY(-1px);
+}
+.opt:disabled { cursor: default; }
+.opt.isCorrect { border-color: var(--grass); background: var(--grass-tint); }
+.opt.isWrong   { border-color: var(--coral); background: var(--coral-tint); }
+.opt.isDim     { opacity: .5; }
+
+.letter {
+  flex-shrink: 0;
+  width: 21px; height: 21px;
+  display: grid; place-items: center;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  color: var(--ink-3);
+}
+.opt.isCorrect .letter { background: var(--grass); border-color: var(--grass); color: #fff; }
+.opt.isWrong   .letter { background: var(--coral); border-color: var(--coral); color: #fff; }
+
+.explain {
+  margin: 12px 0 0;
+  font-size: 12.5px; line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* The question is a fieldset legend so screen readers group the options. */
+.fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.fieldset > legend { width: 100%; }
+
+/* Motion: a correct answer pops, a wrong one shakes once. */
+@keyframes pop {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.015); }
+  100% { transform: scale(1); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  22%      { transform: translateX(-5px); }
+  55%      { transform: translateX(4px); }
+  80%      { transform: translateX(-2px); }
+}
+.root.correct { animation: pop .38s cubic-bezier(.34,1.4,.64,1); }
+.root.wrong   { animation: shake .34s ease-in-out; }
+
+/* The chosen option gets a quick scale so the click lands physically. */
+@keyframes chosen {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+.opt.isCorrect { animation: chosen .34s cubic-bezier(.34,1.5,.64,1); }
+
+/* Explanation slides in rather than snapping. */
+@keyframes explainIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.explain { animation: explainIn .26s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .root.correct, .root.wrong, .opt.isCorrect, .explain {
+    animation: none !important;
+  }
+}
+
+/* Tabular numerals so "Checkpoint 10" doesn't shift its neighbours. */
+.label {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}

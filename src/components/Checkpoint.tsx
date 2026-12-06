@@ -2,6 +2,7 @@
 import { useState } from "react";
 import type { QuizQuestion } from "@/lib/quizzes";
 import { trackQuizAnswer } from "@/lib/analytics";
+import styles from "./Checkpoint.module.css";
 
 const LETTERS = ["A", "B", "C", "D"] as const;
 
@@ -39,27 +40,27 @@ export default function Checkpoint({
   }
 
   return (
-    <aside className={`cp${answered ? (isCorrect ? " correct" : " wrong") : ""}`} aria-label={`Checkpoint ${index}`}>
-      <div className="cp-head">
-        <span className="cp-label">Checkpoint {index}</span>
+    <aside className={`${styles.root}${answered ? ` ${isCorrect ? styles.correct : styles.wrong}` : ""}`} aria-label={`Checkpoint ${index}`}>
+      <div className={styles.head}>
+        <span className={styles.label}>Checkpoint {index}</span>
         {answered && (
-          <span className="cp-verdict" role="status">{isCorrect ? "Correct" : "Not quite"}</span>
+          <span className={styles.verdict} role="status">{isCorrect ? "Correct" : "Not quite"}</span>
         )}
       </div>
 
-      <fieldset className="cp-fieldset">
-      <legend className="cp-q">{question.question}</legend>
-      <div className="cp-options">
+      <fieldset className={styles.fieldset}>
+      <legend className={styles.question}>{question.question}</legend>
+      <div className={styles.options}>
         {question.options.map((opt, i) => {
-          let cls = "cp-opt";
+          let cls = styles.opt;
           if (answered) {
-            if (i === question.correct) cls += " is-correct";
-            else if (i === chosen) cls += " is-wrong";
-            else cls += " is-dim";
+            if (i === question.correct) cls += ` ${styles.isCorrect}`;
+            else if (i === chosen) cls += ` ${styles.isWrong}`;
+            else cls += ` ${styles.isDim}`;
           }
           return (
             <button key={i} type="button" className={cls} onClick={() => choose(i)} disabled={answered} aria-label={`${LETTERS[i]}. ${opt}`}>
-              <span className="cp-letter">{LETTERS[i]}</span>
+              <span className={styles.letter}>{LETTERS[i]}</span>
               <span>{opt}</span>
             </button>
           );
@@ -67,7 +68,7 @@ export default function Checkpoint({
       </div>
       </fieldset>
 
-      {answered && <p className="cp-explain" role="status" aria-live="polite">{isCorrect ? "Correct. " : "Not quite. "}{question.explanation}</p>}
+      {answered && <p className={styles.explain} role="status" aria-live="polite">{isCorrect ? "Correct. " : "Not quite. "}{question.explanation}</p>}
     </aside>
   );
 }

@@ -385,14 +385,11 @@ input[type="range"]::-moz-range-track {
   transition: background var(--sl-motion-fast) var(--sl-ease), border-color var(--sl-motion-fast) var(--sl-ease);
   cursor: pointer;
 }
-.v2-btn .v2-arr { position: relative; z-index: 2; transition: transform 180ms cubic-bezier(.2,.7,.3,1); }
 .v2-btn:hover { background: var(--sl-brand-strong); }
-.v2-btn:hover .v2-arr { transform: translateX(3px); }
 .v2-btn.ghost { background: var(--sl-surface); color: var(--sl-text); border: 1px solid var(--sl-border-strong); }
 .v2-btn.ghost:hover { background: var(--sl-surface-raised); border-color: var(--sl-border-strong); }
 .v2-btn.text { background: transparent; color: var(--fg-mute); padding-left: 8px; padding-right: 8px; font-weight: 600; }
 .v2-btn.text:hover { color: var(--fg); background: transparent; }
-.v2-btn.text:hover .v2-arr { transform: translateX(3px); }
 .v2-btn.sm { padding: 9px 16px; font-size: 13px; border-radius: var(--r-sm); }
 
 /* ─── Page-load fade-in (applied to <main>) ──────────────────────────── */
@@ -456,15 +453,6 @@ html.sl-motion-ready:not([data-motion="reduce"]) :is(.v2-rise, .v2-page-head)[da
   from { opacity: 0; transform: translateY(14px) scale(0.98); }
   to   { opacity: 1; transform: translateY(0) scale(1); }
 }
-
-/* ── FAQ smooth accordion ────────────────────────────────────────────── */
-.sl-faq-answer {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 280ms cubic-bezier(.2,.7,.3,1);
-}
-.sl-faq-answer.open { grid-template-rows: 1fr; }
-.sl-faq-answer > div { overflow: hidden; }
 
 /* ══════════════════════════════════════════════════════════════════════════
    QUIZ COMPONENT
@@ -716,42 +704,6 @@ html.sl-motion-ready:not([data-motion="reduce"]) :is(.v2-rise, .v2-page-head)[da
   gap: 10px;
 }
 
-.sl-btn-primary {
-  display: block;
-  padding: 14px 20px;
-  background: var(--grass);
-  color: #fff;
-  font-family: var(--font-ui), system-ui, sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-  text-align: center;
-  border: none;
-  border-radius: var(--r-md);
-  cursor: pointer;
-  transition: background var(--sl-motion-fast) var(--sl-ease);
-}
-
-.sl-btn-primary:hover { background: var(--grass-d); }
-
-.sl-btn-ghost {
-  display: block;
-  padding: 11px 20px;
-  background: var(--paper-2);
-  color: var(--ink-2);
-  font-family: var(--font-ui), system-ui, sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-  text-align: center;
-  border: 1px solid var(--sl-border);
-  border-radius: var(--r-md);
-  cursor: pointer;
-  transition: background var(--sl-motion-fast) var(--sl-ease), border-color var(--sl-motion-fast) var(--sl-ease);
-}
-
-.sl-btn-ghost:hover { border-color: var(--sl-border-strong); background: var(--sl-surface-raised); }
-
 /* Settings still uses .auth-input for its text fields. The sign-in, sign-up
    and password pages, the nav and the footer have their own CSS modules. */
 .auth-input { padding: 13px 15px; border-radius: var(--r-md); border: 1px solid var(--line-2); background: var(--paper-3); color: var(--ink); font-family: var(--font-ui), system-ui, sans-serif; font-size: 14px; outline: none; transition: border-color .15s ease, box-shadow .15s ease; }
@@ -771,12 +723,6 @@ html.sl-motion-ready:not([data-motion="reduce"]) :is(.v2-rise, .v2-page-head)[da
   color: var(--sl-text) !important;
 }
 .v2-btn.ghost:hover { border-color: var(--sl-border-strong) !important; }
-
-/* Lesson start/continue buttons */
-.sl-btn-primary {
-  font-family: var(--font-ui) !important;
-  font-weight: 700 !important;
-}
 
 /* ── Font overrides — apply Syne to all headings ── */
 h1, h2, h3, h4 {
@@ -818,32 +764,6 @@ h1, h2, h3, h4 {
   color: var(--ink);
 }
 
-/* Full-year activity heatmap. Columns flex to fill the card, and the month
-   row uses the same flex columns + gap, so labels stay over their weeks. */
-.ah { overflow-x: auto; padding-bottom: 4px; }
-.ah > [aria-hidden] { min-width: 560px; }
-.ah-months {
-  display: flex; gap: 3px; margin-left: 22px; margin-bottom: 6px;
-  font-family: var(--font-mono); font-size: 10px; color: var(--ink-3);
-}
-.ah-month { flex: 1 1 0; min-width: 0; overflow: visible; white-space: nowrap; }
-.ah-body { display: flex; gap: 8px; }
-.ah-daylabels {
-  display: flex; flex-direction: column; gap: 3px;
-  font-family: var(--font-mono); font-size: 9px; color: var(--ink-3);
-  width: 14px; flex-shrink: 0;
-}
-.ah-daylabels span { flex: 1 1 0; display: flex; align-items: center; line-height: 1; }
-.ah-grid { flex: 1; display: flex; gap: 3px; }
-.ah-col { flex: 1 1 0; display: flex; flex-direction: column; gap: 3px; }
-.ah-cell {
-  width: 100%; aspect-ratio: 1; max-width: 16px; border-radius: 3px;
-  background: color-mix(in srgb, var(--sl-text, #17201b) 7%, transparent);
-}
-.ah-cell.today { outline: 2px solid var(--sl-brand, var(--coral)); outline-offset: 1px; }
-.ah-cell.future { background: transparent; }
-.ah-legend { display: flex; align-items: center; gap: 4px; margin-top: 10px; font-family: var(--font-mono); font-size: 10px; color: var(--ink-3); }
-.ah-legend-cell { width: 10px; height: 10px; border-radius: 3px; background: color-mix(in srgb, var(--sl-text, #17201b) 7%, transparent); }
 
 /* ── Class roster (dashboard/class/[id]) ── */
 .roster-stat { font-family: var(--font-mono); font-size: 11px; color: var(--ink-2); }
@@ -1304,89 +1224,6 @@ h1, h2, h3, h4 {
 }
 .explain-body strong { color: var(--ink); font-weight: 700; }
 
-/* ══════════════════════════════════════════════════════════════════════════
-   INLINE CHECKPOINTS
-   A single retrieval question dropped between lesson sections. Styled as an
-   aside that interrupts the reading flow deliberately — it should feel like a
-   pause, not like another paragraph.
-   ══════════════════════════════════════════════════════════════════════════ */
-
-.cp {
-  margin: 28px 0;
-  padding: 16px 18px;
-  border: 1px solid var(--line-2);
-  border-left: 3px solid var(--sky);
-  border-radius: var(--r-lg);
-  background: var(--paper-3);
-}
-.cp.correct { border-left-color: var(--grass); background: var(--grass-tint); }
-.cp.wrong   { border-left-color: var(--coral); background: var(--coral-tint); }
-
-.cp-head {
-  display: flex; align-items: baseline; justify-content: space-between;
-  margin-bottom: 9px;
-}
-.cp-label {
-  font-family: var(--font-mono); font-size: 10px;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3);
-}
-.cp-verdict {
-  font-family: var(--font-mono); font-size: 10px;
-  letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700;
-}
-.cp.correct .cp-verdict { color: var(--grass); }
-.cp.wrong   .cp-verdict { color: var(--coral); }
-
-.cp-q {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 15px; font-weight: 600; line-height: 1.45;
-  color: var(--ink);
-  margin: 0 0 12px;
-}
-
-.cp-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-@media (max-width: 640px) { .cp-options { grid-template-columns: 1fr; } }
-
-.cp-opt {
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px 13px;
-  border: 1px solid var(--line-2);
-  border-radius: var(--r-md);
-  background: var(--paper-2);
-  color: var(--ink);
-  font-family: var(--font-ui), system-ui, sans-serif;
-  font-size: 13px; line-height: 1.4; text-align: left;
-  cursor: pointer;
-  transition: border-color .12s, background .12s, transform .1s, opacity .12s;
-}
-.cp-opt:hover:not(:disabled) {
-  border-color: var(--grass);
-  background: var(--grass-tint);
-  transform: translateY(-1px);
-}
-.cp-opt:disabled { cursor: default; }
-.cp-opt.is-correct { border-color: var(--grass); background: var(--grass-tint); }
-.cp-opt.is-wrong   { border-color: var(--coral); background: var(--coral-tint); }
-.cp-opt.is-dim     { opacity: .5; }
-
-.cp-letter {
-  flex-shrink: 0;
-  width: 21px; height: 21px;
-  display: grid; place-items: center;
-  border: 1px solid var(--line-2);
-  border-radius: 50%;
-  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
-  color: var(--ink-3);
-}
-.cp-opt.is-correct .cp-letter { background: var(--grass); border-color: var(--grass); color: #fff; }
-.cp-opt.is-wrong   .cp-letter { background: var(--coral); border-color: var(--coral); color: #fff; }
-
-.cp-explain {
-  margin: 12px 0 0;
-  font-size: 12.5px; line-height: 1.6;
-  color: var(--ink-2);
-}
-
 /* Formula sandbox — "try it" live widget, same shape as Checkpoint but
    amber instead of sky/grass/coral so the two read as distinct interaction
    types at a glance. */
@@ -1673,37 +1510,8 @@ h1, h2, h3, h4 {
    (120-420ms), eased-out, and disabled under prefers-reduced-motion. The one
    place overshoot is allowed is a correct answer — that's the moment worth
    celebrating, and it's the Duolingo instinct: feedback should feel physical.
+   Checkpoint's pop and shake live in src/components/Checkpoint.module.css.
    ══════════════════════════════════════════════════════════════════════════ */
-
-/* Checkpoint: a correct answer pops, a wrong one shakes once. */
-@keyframes cp-pop {
-  0%   { transform: scale(1); }
-  45%  { transform: scale(1.015); }
-  100% { transform: scale(1); }
-}
-@keyframes cp-shake {
-  0%, 100% { transform: translateX(0); }
-  22%      { transform: translateX(-5px); }
-  55%      { transform: translateX(4px); }
-  80%      { transform: translateX(-2px); }
-}
-.cp.correct { animation: cp-pop .38s cubic-bezier(.34,1.4,.64,1); }
-.cp.wrong   { animation: cp-shake .34s ease-in-out; }
-
-/* The chosen option gets a quick scale so the click lands physically. */
-@keyframes cp-chosen {
-  0%   { transform: scale(1); }
-  40%  { transform: scale(1.04); }
-  100% { transform: scale(1); }
-}
-.cp-opt.is-correct { animation: cp-chosen .34s cubic-bezier(.34,1.5,.64,1); }
-
-/* Explanation slides in rather than snapping. */
-@keyframes cp-explain-in {
-  from { opacity: 0; transform: translateY(-4px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.cp-explain { animation: cp-explain-in .26s ease-out both; }
 
 /* Links in prose get an underline that draws rather than blinks on. */
 .lesson-content a {
@@ -1717,9 +1525,6 @@ h1, h2, h3, h4 {
 .lesson-content a:hover { background-size: 100% 1.5px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .cp.correct, .cp.wrong, .cp-opt.is-correct, .cp-explain {
-    animation: none !important;
-  }
   .lesson-content a { background-size: 100% 1.5px; transition: none; }
 }
 
@@ -1730,7 +1535,7 @@ h1, h2, h3, h4 {
    jittering as values change. Applied to the display face too, since the big
    dashboard stats are set in it.
    ══════════════════════════════════════════════════════════════════════════ */
-.cp-label, .sl-quiz-score {
+.sl-quiz-score {
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1, "zero" 1;
 }
