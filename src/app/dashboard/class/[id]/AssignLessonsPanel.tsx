@@ -1,6 +1,7 @@
 "use client";
 import { useState, useCallback } from "react";
 import { TRACKS } from "@/lib/tracks";
+import styles from "./assignments.module.css";
 
 export interface AssignmentSummary {
   id: string;
@@ -80,7 +81,7 @@ export default function AssignLessonsPanel({ classId, assignedLessonIds, onAssig
   }
 
   return (
-    <div className="db-panel assign-panel">
+    <div className={`db-panel ${styles.assignPanel}`}>
       <div className="db-panel-head">
         <span className="db-panel-title">Assign lessons</span>
         <button type="button" onClick={close} className="v2-btn text sm">
@@ -88,17 +89,17 @@ export default function AssignLessonsPanel({ classId, assignedLessonIds, onAssig
         </button>
       </div>
 
-      {error && <p className="assign-error">{error}</p>}
+      {error && <p className={styles.error}>{error}</p>}
 
-      <div className="assign-tracks">
+      <div className={styles.tracks}>
         {TRACKS.map((track) => (
-          <div key={track.id} className="assign-track">
-            <div className="assign-track-title">{track.title}</div>
-            <div className="assign-lesson-list">
+          <div key={track.id}>
+            <div className={styles.trackTitle}>{track.title}</div>
+            <div className={styles.lessonList}>
               {track.lessons.map((lesson) => {
                 const alreadyAssigned = assignedSet.has(lesson.id);
                 return (
-                  <label key={lesson.id} className="assign-lesson-row">
+                  <label key={lesson.id} className={styles.lessonRow}>
                     <input
                       type="checkbox"
                       checked={alreadyAssigned || selected.has(lesson.id)}
@@ -106,7 +107,7 @@ export default function AssignLessonsPanel({ classId, assignedLessonIds, onAssig
                       onChange={() => toggle(lesson.id)}
                     />
                     <span>{lesson.title}</span>
-                    {alreadyAssigned && <span className="assign-lesson-tag">Assigned</span>}
+                    {alreadyAssigned && <span className={styles.lessonTag}>Assigned</span>}
                   </label>
                 );
               })}

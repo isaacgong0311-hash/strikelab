@@ -1,5 +1,6 @@
 "use client";
 import { Fragment, useState } from "react";
+import styles from "./assignments.module.css";
 
 export interface AssignmentWithCompletion {
   id: string;
@@ -50,7 +51,7 @@ export default function AssignmentsPanel({ classId, assignments, roster, onDelet
   }
 
   return (
-    <div className="db-panel assignments-panel">
+    <div className={`db-panel ${styles.assignmentsPanel}`}>
       <div className="db-panel-head">
         <span className="db-panel-title">Assignments</span>
       </div>
@@ -73,16 +74,16 @@ export default function AssignmentsPanel({ classId, assignments, roster, onDelet
 
           return (
             <Fragment key={a.id}>
-            {showGroup && <div className="assignment-week-heading">{groupLabel}</div>}
-            <div className="assignment-row-wrap">
+            {showGroup && <div className={styles.weekHeading}>{groupLabel}</div>}
+            <div className={styles.rowWrap}>
               <button
                 type="button"
-                className="assignment-row"
+                className={styles.row}
                 onClick={() => setExpandedId(expanded ? null : a.id)}
               >
-                <div className="assignment-title">
-                  <span className="assignment-lesson-title">{a.lessonTitle}</span>
-                  <span className="assignment-track-title">
+                <div className={styles.title}>
+                  <span className={styles.lessonTitle}>{a.lessonTitle}</span>
+                  <span className={styles.rowTrack}>
                     {a.trackTitle}{dueLabel ? ` · Due ${dueLabel}` : ""}
                   </span>
                 </div>
@@ -93,7 +94,7 @@ export default function AssignmentsPanel({ classId, assignments, roster, onDelet
                 <span
                   role="button"
                   tabIndex={0}
-                  className="assignment-delete"
+                  className={styles.delete}
                   onClick={(e) => {
                     e.stopPropagation();
                     setConfirmingId(a.id);
@@ -110,7 +111,7 @@ export default function AssignmentsPanel({ classId, assignments, roster, onDelet
               </button>
 
               {confirmingId === a.id && (
-                <div className="assignment-confirm">
+                <div className={styles.confirm}>
                   <span>Delete this assignment?</span>
                   <button
                     type="button"
@@ -127,17 +128,17 @@ export default function AssignmentsPanel({ classId, assignments, roster, onDelet
               )}
 
               {expanded && (
-                <div className="assignment-detail">
-                  <div className="assignment-detail-col">
-                    <div className="assignment-detail-label">Done ({done.length})</div>
+                <div className={styles.detail}>
+                  <div>
+                    <div className={styles.detailLabel}>Done ({done.length})</div>
                     {done.map((r) => (
-                      <div key={r.studentId} className="assignment-detail-name">{r.displayName}</div>
+                      <div key={r.studentId} className={styles.detailName}>{r.displayName}</div>
                     ))}
                   </div>
-                  <div className="assignment-detail-col">
-                    <div className="assignment-detail-label">Not yet ({notDone.length})</div>
+                  <div>
+                    <div className={styles.detailLabel}>Not yet ({notDone.length})</div>
                     {notDone.map((r) => (
-                      <div key={r.studentId} className="assignment-detail-name">{r.displayName}</div>
+                      <div key={r.studentId} className={styles.detailName}>{r.displayName}</div>
                     ))}
                   </div>
                 </div>
