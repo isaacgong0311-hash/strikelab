@@ -10,6 +10,7 @@ export const RATE_LIMITS = {
   "class-settings": [60, 3600],
   "season-attempt": [60, 3600],
   "season-handle": [10, 3600],
+  "season-interest": [30, 3600],
   "capstone-save": [600, 3600],
   "capstone-share": [20, 3600],
   "record-share": [20, 3600],

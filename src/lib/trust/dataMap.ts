@@ -63,6 +63,13 @@ export const STORED_DATA: StoredData[] = [
     others: "No. Used only to contact that parent about the cohort",
   },
   {
+    what: "A request to hear when the next season opens: the account, the season it follows, and the date it was made",
+    tables: ["season_interest"],
+    student: "Yes, and they can remove it",
+    leader: "No",
+    others: "Only the founder, to send one email when the next season opens and to count how many players come back",
+  },
+  {
     what: "Email and password (or Google sign-in)",
     tables: [],
     student: "Yes",

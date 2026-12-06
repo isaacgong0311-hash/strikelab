@@ -41,6 +41,7 @@ Enforced in the database with row-level security (RLS): each rule below is a dat
 | Verified capstones and placings (subject, reviewer, date, consent flag, private notes) | `verifications` | Student work | Yes | No | Only the kind, subject and verification date if the student enables a record link |
 | Revocable record share token and dates | `record_shares` | Activity | Yes | No | An active link shows the handle and verified items, never the owner id or private notes |
 | Intensive waitlist (a parent's email, the student's grade, an optional note) | `intensive_waitlist` | Yes (the parent's) | No | No | No; used only to contact that parent about the cohort |
+| A request to hear when the next season opens (the season it follows, and when; migration 0028). The student can remove it | `season_interest` | Activity | Yes | No | Only the founder: one email to the account address when the next season opens, and a count of who comes back |
 | Season schedule and challenge slots | `seasons`, `season_challenges` | No | Public | Public | Public |
 
 **StrikeLab staff** (the founder) can read the database to operate and support the service. The founder records verification results after review; support and debugging can also require access. Pilot reports use aggregate numbers only.

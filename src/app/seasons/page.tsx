@@ -25,6 +25,10 @@ import { getLessonById } from "@/lib/lessons";
 import NextChallenge from "./NextChallenge";
 import { countdown, easternWhen, nextChallenge } from "@/lib/seasons/countdown";
 import boardStyles from "./board.module.css";
+import finaleStyles from "./finale.module.css";
+import SeasonRecap from "./SeasonRecap";
+import NextSeasonCard from "./NextSeasonCard";
+import { finalWeekOpen, nextSeasonName, seasonBeforeUpcoming, seasonRecap } from "@/lib/seasons/finale";
 
 export const metadata = pageMetadata({
   path: "/seasons",
@@ -61,11 +65,15 @@ function readable(date: string): string {
 
 async function load(requestedClubId: string | undefined) {
   const supabase = await getSupabaseServer();
-  if (!supabase) return { season: null, challenges: [], attempts: [], board: [], clubBoard: null, clubs: [], selectedClub: null, needsHandle: false, signedIn: false, handle: null, invited: null };
+  if (!supabase) return { season: null, challenges: [], attempts: [], board: [], clubBoard: null, clubs: [], selectedClub: null, needsHandle: false, signedIn: false, handle: null, invited: null, interest: null, interestSeasonId: null };
   // The current or next season by the New York calendar day; between seasons,
   // the one that just ended, with its final board, instead of an empty page.
   const { data: seasons } = await supabase.from("seasons").select("id, title, starts_on, ends_on");
-  const season = pickDisplaySeason((seasons ?? []) as SeasonRow[], seasonDate(new Date()));
+  const today = seasonDate(new Date());
+  const season = pickDisplaySeason((seasons ?? []) as SeasonRow[], today);
+  // The sign-up list is keyed to the season being finished. While the next one
+  // is scheduled but not started, that is the one that ended, not `season`.
+  const interestSeason = seasonBeforeUpcoming((seasons ?? []) as SeasonRow[], season, today) ?? season;
   const { data: auth } = await supabase.auth.getUser();
   let needsHandle = false;
   let handle: string | null = null;
@@ -87,13 +95,18 @@ async function load(requestedClubId: string | undefined) {
       clubs = (classes ?? []) as ClubOption[];
     }
   }
-  if (!season) return { season: null, challenges: [], attempts: [], board: [], clubBoard: null, clubs, selectedClub: null, needsHandle, signedIn: Boolean(auth.user), handle, invited };
+  if (!season || !interestSeason) return { season: null, challenges: [], attempts: [], board: [], clubBoard: null, clubs, selectedClub: null, needsHandle, signedIn: Boolean(auth.user), handle, invited, interest: null, interestSeasonId: null };
   const selectedClub = clubs.find((club) => club.id === requestedClubId) ?? clubs[0] ?? null;
-  const [{ data: challenges }, { data: board }, clubResult] = await Promise.all([
+  const [{ data: challenges }, { data: board }, clubResult, interestResult] = await Promise.all([
     supabase.from("season_challenges").select("id, week, template_slug, opens_at, closes_at, time_limit_minutes").eq("season_id", season.id).order("week"),
     supabase.rpc("season_leaderboard", { p_season_id: season.id, p_class_id: null }),
     selectedClub ? supabase.rpc("season_leaderboard", { p_season_id: season.id, p_class_id: selectedClub.id }) : Promise.resolve(null),
+    auth.user
+      ? supabase.from("season_interest").select("after_season_id").eq("user_id", auth.user.id).eq("after_season_id", interestSeason.id).maybeSingle()
+      : Promise.resolve(null),
   ]);
+  // Null (sign-up hidden) when signed out or until migration 0028 is applied.
+  const interest = interestResult && !interestResult.error ? Boolean(interestResult.data) : null;
   const challengeRows = (challenges ?? []) as ChallengeRow[];
   const { data: attempts } = auth.user && challengeRows.length > 0
     ? await supabase.from("season_attempts")
@@ -113,12 +126,14 @@ async function load(requestedClubId: string | undefined) {
     signedIn: Boolean(auth.user),
     handle,
     invited,
+    interest,
+    interestSeasonId: interestSeason.id,
   };
 }
 
 export default async function SeasonsPage({ searchParams }: { searchParams: Promise<{ club?: string | string[]; src?: string | string[] }> }) {
   const { club, src } = await searchParams;
-  const { season, challenges, attempts, board, clubBoard, clubs, selectedClub, needsHandle, signedIn, handle, invited } = await load(typeof club === "string" ? club : undefined);
+  const { season, challenges, attempts, board, clubBoard, clubs, selectedClub, needsHandle, signedIn, handle, invited, interest, interestSeasonId } = await load(typeof club === "string" ? club : undefined);
   const inviter = signedIn ? null : inviterFromSrc(typeof src === "string" ? src : null);
   const now = new Date();
   const attemptsByChallenge = new Map(attempts.map((attempt) => [attempt.challenge_id, attempt]));
@@ -161,6 +176,15 @@ export default async function SeasonsPage({ searchParams }: { searchParams: Prom
   const minutes = challenges[0]?.time_limit_minutes ?? 60;
   const count = challenges.length || 3;
   const pathId = signedIn ? "your-status" : "season-challenges";
+  const recap = signedIn && phase.kind === "ended" && challenges.length > 0
+    ? seasonRecap(pathChallenges.map((c) => ({ week: c.week, title: c.title })), views, board, OFFICIAL_SCORE_MAX)
+    : null;
+  const nextName = nextSeasonName(title);
+  // During the season the sign-up waits for the last week; after it, it sits beside the recap.
+  // Once the next season is scheduled, the rail keeps the last one's list until it starts.
+  const waitingForNext = phase.kind === "upcoming" && Boolean(season) && interestSeasonId !== season?.id;
+  const railSignup = Boolean(season) && interest !== null
+    && ((phase.kind === "live" && finalWeekOpen(now, challenges)) || waitingForNext);
 
   return (
     <div className={`${styles.page} ${seasonStyles.page}`}>
@@ -205,6 +229,15 @@ export default async function SeasonsPage({ searchParams }: { searchParams: Prom
         </div>
       )}
 
+      {season && recap && (
+        <section className={finaleStyles.finale} aria-labelledby="season-recap">
+          <div className={`${styles.wrap} ${finaleStyles.grid}`}>
+            <SeasonRecap title={title} recap={recap} perChallengeMax={OFFICIAL_SCORE_MAX} />
+            {interest !== null && <NextSeasonCard seasonId={season.id} nextName={nextName} initialOptedIn={interest} />}
+          </div>
+        </section>
+      )}
+
       <section className={seasonStyles.main} aria-labelledby={pathId}>
         <div className={`${styles.wrap} ${seasonStyles.mainGrid}`}>
           <div>
@@ -222,6 +255,9 @@ export default async function SeasonsPage({ searchParams }: { searchParams: Prom
             )}
           </div>
           <aside className={seasonStyles.rail} aria-label="Season tools">
+            {railSignup && interestSeasonId && interest !== null && (
+              <NextSeasonCard seasonId={interestSeasonId} nextName={waitingForNext ? title : nextName} initialOptedIn={interest} />
+            )}
             {handle && <InviteCard handle={handle} invited={invited} seasonTitle={title} />}
             <section className={seasonStyles.railCard} aria-labelledby="season-how">
               <h2 id="season-how" className={seasonStyles.railTitle}>How a season works</h2>
