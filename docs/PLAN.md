@@ -1,17 +1,21 @@
 # StrikeLab: the plan on one page
 
-**Updated:** 2026-10-16. **This page wins** over the older plans in `docs/superpowers/plans/` on what to do next. They still hold the detail: metric definitions (`docs/gtm/metric-glossary.md`), proof thresholds (the company-design spec), the build queue (mega plan §7).
+**Updated:** 2026-12-06. **This page wins** over the older plans in `docs/superpowers/plans/` on what to do next. They still hold the detail: metric definitions (`docs/gtm/metric-glossary.md`), proof thresholds (the company-design spec), the build queue (mega plan §7).
 
 ## Where we are
 **Direction (2026-10-16): StrikeLab is a proving ground.** Free four-week seasons of timed challenges, a defended capstone and a verified record; parents pay for a January intensive; sponsors fund seasons later; clubs are chapters. Spec: `docs/superpowers/specs/2026-10-16-strikelab-proving-ground-design.md`. Build plan for the Oct 31 milestone: `docs/superpowers/plans/2026-10-16-seasons-and-waitlist.md` (built: `/seasons`, timed attempts, handles, leaderboards, `/intensive` waitlist).
 
-## This week (in this order)
-1. **Founder:** apply migration `0024` (the one-file bundle), set `SEASON_PARAM_SECRET` in Vercel, start Chapter 1 at your school, email 3 finance people asking them to judge, read YC's and PearX's eligibility rules yourself.
-2. **Teammate:** community posts and in-person visits pointing to `/seasons` (`docs/gtm/marketing-lead-onboarding.md`).
-3. **Agent (Nov 29 milestone):** official server-side scoring, the record page, defense sign-off, a rehearsal season.
+## Now (Dec 6): Season 1 is live, Nov 30 to Dec 20
+**Isaac handed the project to the agent on Dec 6.** The agent runs the loop without check-ins: production health every day (`season-watch`), then the backlog below in order, each change shipped once CI is green. The "Still ask first" list below still applies. Production SQL and secrets stay with Isaac, because the Supabase connector here can't see the production project and this laptop's `.env.local` has no service-role key.
+
+Only Isaac can do these, in this order:
+1. **Scoring.** Official scores post only when `scripts/seasons/score.mjs --apply` runs against production. Either keep running `npm run season:score`, then `npm run season:score -- --apply`, every day, or switch on the `Season scoring` GitHub Actions workflow (#121) by adding three repository secrets: `SEASON_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SEASON_PARAM_SECRET` (exactly the Vercel value). Then run it once from the Actions tab as a dry run. Week 1 closes Dec 6 23:59 New York.
+2. **Apply migration `0028_season_interest.sql`** (#119) before the last week opens on Dec 14. Until then the "Tell me when Season 2 opens" button stays hidden.
+3. **Week-1 count,** after the first scoring run that follows the close: paste `scripts/metrics/season-week-count.sql` into the production SQL editor, put the numbers into `docs/gtm/season-1-week-1-update.md`, and send it if you want to.
+4. **Season 1 report,** Dec 21 or later, after the last scoring run: paste `scripts/metrics/season-1-report.sql` into the production SQL editor and fill the blanks in `docs/gtm/season-1-report.md`.
 
 ## Next gate
-**Oct 31:** Chapter 1 started, 3 judges asked, eligibility rules read, seasons live on the site. **Nov 29:** 100 sign-ups and 5 chapters for Season 1 (Nov 30 to Dec 20). Kill rules are in the spec, section 7. Full gate list and kill rules: `docs/superpowers/plans/2026-10-15-build-plan-to-yc.md` §2.
+**Oct 31:** Chapter 1 started, 3 judges asked, eligibility rules read, seasons live on the site. **Nov 29:** 100 sign-ups and 5 chapters for Season 1 (Nov 30 to Dec 20). **Dec 20:** Season 1 ends; the report (funnel with denominators, failures, the next change) reconciles to queries Isaac ran. Kill rules are in the spec, section 7. Full gate list and kill rules: `docs/superpowers/plans/2026-10-15-build-plan-to-yc.md` §2.
 
 ## Open decisions
 | Decision | Owner | Needed by |
@@ -54,6 +58,9 @@ No new strategy documents. No new tracks. No new integrations. No features befor
 6. [ ] Delete legacy `globals.css` selectors as pages move to tokens (R5). *(About 1,400 lines gone across #93, #96, #98, #100. Dec 3: the dashboard's `db-*` rules moved to `dashboard.module.css`, 557 more lines; only the shared `db-panel*` and `db-mini-bar*` stay global. Dec 5: the class page's `assign-*`/`assignment-*` rules moved to `dashboard/class/[id]/assignments.module.css`, 126 more lines. Dec 6: Checkpoint (`cp-*`) and the activity heatmap (`ah-*`) moved to their own modules, and the unused `sl-btn-primary`/`sl-btn-ghost`, `sl-faq-answer` and `v2-arr` rules went; `globals.css` is 1,550 lines. Settings needed nothing: its own rules were already tokens in `foundation.css`. Dec 6: the binomial tree (`btree-*`) and payoff diagram (`payoff-*`) followed; `globals.css` is 1,447 lines. Each move was checked by comparing every computed style in the widget against the previous commit at 375px and 1280px across its interactive states; wait for the lesson's exercise section to finish loading first, or offsets below it differ. Dec 6: the AI practice problem (`pr-*`) followed, compared across all seven of its states with the generator stubbed (offer, generator error, generating, ready, failing run, passing run, solution shown); `globals.css` is 1,364 lines. Dec 6: the cohort launch panel and its break-week picker (`cohort-*`) followed into one shared module, `components/cohort/cohort.module.css`, compared in three states on a scratch page that rendered the class-page panel (not launched and launched) and the `/teach/new` picker; `globals.css` is 1,209 lines. Next: `ai-*` (tutor, code review, explain-a-selection); `fsb-*` and `viz-*` are shared by three components.)*
 
 7. [x] `/investing-unit`: a seven-period investing unit (one lesson a day) for high-school personal finance courses, built only from the existing Investing Fundamentals lessons, sandboxes and quizzes, mapped to the 2021 national grade-12 Investing standards. *(Dec 3: Isaac approved pitching it as "the investing unit alongside the course you already teach", not as financial literacy. Answer keys are tested against the sandbox math in `src/lib/teach/investingUnit.test.ts`.)*
+8. [x] Season 1 finale (#119, Dec 6): a recap for each student once the last week closes, and a "tell me when Season 2 opens" list that stays reachable after Season 2 is seeded. Needs migration 0028.
+9. [x] Daily scoring without a laptop (#121, merged Dec 6): the `Season scoring` workflow, off until Isaac adds its three secrets. A manual dry run on Dec 6 with no secrets skipped every step after the gate and passed, as designed.
+10. [ ] Dec 20: the Season 1 report (`season-watch`). **Prepared Dec 6:** the draft is `docs/gtm/season-1-report.md` and its one-paste query is `scripts/metrics/season-1-report.sql` (tested in `season1Report.db.test.ts`). Left: keep section 5 current through Dec 20, then fill the blanks once Isaac has run the query.
 
 **Tools in the repo.** Skills: `ship`, `season-preflight`, `polish-ui`, `season-watch`, `fan-out`. Subagents (`.claude/agents/`): `qa-walkthrough`, `pr-reviewer`, `season-doctor`, `claims-auditor`. Codex gets the same skills in `.agents/skills/` and the same reviewers in `.codex/agents/`; when you change one copy, change the other.
 
