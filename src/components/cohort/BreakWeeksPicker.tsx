@@ -3,6 +3,7 @@
 import { useId } from "react";
 import { MAX_SKIP_WEEKS, pruneSkipWeeks, skipWeekOptions } from "@/lib/cohorts/template";
 import { endDate, readableDate } from "@/lib/cohorts/launch";
+import styles from "./cohort.module.css";
 
 /**
  * Holiday weeks to skip. Only weeks inside the program are offered, and the
@@ -28,13 +29,13 @@ export default function BreakWeeksPicker({
   }
 
   return (
-    <fieldset className="cohort-breaks" aria-describedby={hintId}>
+    <fieldset className={styles.breaks} aria-describedby={hintId}>
       <legend>Break weeks <em>optional</em></legend>
-      <div className="cohort-breaks-options">
+      <div className={styles.breaksOptions}>
         {options.map((week) => {
           const checked = value.includes(week);
           return (
-            <label key={week} className="cohort-break-option">
+            <label key={week} className={styles.breakOption}>
               <input
                 type="checkbox"
                 checked={checked}
