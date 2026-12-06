@@ -6,6 +6,7 @@ import { QUANT_FOUNDATIONS_TEMPLATE } from "@/lib/cohorts/template";
 import { useBrowserTimezone } from "@/lib/cohorts/useBrowserTimezone";
 import { defaultTimezone, endDate, postLaunch, readableDate, timezoneChoices } from "@/lib/cohorts/launch";
 import BreakWeeksPicker from "@/components/cohort/BreakWeeksPicker";
+import styles from "@/components/cohort/cohort.module.css";
 
 interface CohortClass {
   templateId: string | null;
@@ -46,9 +47,9 @@ function ActiveCohort({ classId, cohort, onLaunched }: Props & { cohort: CohortC
   }
 
   return (
-    <section className="cohort-launch cohort-launch-active" aria-labelledby="cohort-title">
+    <section className={`${styles.launch} ${styles.active}`} aria-labelledby="cohort-title">
       <div>
-        <span className="cohort-kicker">Pilot cohort</span>
+        <span className={styles.kicker}>Pilot cohort</span>
         <h2 id="cohort-title">{QUANT_FOUNDATIONS_TEMPLATE.name}</h2>
         <p>
           Six weeks, {readableDate(cohort.startsOn)}
@@ -58,17 +59,17 @@ function ActiveCohort({ classId, cohort, onLaunched }: Props & { cohort: CohortC
         {saved.length > 0 && (
           <p>Breaks: {saved.map((d) => `week of ${readableDate(d, false)}`).join(", ")}</p>
         )}
-        <Link href={`/cohort/${classId}`} className="cohort-preview-link">Preview what students see →</Link>
-        <details className="cohort-breaks-edit">
+        <Link href={`/cohort/${classId}`} className={styles.previewLink}>Preview what students see →</Link>
+        <details className={styles.breaksEdit}>
           <summary>Change break weeks</summary>
           <BreakWeeksPicker startsOn={cohort.startsOn} value={skipWeeks} onChange={setSkipWeeks} />
-          {error && <p className="cohort-launch-error" role="alert">{error}</p>}
+          {error && <p className={styles.error} role="alert">{error}</p>}
           <button type="button" className="v2-btn sm" disabled={!changed || saving} onClick={save}>
             {saving ? "Saving…" : "Save and update due dates"}
           </button>
         </details>
       </div>
-      <span className="cohort-live-badge">Live</span>
+      <span className={styles.liveBadge}>Live</span>
     </section>
   );
 }
@@ -103,12 +104,12 @@ export default function CohortLaunchPanel({ classId, cohort, onLaunched }: Props
   }
 
   return (
-    <section className="cohort-launch" aria-labelledby="cohort-title">
-      <div className="cohort-launch-copy">
-        <span className="cohort-kicker">Ready-to-run pilot</span>
+    <section className={styles.launch} aria-labelledby="cohort-title">
+      <div>
+        <span className={styles.kicker}>Ready-to-run pilot</span>
         <h2 id="cohort-title">Launch the {QUANT_FOUNDATIONS_TEMPLATE.name}</h2>
         <p>{QUANT_FOUNDATIONS_TEMPLATE.description}</p>
-        <ol className="cohort-week-grid">
+        <ol className={styles.weekGrid}>
           {QUANT_FOUNDATIONS_TEMPLATE.weeks.map((week) => (
             <li key={week.week}>
               <span>Week {week.week}</span>
@@ -119,7 +120,7 @@ export default function CohortLaunchPanel({ classId, cohort, onLaunched }: Props
         </ol>
       </div>
 
-      <form onSubmit={launch} className="cohort-launch-form">
+      <form onSubmit={launch} className={styles.form}>
         <label>
           <span>First meeting</span>
           <input
@@ -142,8 +143,8 @@ export default function CohortLaunchPanel({ classId, cohort, onLaunched }: Props
           </select>
         </label>
         {startsOn && <BreakWeeksPicker startsOn={startsOn} value={skipWeeks} onChange={setSkipWeeks} />}
-        {end && <p className="cohort-launch-end">Last week ends {readableDate(end)}</p>}
-        {error && <p className="cohort-launch-error" role="alert">{error}</p>}
+        {end && <p className={styles.end}>Last week ends {readableDate(end)}</p>}
+        {error && <p className={styles.error} role="alert">{error}</p>}
         <button type="submit" disabled={submitting} className="v2-btn">
           {submitting ? "Launching…" : "Launch pilot cohort →"}
         </button>
