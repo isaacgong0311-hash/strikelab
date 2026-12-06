@@ -12,6 +12,7 @@ Only Isaac can do these, in this order:
 1. **Scoring.** Official scores post only when `scripts/seasons/score.mjs --apply` runs against production. Either keep running `npm run season:score`, then `npm run season:score -- --apply`, every day, or switch on the `Season scoring` GitHub Actions workflow (#121) by adding three repository secrets: `SEASON_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SEASON_PARAM_SECRET` (exactly the Vercel value). Then run it once from the Actions tab as a dry run. Week 1 closes Dec 6 23:59 New York.
 2. **Apply migration `0028_season_interest.sql`** (#119) before the last week opens on Dec 14. Until then the "Tell me when Season 2 opens" button stays hidden.
 3. **Week-1 count,** after the first scoring run that follows the close: paste `scripts/metrics/season-week-count.sql` into the production SQL editor, put the numbers into `docs/gtm/season-1-week-1-update.md`, and send it if you want to.
+4. **Season 1 report,** Dec 21 or later, after the last scoring run: paste `scripts/metrics/season-1-report.sql` into the production SQL editor and fill the blanks in `docs/gtm/season-1-report.md`.
 
 ## Next gate
 **Oct 31:** Chapter 1 started, 3 judges asked, eligibility rules read, seasons live on the site. **Nov 29:** 100 sign-ups and 5 chapters for Season 1 (Nov 30 to Dec 20). **Dec 20:** Season 1 ends; the report (funnel with denominators, failures, the next change) reconciles to queries Isaac ran. Kill rules are in the spec, section 7. Full gate list and kill rules: `docs/superpowers/plans/2026-10-15-build-plan-to-yc.md` §2.
@@ -59,7 +60,7 @@ No new strategy documents. No new tracks. No new integrations. No features befor
 7. [x] `/investing-unit`: a seven-period investing unit (one lesson a day) for high-school personal finance courses, built only from the existing Investing Fundamentals lessons, sandboxes and quizzes, mapped to the 2021 national grade-12 Investing standards. *(Dec 3: Isaac approved pitching it as "the investing unit alongside the course you already teach", not as financial literacy. Answer keys are tested against the sandbox math in `src/lib/teach/investingUnit.test.ts`.)*
 8. [x] Season 1 finale (#119, Dec 6): a recap for each student once the last week closes, and a "tell me when Season 2 opens" list that stays reachable after Season 2 is seeded. Needs migration 0028.
 9. [ ] Daily scoring without a laptop (#121): a GitHub Actions workflow, off until Isaac adds its secrets.
-10. [ ] Dec 20: the Season 1 report (`season-watch`). Write the draft and the paste-back shape of each query beforehand, so the numbers go in the day Isaac runs them.
+10. [ ] Dec 20: the Season 1 report (`season-watch`). **Prepared Dec 6:** the draft is `docs/gtm/season-1-report.md` and its one-paste query is `scripts/metrics/season-1-report.sql` (tested in `season1Report.db.test.ts`). Left: keep section 5 current through Dec 20, then fill the blanks once Isaac has run the query.
 
 **Tools in the repo.** Skills: `ship`, `season-preflight`, `polish-ui`, `season-watch`, `fan-out`. Subagents (`.claude/agents/`): `qa-walkthrough`, `pr-reviewer`, `season-doctor`, `claims-auditor`. Codex gets the same skills in `.agents/skills/` and the same reviewers in `.codex/agents/`; when you change one copy, change the other.
 

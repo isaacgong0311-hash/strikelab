@@ -22,7 +22,7 @@ Season 1: Nov 30 to Dec 20, 2026. Plan: `docs/ISAAC_AND_CLAUDE_WORK_PLAN.md` Pha
 Production SQL is Isaac's job (the Supabase connector here does not see production). Prepare, do not run:
 - `scripts/metrics/season-week-count.sql` (started, submitted and officially scored, per week), `scripts/metrics/season-signups.sql` and `scripts/metrics/weekly-scorecard.sql`: tell Isaac which to paste into the Supabase SQL editor, and what shape of output to paste back.
 - **Dec 6:** the week-1 count, students with an official score (the week-1 row of `season-week-count.sql`; week 1 closes Dec 6 23:59 New York). Write the draft update, numbers only, each with its query and date. Isaac sends it.
-- **Dec 20:** the Season 1 report. Funnel with denominators, failures, and the next change. Every figure reconciles to a raw query Isaac ran. Never turn a blank into a zero.
+- **Dec 20:** the Season 1 report. Funnel with denominators, failures, and the next change. Every figure reconciles to a raw query Isaac ran. Never turn a blank into a zero. The draft is `docs/gtm/season-1-report.md`; its numbers come from one paste of `scripts/metrics/season-1-report.sql` after the last scoring run. Keep section 5 (what went wrong) current as incidents happen.
 
 ## Report
 Short: production state, errors worth knowing about, what you fixed (PR links), what needs Isaac (SQL to run, a leader to call), and the date of the next check.
