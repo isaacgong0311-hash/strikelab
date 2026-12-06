@@ -1,5 +1,6 @@
 "use client";
 import { localDateKey } from "@/lib/progress/streak";
+import styles from "./ActivityHeatmap.module.css";
 
 const DAY_ROWS = ["M", "", "W", "", "F", "", ""]; // Mon-first, sparse labels like GitHub
 const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -52,23 +53,23 @@ export default function ActivityHeatmap({
   }, []);
 
   return (
-    <div className="ah" aria-describedby="activity-summary">
+    <div className={styles.root} aria-describedby="activity-summary">
       <p id="activity-summary" className="sl-visually-hidden">
         {activityDates.length} active days and {totalLessons} lesson {totalLessons === 1 ? "completion" : "completions"} recorded.
       </p>
       <div aria-hidden="true">
-      <div className="ah-months">
+      <div className={styles.months}>
         {monthLabels.map((label, i) => (
-          <span key={i} className="ah-month">{label ?? ""}</span>
+          <span key={i} className={styles.month}>{label ?? ""}</span>
         ))}
       </div>
-      <div className="ah-body">
-        <div className="ah-daylabels">
+      <div className={styles.body}>
+        <div className={styles.dayLabels}>
           {DAY_ROWS.map((l, i) => <span key={i}>{l}</span>)}
         </div>
-        <div className="ah-grid">
+        <div className={styles.grid}>
           {cols.map((col, ci) => (
-            <div key={ci} className="ah-col">
+            <div key={ci} className={styles.col}>
               {col.map((day, di) => {
                 const key = toDateStr(day);
                 const count = activityByDate[key] ?? 0;
@@ -78,7 +79,7 @@ export default function ActivityHeatmap({
                 return (
                   <div
                     key={di}
-                    className={`ah-cell ${isToday ? "today" : ""} ${isFuture ? "future" : ""}`}
+                    className={`${styles.cell} ${isToday ? styles.today : ""} ${isFuture ? styles.future : ""}`}
                     style={
                       isFuture
                         ? undefined
@@ -94,16 +95,16 @@ export default function ActivityHeatmap({
           ))}
         </div>
       </div>
-      <div className="ah-legend">
+      <div className={styles.legend}>
         <span>Less</span>
         {[0, 0.25, 0.5, 0.75, 1].map((v) => (
-          <span key={v} className="ah-legend-cell" style={v > 0 ? { background: `rgba(21,128,61,${0.22 + v * 0.78})` } : undefined} />
+          <span key={v} className={styles.legendCell} style={v > 0 ? { background: `rgba(21,128,61,${0.22 + v * 0.78})` } : undefined} />
         ))}
         <span>More</span>
       </div>
       </div>
       {activityDates.length > 0 && (
-        <details className="ah-details">
+        <details className={styles.details}>
           <summary>View activity dates</summary>
           <ul>
             {activityDates.slice(0, 30).map(([date, count]) => (

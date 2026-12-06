@@ -1,0 +1,33 @@
+/* Full-year activity heatmap. Columns flex to fill the card, and the month
+   row uses the same flex columns + gap, so labels stay over their weeks.
+   Moved from globals.css (.ah-*) and foundation.css (.ah-details) unchanged. */
+.root { overflow-x: auto; padding-bottom: 4px; }
+.root > [aria-hidden] { min-width: 560px; }
+.months {
+  display: flex; gap: 3px; margin-left: 22px; margin-bottom: 6px;
+  font-family: var(--font-mono); font-size: 10px; color: var(--ink-3);
+}
+.month { flex: 1 1 0; min-width: 0; overflow: visible; white-space: nowrap; }
+.body { display: flex; gap: 8px; }
+.dayLabels {
+  display: flex; flex-direction: column; gap: 3px;
+  font-family: var(--font-mono); font-size: 9px; color: var(--ink-3);
+  width: 14px; flex-shrink: 0;
+}
+.dayLabels span { flex: 1 1 0; display: flex; align-items: center; line-height: 1; }
+.grid { flex: 1; display: flex; gap: 3px; }
+.col { flex: 1 1 0; display: flex; flex-direction: column; gap: 3px; }
+.cell {
+  width: 100%; aspect-ratio: 1; max-width: 16px; border-radius: 3px;
+  background: color-mix(in srgb, var(--sl-text, #17201b) 7%, transparent);
+}
+.cell.today { outline: 2px solid var(--sl-brand, var(--coral)); outline-offset: 1px; }
+.cell.future { background: transparent; }
+.legend { display: flex; align-items: center; gap: 4px; margin-top: 10px; font-family: var(--font-mono); font-size: 10px; color: var(--ink-3); }
+.legendCell { width: 10px; height: 10px; border-radius: 3px; background: color-mix(in srgb, var(--sl-text, #17201b) 7%, transparent); }
+
+/* The text alternative: the dates behind the coloured squares. */
+.details { margin-top: 0.75rem; color: var(--sl-text-muted); font-size: 0.75rem; }
+.details summary { min-height: 36px; display: flex; align-items: center; width: fit-content; color: var(--sl-brand); font-weight: 700; cursor: pointer; }
+.details ul { max-height: 12rem; overflow: auto; margin-top: 0.5rem; padding-left: 1.25rem; }
+.details li + li { margin-top: 0.25rem; }

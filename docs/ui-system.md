@@ -83,7 +83,7 @@ import { Button, ActionLink } from "@/components/ui/Action";
 - One `primary` per view. Width is the caller's layout decision; the component
   doesn't stretch itself on mobile.
 
-The older button classes (`.v2-btn`, `.sl-btn-primary`, `.nav-cta`,
+The older button classes (`.v2-btn`, `.nav-cta`,
 `.pr-btn`, the `.primary`/`.secondary` rules in route CSS modules) have been
 flattened to match, and should be replaced by `Button`/`ActionLink` as each
 route is restyled.
