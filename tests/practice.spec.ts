@@ -32,8 +32,8 @@ test("a practice problem fails wrong code and passes right code", async ({ page 
   await expect(page.getByText(PROBLEM.prompt)).toBeVisible();
 
   // Starter code is wrong: the assertion must surface.
-  // The lesson's own output also says "All tests passed!"; only the practice
-  // output is a live region.
+  // The lesson's own output also says "All tests passed!". Its live region is
+  // the wrapping div; only the practice widget puts aria-live on the <pre>.
   const practiceOutput = page.locator('pre[aria-live="polite"]');
   await page.getByRole("button", { name: "Run tests", exact: true }).click();
   await expect(practiceOutput).toContainText(/double\(2\) should be 4/, { timeout: 30_000 });
