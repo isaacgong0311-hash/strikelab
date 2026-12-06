@@ -1,0 +1,48 @@
+/* Payoff diagram: the "try it" strategy widget in the Option Strategies lesson.
+   Moved from globals.css (.payoff-*) unchanged apart from scoped names. The
+   slider and chips it borrows (.fsb-*, .viz-chip*) stay global because the
+   formula sandbox and binomial tree use them too. */
+.root {
+  margin: 28px 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line-2);
+  border-left: 3px solid var(--coral);
+  border-radius: var(--r-lg);
+  background: var(--paper-3);
+  --slider-accent: var(--coral);
+}
+/* Was `.payoff` in foundation.css's v3 lesson-content :where() list: keeps the
+   widget inside the reading column. */
+:global(:root[data-ui="v3"] .lesson-content) .root { max-width: 100%; }
+.head { margin-bottom: 12px; }
+.label {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--coral);
+}
+.legs {
+  font-family: var(--font-mono); font-size: 11.5px; line-height: 1.7;
+  color: var(--ink-2);
+  margin: 10px 0 14px;
+}
+.sliderRow { margin-bottom: 4px; }
+.chart { width: 100%; height: 220px; margin: 14px 0 10px; }
+.stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-2);
+}
+.statLabel {
+  display: block;
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3);
+  margin-bottom: 3px;
+}
+.statVal {
+  font-family: var(--font-mono); font-size: 15px; font-weight: 700;
+  color: var(--ink);
+}
+.statVal.pos { color: var(--grass); }
+.statVal.neg { color: var(--coral); }
+@media (max-width: 480px) {
+  .stats { grid-template-columns: 1fr; gap: 8px; }
+}

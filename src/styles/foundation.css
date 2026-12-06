@@ -147,7 +147,7 @@
 .sl-question > legend { width: 100%; }
 .sl-celebration-content { display: grid; justify-items: center; gap: 0.9rem; text-align: center; }
 .sl-celebration-content .sl-celebration-actions { width: 100%; }
-:root[data-ui="v3"] .lesson-content :where(pre, table, .fsb, .payoff) { max-width: 100%; }
+:root[data-ui="v3"] .lesson-content :where(pre, table, .fsb) { max-width: 100%; }
 
 /* Range sliders: a transparent 44px touch target around a slim filled track.
    (The legacy rules painted the input's own background, so the 44px
