@@ -84,7 +84,8 @@ import { Button, ActionLink } from "@/components/ui/Action";
   doesn't stretch itself on mobile.
 
 The older button classes (`.v2-btn`, `.nav-cta`,
-`.pr-btn`, the `.primary`/`.secondary` rules in route CSS modules) have been
+`.btn` in `PracticeProblem.module.css`, the `.primary`/`.secondary` rules in
+route CSS modules) have been
 flattened to match, and should be replaced by `Button`/`ActionLink` as each
 route is restyled.
 

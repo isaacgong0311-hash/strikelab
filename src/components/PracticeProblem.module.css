@@ -1,0 +1,83 @@
+/* AI practice problems: offered under a lesson's exercise once its tests pass.
+   Moved from globals.css (.pr-*) unchanged. The loading dots (.ai-thinking)
+   stay global because the AI tutor, code review and explain-a-selection use
+   them too. The output <pre> gets its slashed zero from the global `pre`
+   rule in globals.css. */
+.cta {
+  margin: 0 14px 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  background: var(--paper-3);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; flex-wrap: wrap;
+}
+.ctaText { font-size: 13px; color: var(--ink-2); line-height: 1.5; display: flex; align-items: center; }
+.ctaText strong { color: var(--ink); margin-right: 4px; }
+
+.root {
+  margin: 0 14px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  background: var(--paper-2);
+  padding: 14px;
+}
+.head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; margin-bottom: 8px;
+}
+.title {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 600; font-size: 15px; color: var(--ink);
+}
+.again {
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--ink-3); background: none; border: 0; cursor: pointer;
+  padding: 3px 7px; border-radius: var(--r-xs);
+  transition: color .12s, background .12s;
+}
+.again:hover { color: var(--ink); background: var(--bg2); }
+
+.prompt { font-size: 13.5px; line-height: 1.6; color: var(--ink-2); margin: 0 0 12px; }
+.editor { border-radius: var(--r-sm); overflow: hidden; margin-bottom: 10px; }
+
+.actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.btn {
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-weight: 700; font-size: 13px;
+  padding: 9px 16px; border: 0; border-radius: var(--r-sm);
+  background: var(--grass); color: #fff; cursor: pointer;
+  transition: background var(--sl-motion-fast) var(--sl-ease);
+  white-space: nowrap;
+}
+.btn:hover:not(:disabled) { background: var(--grass-d); }
+.btn:disabled { opacity: .55; cursor: default; }
+
+.ghost {
+  font-family: var(--font-mono); font-size: 12px;
+  padding: 8px 13px;
+  border: 1px solid var(--line-2); border-radius: var(--r-sm);
+  background: var(--paper-2); color: var(--ink-2); cursor: pointer;
+  transition: border-color .12s, color .12s;
+}
+.ghost:hover { border-color: var(--ink-3); color: var(--ink); }
+
+.pass {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--grass);
+}
+
+.output {
+  margin: 10px 0 0;
+  font-family: var(--font-mono); font-size: 12px; line-height: 1.55;
+  background: var(--night); color: #e6edf3;
+  padding: 10px 12px; border-radius: var(--r-sm);
+  overflow-x: auto; white-space: pre-wrap;
+}
+.output.fail { color: #ffb4a8; }
+
+.solutionNote {
+  margin: 12px 0 0;
+  font-size: 12px; line-height: 1.55; color: var(--ink-3);
+}
+.error { width: 100%; margin: 8px 0 0; font-size: 12.5px; color: var(--coral); }
