@@ -2,6 +2,7 @@
 import { useState, useCallback } from "react";
 import dynamic from "next/dynamic";
 import { loadPythonRuntime } from "@/lib/pythonRuntime";
+import styles from "./PracticeProblem.module.css";
 
 const MiniEditor = dynamic(() => import("@/components/MiniEditor"), { ssr: false });
 
@@ -79,22 +80,22 @@ export default function PracticeProblem({ lessonId }: { lessonId: string }) {
 
   if (status === "idle") {
     return (
-      <div className="pr-cta">
-        <div className="pr-cta-text">
+      <div className={styles.cta}>
+        <div className={styles.ctaText}>
           <strong>Want another?</strong> Generate a fresh exercise on this concept.
         </div>
-        <button type="button" className="pr-btn" onClick={generate}>
+        <button type="button" className={styles.btn} onClick={generate}>
           New practice problem
         </button>
-        {error && <p className="pr-error" role="alert">{error}</p>}
+        {error && <p className={styles.error} role="alert">{error}</p>}
       </div>
     );
   }
 
   if (status === "generating") {
     return (
-      <div className="pr-cta" role="status">
-        <div className="pr-cta-text">
+      <div className={styles.cta} role="status">
+        <div className={styles.ctaText}>
           <span className="ai-thinking" aria-label="Generating"><i /><i /><i /></span>
           <span style={{ marginLeft: 10 }}>Writing you a problem…</span>
         </div>
@@ -103,45 +104,45 @@ export default function PracticeProblem({ lessonId }: { lessonId: string }) {
   }
 
   return (
-    <div className="pr">
-      <div className="pr-head">
-        <span className="pr-title">{problem?.title}</span>
-        <button type="button" className="pr-again" onClick={generate}>
+    <div className={styles.root}>
+      <div className={styles.head}>
+        <span className={styles.title}>{problem?.title}</span>
+        <button type="button" className={styles.again} onClick={generate}>
           Another
         </button>
       </div>
 
-      <p className="pr-prompt">{problem?.prompt}</p>
+      <p className={styles.prompt}>{problem?.prompt}</p>
 
-      <div className="pr-editor">
+      <div className={styles.editor}>
         <MiniEditor value={code} onChange={setCode} ariaLabel={`${problem?.title ?? "Practice problem"} Python editor`} />
       </div>
 
-      <div className="pr-actions">
-        <button type="button" className="pr-btn" onClick={run} disabled={status === "running"}>
+      <div className={styles.actions}>
+        <button type="button" className={styles.btn} onClick={run} disabled={status === "running"}>
           {status === "running" ? "Running…" : "Run tests"}
         </button>
         <button
           type="button"
-          className="pr-ghost"
+          className={styles.ghost}
           onClick={() => setShowSolution((v) => !v)}
         >
           {showSolution ? "Hide solution" : "Show solution"}
         </button>
-        {status === "pass" && <span className="pr-pass" role="status">Passed</span>}
+        {status === "pass" && <span className={styles.pass} role="status">Passed</span>}
       </div>
 
       {output && (
-        <pre className={`pr-output${status === "fail" ? " fail" : ""}`} role={status === "fail" ? "alert" : "status"} aria-live="polite">{output}</pre>
+        <pre className={status === "fail" ? `${styles.output} ${styles.fail}` : styles.output} role={status === "fail" ? "alert" : "status"} aria-live="polite">{output}</pre>
       )}
 
       {showSolution && (
         <>
-          <p className="pr-solution-note">
+          <p className={styles.solutionNote}>
             These problems are generated, so the tests are occasionally wrong. If your answer
             looks right and still fails, it probably is right.
           </p>
-          <pre className="pr-output">{problem?.solution}</pre>
+          <pre className={styles.output}>{problem?.solution}</pre>
         </>
       )}
     </div>
