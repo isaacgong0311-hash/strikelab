@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { rangeFill } from "@/lib/rangeFill";
+import styles from "./BinomialTree.module.css";
 
 type OptionType = "call" | "put";
 type Style = "american" | "european";
@@ -100,9 +101,9 @@ export default function BinomialTree() {
   }
 
   return (
-    <aside className="btree">
-      <div className="btree-head">
-        <span className="btree-label">Try it — Binomial Tree</span>
+    <aside className={styles.root}>
+      <div className={styles.head}>
+        <span className={styles.label}>Try it — Binomial Tree</span>
       </div>
 
       <div className="viz-chip-row" style={{ marginBottom: 8 }} role="group" aria-label="Option type and exercise style">
@@ -130,8 +131,8 @@ export default function BinomialTree() {
         ))}
       </div>
 
-      <div className="btree-controls">
-        <div className="btree-slider-col">
+      <div className={styles.controls}>
+        <div className={styles.sliderCol}>
           <label>
             <span className="fsb-var-head">
               <span className="fsb-var-name">Steps (N)</span>
@@ -153,7 +154,7 @@ export default function BinomialTree() {
         </div>
       </div>
 
-      <label className="btree-node-select">
+      <label className={styles.nodeSelect}>
         <span>Inspect node</span>
         <select
           value={`${selected.step}:${selected.j}`}
@@ -170,7 +171,7 @@ export default function BinomialTree() {
         </select>
       </label>
 
-      <div className="btree-svg-wrap" aria-hidden="true">
+      <div className={styles.svgWrap} aria-hidden="true">
         <svg viewBox={`0 0 ${width} ${height}`} width="100%" height={height} focusable="false">
           {edges.map((e, i) => (
             <line
@@ -199,7 +200,7 @@ export default function BinomialTree() {
               return (
                 <g
                   key={`${step}-${node.j}`}
-                  className="btree-node"
+                  className={styles.node}
                   onClick={() => setSelected({ step, j: node.j })}
                 >
                   <circle
@@ -210,7 +211,7 @@ export default function BinomialTree() {
                   />
                   {steps <= 4 && (
                     <text
-                      className="btree-node-price"
+                      className={styles.nodePrice}
                       x={cx(step)}
                       y={cy(step, node.j) + r + 11}
                       textAnchor="middle"
@@ -225,32 +226,32 @@ export default function BinomialTree() {
         </svg>
       </div>
 
-      <div className="btree-detail" role="status" aria-live="polite">
-        <div className="btree-detail-title">
+      <div className={styles.detail} role="status" aria-live="polite">
+        <div className={styles.detailTitle}>
           Step {selected.step} of {steps} · node {selected.j}
           {selectedNode.exercised && <span style={{ color: "var(--coral)" }}> · early exercise</span>}
         </div>
-        <div className="btree-detail-grid">
+        <div className={styles.detailGrid}>
           <div>
-            <span className="btree-detail-item-label">Stock price</span>
-            <span className="btree-detail-item-val">{fmt(selectedNode.S)}</span>
+            <span className={styles.itemLabel}>Stock price</span>
+            <span className={styles.itemVal}>{fmt(selectedNode.S)}</span>
           </div>
           <div>
-            <span className="btree-detail-item-label">Intrinsic value</span>
-            <span className="btree-detail-item-val">{fmt(selectedNode.intrinsic)}</span>
+            <span className={styles.itemLabel}>Intrinsic value</span>
+            <span className={styles.itemVal}>{fmt(selectedNode.intrinsic)}</span>
           </div>
           <div>
-            <span className="btree-detail-item-label">Continuation</span>
-            <span className="btree-detail-item-val">
+            <span className={styles.itemLabel}>Continuation</span>
+            <span className={styles.itemVal}>
               {selected.step === steps ? "—" : fmt(selectedNode.continuation)}
             </span>
           </div>
           <div>
-            <span className="btree-detail-item-label">Node value</span>
-            <span className="btree-detail-item-val">{fmt(selectedNode.value)}</span>
+            <span className={styles.itemLabel}>Node value</span>
+            <span className={styles.itemVal}>{fmt(selectedNode.value)}</span>
           </div>
         </div>
-        <p className={`btree-decision${selectedNode.exercised ? " exercise" : ""}`}>
+        <p className={`${styles.decision}${selectedNode.exercised ? ` ${styles.exercise}` : ""}`}>
           {selected.step === steps
             ? `Terminal node — the option is worth exactly its payoff, ${fmt(selectedNode.intrinsic)}.`
             : selectedNode.exercised
