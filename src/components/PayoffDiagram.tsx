@@ -6,6 +6,7 @@ import {
 } from "recharts";
 import { useHydrated } from "@/lib/useHydrated";
 import { rangeFill } from "@/lib/rangeFill";
+import styles from "./PayoffDiagram.module.css";
 
 type LegType = "call" | "put" | "stock";
 type Side = "long" | "short";
@@ -143,9 +144,9 @@ export default function PayoffDiagram() {
   }, [data]);
 
   return (
-    <aside className="payoff">
-      <div className="payoff-head">
-        <span className="payoff-label">Try it — Payoff Diagram</span>
+    <aside className={styles.root}>
+      <div className={styles.head}>
+        <span className={styles.label}>Try it — Payoff Diagram</span>
       </div>
 
       <div className="viz-chip-row" role="group" aria-label="Option strategy">
@@ -162,7 +163,7 @@ export default function PayoffDiagram() {
         ))}
       </div>
 
-      <p className="payoff-legs">
+      <p className={styles.legs}>
         {strategy.legs.map((leg, i) => (
           <span key={i}>
             {legDesc(leg)}
@@ -171,7 +172,7 @@ export default function PayoffDiagram() {
         ))}
       </p>
 
-      <div className="payoff-chart">
+      <div className={styles.chart}>
         <p className="sl-visually-hidden" role="img">
           {strategy.label} payoff diagram. Maximum profit {maxProfitLabel}. Maximum loss {maxLossLabel}. {breakevens.length ? `Breakeven ${breakevens.map((value) => `$${value}`).join(" and ")}.` : "No breakeven in the displayed range."}
         </p>
@@ -224,7 +225,7 @@ export default function PayoffDiagram() {
         </div>
       </div>
 
-      <div className="payoff-slider-row">
+      <div className={styles.sliderRow}>
         <label>
           <span className="fsb-var-head">
             <span className="fsb-var-name">Stock price now</span>
@@ -247,18 +248,18 @@ export default function PayoffDiagram() {
         </label>
       </div>
 
-      <div className="payoff-stats" role="status" aria-live="polite">
+      <div className={styles.stats} role="status" aria-live="polite">
         <div>
-          <span className="payoff-stat-label">Max profit</span>
-          <span className="payoff-stat-val pos">{maxProfitLabel}</span>
+          <span className={styles.statLabel}>Max profit</span>
+          <span className={`${styles.statVal} ${styles.pos}`}>{maxProfitLabel}</span>
         </div>
         <div>
-          <span className="payoff-stat-label">Max loss</span>
-          <span className="payoff-stat-val neg">{maxLossLabel}</span>
+          <span className={styles.statLabel}>Max loss</span>
+          <span className={`${styles.statVal} ${styles.neg}`}>{maxLossLabel}</span>
         </div>
         <div>
-          <span className="payoff-stat-label">Breakeven{breakevens.length > 1 ? "s" : ""}</span>
-          <span className="payoff-stat-val">
+          <span className={styles.statLabel}>Breakeven{breakevens.length > 1 ? "s" : ""}</span>
+          <span className={styles.statVal}>
             {breakevens.length ? breakevens.map((b) => `$${b}`).join(" / ") : "—"}
           </span>
         </div>
