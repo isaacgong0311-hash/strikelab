@@ -129,9 +129,8 @@
   gap: 0.75rem;
   padding: 1.25rem;
   border: 2px solid var(--sl-brand);
-  border-radius: var(--sl-radius-xl);
+  border-radius: var(--sl-radius-lg);
   background: var(--sl-surface);
-  box-shadow: 0 4px 0 var(--sl-brand);
 }
 
 .cardTitle {

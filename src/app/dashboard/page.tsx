@@ -31,7 +31,7 @@ export default async function DashboardPage() {
 
   const today = seasonDate(new Date());
   const { data: seasons } = await supabase.from("seasons")
-    .select("id, title").gte("ends_on", today).order("starts_on").limit(1);
+    .select("id, title, starts_on").gte("ends_on", today).order("starts_on").limit(1);
   const season = seasons?.[0] ?? null;
   const { data: challengeRows } = season
     ? await supabase.from("season_challenges")
@@ -52,10 +52,11 @@ export default async function DashboardPage() {
   const invited = handle ? await inviteCount(supabase) : null;
   const template = action.challenge ? getTemplate(action.challenge.template_slug) : null;
   // The next-season sign-up (0028): in a season's last week, or between
-  // seasons for the one that just ended. Hidden until the migration is applied.
+  // seasons for the one that just ended, including once the next one is
+  // scheduled but hasn't started. Hidden until the migration is applied.
   let signupSeason: { id: string; title: string } | null = null;
   if (season && finalWeekOpen(new Date(), challenges)) signupSeason = season;
-  else if (!season) {
+  else if (!season || season.starts_on > today) {
     const { data: past } = await supabase.from("seasons")
       .select("id, title").lt("ends_on", today).order("ends_on", { ascending: false }).limit(1);
     signupSeason = past?.[0] ?? null;

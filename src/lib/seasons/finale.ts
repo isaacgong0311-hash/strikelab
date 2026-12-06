@@ -19,6 +19,23 @@ export function finalWeekOpen(now: Date, challenges: readonly { week: number; op
   return Number.isFinite(opens) && now.getTime() >= opens;
 }
 
+/**
+ * The season whose sign-up list to offer while `display` (the season /seasons
+ * shows) is scheduled but hasn't started: the one that ended most recently.
+ * Seeding Season 2 ahead of time mustn't take the card away, because it is
+ * the only place a student on the list can leave it. Null once `display` has
+ * started, or when nothing has ended yet. `today` is a seasonDate.
+ */
+export function seasonBeforeUpcoming<T extends { starts_on: string; ends_on: string }>(
+  seasons: readonly T[],
+  display: T | null,
+  today: string,
+): T | null {
+  if (!display || display.starts_on <= today) return null;
+  const ended = seasons.filter((s) => s.ends_on < today).sort((a, b) => b.ends_on.localeCompare(a.ends_on));
+  return ended[0] ?? null;
+}
+
 export type RecapOutcome = "scored" | "checking" | "missed";
 
 export interface RecapWeek {

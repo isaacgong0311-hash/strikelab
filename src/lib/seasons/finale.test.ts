@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BOARD_LIMIT, finalWeekOpen, nextSeasonName, parseSeasonId, seasonRecap } from "./finale";
+import { BOARD_LIMIT, finalWeekOpen, nextSeasonName, parseSeasonId, seasonBeforeUpcoming, seasonRecap } from "./finale";
 import type { WeekView } from "./status";
 
 const weeks = [
@@ -28,6 +28,27 @@ describe("finalWeekOpen", () => {
   });
   it("is false with no challenges", () => {
     expect(finalWeekOpen(new Date(), [])).toBe(false);
+  });
+});
+
+describe("seasonBeforeUpcoming", () => {
+  const s1 = { id: "s1-2026", starts_on: "2026-11-30", ends_on: "2026-12-20" };
+  const s2 = { id: "s2-2027", starts_on: "2027-02-01", ends_on: "2027-02-21" };
+  const all = [s2, s1];
+
+  it("keeps the ended season's list while the next one is scheduled but not started", () => {
+    expect(seasonBeforeUpcoming(all, s2, "2027-01-10")?.id).toBe("s1-2026");
+    expect(seasonBeforeUpcoming(all, s2, "2027-01-31")?.id).toBe("s1-2026");
+  });
+
+  it("lets go once the next season starts, and never during a live season", () => {
+    expect(seasonBeforeUpcoming(all, s2, "2027-02-01")).toBeNull();
+    expect(seasonBeforeUpcoming(all, s1, "2026-12-10")).toBeNull();
+  });
+
+  it("has nothing to offer before any season has ended", () => {
+    expect(seasonBeforeUpcoming([s1], s1, "2026-11-20")).toBeNull();
+    expect(seasonBeforeUpcoming([], null, "2026-11-20")).toBeNull();
   });
 });
 

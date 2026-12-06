@@ -13,8 +13,10 @@ import { isMissingSchemaError } from "@/lib/supabase/missingSchema";
 import { parseSeasonId } from "@/lib/seasons/finale";
 
 async function seasonIdFrom(req: NextRequest): Promise<string | null> {
-  const body = (await req.json().catch(() => ({}))) as { seasonId?: unknown };
-  return parseSeasonId(body.seasonId);
+  const body: unknown = await req.json().catch(() => null);
+  // A literal `null`, an array or a string parses fine but has no seasonId.
+  if (!body || typeof body !== "object") return null;
+  return parseSeasonId((body as { seasonId?: unknown }).seasonId);
 }
 
 function notReady() {

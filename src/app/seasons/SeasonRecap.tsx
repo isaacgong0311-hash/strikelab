@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { SeasonRecap as Recap } from "@/lib/seasons/finale";
+import { BOARD_LIMIT, type SeasonRecap as Recap } from "@/lib/seasons/finale";
 import styles from "./finale.module.css";
 
 function points(n: number): string {
@@ -35,7 +35,7 @@ export default function SeasonRecap({ title, recap, perChallengeMax }: { title: 
               <dt>Final rank</dt>
               <dd>
                 {recap.rank === null
-                  ? <span className={styles.of}>Unranked</span>
+                  ? <span className={styles.of}>{recap.ranked === null && recap.scored > 0 ? `Outside the top ${BOARD_LIMIT}` : "Unranked"}</span>
                   : <>#{recap.rank}{recap.ranked !== null && <span className={styles.of}> of {recap.ranked}</span>}</>}
               </dd>
             </div>
@@ -52,7 +52,9 @@ export default function SeasonRecap({ title, recap, perChallengeMax }: { title: 
             <p className={styles.note}>Work that&apos;s still being checked can change your points and rank when its official score is posted.</p>
           )}
           {recap.rank === null && !recap.pending && (
-            <p className={styles.note}>Only officially scored work goes on the board, and only under a handle.</p>
+            <p className={styles.note}>
+              {recap.ranked === null ? `The board lists the top ${BOARD_LIMIT} players. ` : ""}Only officially scored work goes on the board, and only under a handle.
+            </p>
           )}
         </>
       ) : (

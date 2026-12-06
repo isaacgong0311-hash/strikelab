@@ -1,7 +1,7 @@
 -- Who asked to hear when the next season opens (migration 0028). Run in the
 -- production Supabase SQL editor. An error saying public.season_interest
 -- doesn't exist means 0028 isn't applied.
--- nextSeasonOptins.db.test.ts runs both queries against the seed.
+-- seasonInterest.db.test.ts runs both queries against the seed.
 
 -- 1. The count, with its denominator. "Players" are students who submitted
 --    at least one challenge this season. Aggregates only: paste this one

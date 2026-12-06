@@ -52,6 +52,17 @@ describe("/api/seasons/interest", () => {
     expect((await POST(req("POST", { seasonId: "s9-2030" }))).status).toBe(400);
   });
 
+  it("answers 400, not 500, to a body that isn't an object", async () => {
+    const stub = supabaseStub();
+    requireUserMock.mockResolvedValue({ userId: "u1", supabase: stub.client });
+    const { POST, DELETE } = await import("./route");
+    for (const body of [null, "s1-2026", ["s1-2026"], 7]) {
+      expect((await POST(req("POST", body))).status).toBe(400);
+      expect((await DELETE(req("DELETE", body))).status).toBe(400);
+    }
+    expect(stub.insert).not.toHaveBeenCalled();
+  });
+
   it("answers 503, not 500, before migration 0028 is applied", async () => {
     const stub = supabaseStub({ code: "PGRST205" });
     requireUserMock.mockResolvedValue({ userId: "u1", supabase: stub.client });
