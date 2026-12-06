@@ -1,0 +1,87 @@
+# Daily official scoring for season attempts, so scores post within a day
+# without anyone running `npm run season:score` by hand.
+#
+# Off until three repository secrets exist (Settings → Secrets and variables
+# → Actions): SEASON_SUPABASE_URL (the production project URL),
+# SUPABASE_SERVICE_ROLE_KEY, and SEASON_PARAM_SECRET (exactly the value in
+# Vercel). Without them every run stops at the first step and changes nothing.
+#
+# The scheduled run writes scores. A manual run (Actions → Season scoring →
+# Run workflow) is a dry run unless "apply" is ticked. Before scoring, the
+# job runs the scorer benchmark (150 synthetic attempts, no database); if the
+# sandbox or grader misbehaves there, nothing is written.
+#
+# This repository is public, so its Actions logs are too: the scorer prints
+# totals per challenge only, never student ids, code or errors. Student code
+# runs in a child process with an empty environment (score-core.mjs), so it
+# never sees these secrets.
+name: Season scoring
+
+on:
+  schedule:
+    # 09:30 UTC: 4:30am New York in winter, after the 23:59 weekly close.
+    - cron: "30 9 * * *"
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Write scores (leave unticked for a dry run)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: season-score
+  cancel-in-progress: false
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check scoring is switched on
+        id: gate
+        env:
+          HAS_URL: ${{ secrets.SEASON_SUPABASE_URL != '' }}
+          HAS_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY != '' }}
+          HAS_SECRET: ${{ secrets.SEASON_PARAM_SECRET != '' }}
+        run: |
+          if [ "$HAS_URL" = "true" ] && [ "$HAS_KEY" = "true" ] && [ "$HAS_SECRET" = "true" ]; then
+            echo "on=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "on=false" >> "$GITHUB_OUTPUT"
+            printf '### Season scoring is off\n\nAdd SEASON_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY and SEASON_PARAM_SECRET as repository secrets to switch it on.\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - if: steps.gate.outputs.on == 'true'
+        uses: actions/checkout@v4
+
+      # Node 24: score.mjs imports the challenge templates as TypeScript.
+      - if: steps.gate.outputs.on == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      # No secrets in the environment while dependencies install.
+      - if: steps.gate.outputs.on == 'true'
+        run: npm ci
+
+      - name: Self-check the scorer (no database)
+        if: steps.gate.outputs.on == 'true'
+        run: node scripts/seasons/benchmark.mjs
+
+      - name: Score submitted attempts
+        if: steps.gate.outputs.on == 'true'
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.SEASON_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SEASON_PARAM_SECRET: ${{ secrets.SEASON_PARAM_SECRET }}
+          APPLY: ${{ github.event_name == 'schedule' || inputs.apply }}
+        run: |
+          if [ "$APPLY" = "true" ]; then
+            node scripts/seasons/score.mjs --summary --apply
+          else
+            node scripts/seasons/score.mjs --summary
+          fi
