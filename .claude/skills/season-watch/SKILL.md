@@ -12,6 +12,7 @@ Season 1: Nov 30 to Dec 20, 2026. Plan: `docs/ISAAC_AND_CLAUDE_WORK_PLAN.md` Pha
 2. `get_runtime_errors` for the last 24 hours. Group by route and message. Then `get_runtime_logs` for the top two.
 3. Smoke test with `web_fetch_vercel_url`: `/`, `/seasons`, `/seasons/practice`, `/sign-up`, `/seasons/calendar.ics`. Expect 200 and the page's key text.
 4. Sentry: if a connector is available, read new issues. If not, say so. Do not claim "no errors" from Vercel alone.
+5. Scoring: `gh run list --workflow season-score.yml --limit 3`. Official scores post only when `scripts/seasons/score.mjs --apply` runs, daily from that workflow once its secrets are set, or by hand. A failed run, or a run whose summary says "Season scoring is off" while nobody is scoring by hand, is a blocker: students see "being checked" and no score.
 
 ## Triage
 - **Blocker** (a student cannot sign up, start, submit, or see their score; scoring wrong; hidden tests leaked): stop other work. Reproduce, fix on a branch, add a regression test, use the `ship` skill. Freeze rules (Nov 27 to Dec 1) allow this. If it needs a rollback, `request_rollback` to the previous READY deployment first.

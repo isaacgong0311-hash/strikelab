@@ -114,6 +114,7 @@ export default async function AdminSeasonsPage({ searchParams }: { searchParams:
         <p>Last scoring run: <strong>Not recorded</strong>. The current script writes attempt results but has no run log.</p>
         <p>After a challenge closes, run a dry run, inspect the output, then apply:</p>
         <pre><code>npm run season:score{"\n"}npm run season:score -- --apply</code></pre>
+        <p>The <code>Season scoring</code> GitHub Actions workflow does the same every day at 09:30 UTC once its three repository secrets are set; its run summary shows the totals.</p>
         <p>Timed-out or broken official tests enter the pending-review queue. This page does not run or change scores.</p>
       </section>
     </main>
