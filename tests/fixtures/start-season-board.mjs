@@ -53,6 +53,14 @@ const endedChallenges = [
   { ...challenge(2, -33_120, -23_040), template_slug: "black-scholes-call" },
   { ...challenge(3, -23_040, -1_440), template_slug: "call-delta" },
 ];
+// The ended season from the student's side: week 1 scored, week 2 still being checked, week 3 missed.
+const endedAttempts = [
+  { challenge_id: "s1-w1", status: "scored", deadline: isoTime(-40_000), official_score: 72.5 },
+  { challenge_id: "s1-w2", status: "pending_review", deadline: isoTime(-30_000), official_score: null },
+];
+// "Tell me when the next season opens" (0028), by user id. Only the ended
+// fixture has the table; elsewhere it answers as if 0028 weren't applied.
+const seasonInterest = new Set();
 const statusAttempts = [
   { challenge_id: "s1-w3", status: "started", deadline: isoTime(20), official_score: null },
   { challenge_id: "s1-w4", status: "submitted", deadline: isoTime(-20), official_score: null },
@@ -107,7 +115,7 @@ const service = createServer(async (request, response) => {
         if (statusFilter?.startsWith("eq.")) value = value.filter((row) => row.status === statusFilter.slice(3));
         const userFilter = url.searchParams.get("user_id");
         if (userFilter?.startsWith("eq.")) value = value.filter((row) => row.user_id === userFilter.slice(3));
-      } else value = statusFixture && userId === studentId ? statusAttempts : [];
+      } else value = userId === studentId ? (endedFixture ? endedAttempts : statusFixture ? statusAttempts : []) : [];
       break;
     }
     case "/rest/v1/profiles": value = token === "fixture-service-role-key" ? [{ id: studentId, handle: "student_one", display_name: "Example Student" }] : userId === studentId ? [{ handle: "student_one" }] : []; break;
@@ -126,6 +134,21 @@ const service = createServer(async (request, response) => {
     case "/rest/v1/class_members": value = token === "fixture-service-role-key" ? [{ student_id: studentId }] : userId === studentId ? [{ class_id: firstClub.id }, { class_id: secondClub.id }] : []; break;
     case "/rest/v1/classes": value = userId === studentId ? [firstClub, secondClub] : userId === teacherId ? [firstClub] : []; break;
     case "/rest/v1/progress": value = []; break;
+    case "/rest/v1/season_interest": {
+      if (!endedFixture) return json(response, 404, { code: "PGRST205", message: "Could not find the table 'public.season_interest'" });
+      if (!userId) return json(response, 401, { message: "Not authenticated" });
+      if (request.method === "POST") {
+        request.resume(); // the body (the row) isn't needed
+        seasonInterest.add(userId);
+        return json(response, 201, []);
+      }
+      if (request.method === "DELETE") {
+        seasonInterest.delete(userId);
+        return json(response, 200, []);
+      }
+      value = seasonInterest.has(userId) ? [{ after_season_id: season.id }] : [];
+      break;
+    }
     case "/rest/v1/assignments": value = []; break;
     case "/rest/v1/rpc/season_leaderboard": {
       let body = "";

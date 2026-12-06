@@ -164,3 +164,6 @@
   .readyItem { grid-template-columns: auto minmax(0, 1fr); }
   .readyAction { grid-column: 2; justify-self: start; }
 }
+
+/* Next-season sign-up (seasons/NextSeasonCard), under the season block. */
+.nextSeason { max-width: 40rem; margin-top: 1.25rem; }

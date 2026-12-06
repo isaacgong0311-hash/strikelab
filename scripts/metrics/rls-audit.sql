@@ -27,6 +27,7 @@ with expected(table_name) as (
     ('sandbox_trades'),
     ('season_attempts'),
     ('season_challenges'),
+    ('season_interest'),
     ('seasons'),
     ('session_completions'),
     ('subscriptions'),

@@ -31,5 +31,6 @@ from (values
   ('0024_seasons',                  to_regclass('public.season_attempts') is not null),
   ('0025_verifications_and_records', to_regclass('public.record_shares') is not null),
   ('0026_season_invites',           to_regprocedure('public.my_invite_count()') is not null),
-  ('0027_activity_days',            to_regclass('public.activity_days') is not null)
+  ('0027_activity_days',            to_regclass('public.activity_days') is not null),
+  ('0028_season_interest',         to_regclass('public.season_interest') is not null)
 ) as m(migration, present);
