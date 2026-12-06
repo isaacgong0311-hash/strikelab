@@ -12,11 +12,16 @@
 --   officially scored  status 'scored' with an official_score
 --   sign-up            an account created from Nov 1, 2026 00:00 New York
 --                      (the same start as season-signups.sql) until now
+--   chapter leader     a sign-up who owns a class; student sign-ups are the rest
 --   chapter            a class with at least one player in it
+--   final top 10       rank <= 10 on public.season_leaderboard('s1-2026'), the
+--                      board students see (ties can make it more than 10)
 -- Accounts are not filtered: your own test accounts count. Say how many.
 --
--- Rows 15 and 16 should be 0 once scoring has run and every review is done.
--- If not, the scores in the report are not final: say so.
+-- Rows 18 and 19 should be 0 once scoring has run and every review is done.
+-- If not, the scores in the report are not final: say so. Row 17 stays 0
+-- until the top-10 defenses are held; the queue opens the day after the
+-- season ends.
 --
 -- season1Report.db.test.ts runs this against the seed.
 with s1 as (
@@ -40,16 +45,25 @@ players as (
   group by user_id
 ),
 signups as (
-  select u.id, p.handle
+  select u.id, p.handle,
+         exists (select 1 from public.classes c where c.teacher_id = u.id) as leader
   from auth.users u
   left join public.profiles p on p.id = u.id
   where u.created_at >= timestamptz '2026-11-01 00:00:00 America/New_York'
 ),
+students as (
+  select * from signups where not leader
+),
+top10 as (
+  select handle from public.season_leaderboard('s1-2026') where rank <= 10
+),
 n as (
   select
     (select count(*) from signups) as signups,
-    (select count(*) from signups where handle is not null) as signups_handle,
-    (select count(*) from signups s join players p on p.user_id = s.id) as signups_played,
+    (select count(*) from signups where leader) as leaders,
+    (select count(*) from students) as students,
+    (select count(*) from students where handle is not null) as students_handle,
+    (select count(*) from students s join players p on p.user_id = s.id) as students_played,
     (select count(*) from players) as players,
     (select count(*) from players where submitted) as submitted,
     (select count(*) from players where scored) as scored,
@@ -64,8 +78,11 @@ n as (
     (select count(*) from public.record_shares r
        join players p on p.user_id = r.user_id
        where r.revoked_at is null) as shared_record,
-    (select count(*) from public.verifications v
-       where v.kind = 'placing' and v.subject_id like 's1-2026:%') as placings_signed_off,
+    (select count(*) from top10) as top10,
+    (select count(distinct v.user_id) from public.verifications v
+       join public.profiles p on p.id = v.user_id
+       join top10 t on t.handle = p.handle
+       where v.kind = 'placing' and v.subject_id like 's1-2026:%') as top10_signed_off,
     (select count(*) from att where status = 'submitted') as waiting_for_scorer,
     (select count(*) from att where status = 'pending_review') as waiting_for_review
 )
@@ -73,21 +90,24 @@ select r.ord, r.section, r.metric, r.value, r.out_of,
        round(100.0 * r.value / nullif(r.out_of, 0), 1) as pct
 from n
 cross join lateral (values
-  ( 1, 'sign-ups',  'accounts created since Nov 1',                 n.signups,             null::bigint),
-  ( 2, 'sign-ups',  'of those, picked a handle',                    n.signups_handle,      n.signups),
-  ( 3, 'sign-ups',  'of those, started a Season 1 challenge',       n.signups_played,      n.signups),
-  ( 4, 'players',   'started a Season 1 challenge (any account)',   n.players,             null),
-  ( 5, 'players',   'submitted at least one',                       n.submitted,           n.players),
-  ( 6, 'players',   'got at least one official score',              n.scored,              n.players),
-  ( 7, 'return',    'started week 1',                               n.w1,                  null),
-  ( 8, 'return',    'of week-1 starters, started week 2',           n.w1_w2,               n.w1),
-  ( 9, 'return',    'of week-1 starters, started week 3',           n.w1_w3,               n.w1),
-  (10, 'return',    'of week-1 starters, started all three weeks',  n.all_weeks,           n.w1),
-  (11, 'chapters',  'chapters with at least one player',            n.chapters,            null),
-  (12, 'chapters',  'players in a chapter',                         n.players_in_chapter,  n.players),
-  (13, 'records',   'players with an active record link',           n.shared_record,       n.players),
-  (14, 'records',   'final placings signed off after a defense',    n.placings_signed_off, null),
-  (15, 'open',      'attempts submitted, scorer has not run',       n.waiting_for_scorer,  null),
-  (16, 'open',      'attempts waiting on a manual review',          n.waiting_for_review,  null)
+  ( 1, 'sign-ups', 'accounts created since Nov 1',                  n.signups,            null::bigint),
+  ( 2, 'sign-ups', 'of those, chapter leaders (own a class)',       n.leaders,            n.signups),
+  ( 3, 'sign-ups', 'student sign-ups (the rest)',                   n.students,           n.signups),
+  ( 4, 'sign-ups', 'of student sign-ups, picked a handle',          n.students_handle,    n.students),
+  ( 5, 'sign-ups', 'of student sign-ups, started a challenge',      n.students_played,    n.students),
+  ( 6, 'players',  'started a Season 1 challenge (any account)',    n.players,            null),
+  ( 7, 'players',  'submitted at least one',                        n.submitted,          n.players),
+  ( 8, 'players',  'got at least one official score',               n.scored,             n.players),
+  ( 9, 'return',   'started week 1',                                n.w1,                 null),
+  (10, 'return',   'of week-1 starters, started week 2',            n.w1_w2,              n.w1),
+  (11, 'return',   'of week-1 starters, started week 3',            n.w1_w3,              n.w1),
+  (12, 'return',   'of week-1 starters, started all three weeks',   n.all_weeks,          n.w1),
+  (13, 'chapters', 'chapters with at least one player',             n.chapters,           null),
+  (14, 'chapters', 'players in a chapter',                          n.players_in_chapter, n.players),
+  (15, 'records',  'players with an active record link',            n.shared_record,      n.players),
+  (16, 'records',  'students in the final top 10',                  n.top10,              null),
+  (17, 'records',  'of those, placing signed off after a defense',  n.top10_signed_off,   n.top10),
+  (18, 'open',     'attempts submitted, scorer has not run',        n.waiting_for_scorer, null),
+  (19, 'open',     'attempts waiting on a manual review',           n.waiting_for_review, null)
 ) as r(ord, section, metric, value, out_of)
 order by r.ord;
