@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import ai from "./aiText.module.css";
 
 /**
  * Minimal markdown renderer shared by every AI surface (tutor, review,
@@ -19,7 +20,7 @@ export function renderAiMarkdown(text: string): ReactNode[] {
   const flushCode = (key: string) => {
     if (codeBuffer.length === 0) return;
     blocks.push(
-      <pre key={key} className="ai-code">
+      <pre key={key} className={ai.code}>
         <code>{codeBuffer.join("\n")}</code>
       </pre>
     );
@@ -33,7 +34,7 @@ export function renderAiMarkdown(text: string): ReactNode[] {
       return;
     }
     if (inCode) { codeBuffer.push(line); return; }
-    if (!line.trim()) { blocks.push(<div key={`gap-${i}`} className="ai-gap" />); return; }
+    if (!line.trim()) { blocks.push(<div key={`gap-${i}`} className={ai.gap} />); return; }
 
     const isBullet = /^\s*[-*]\s+/.test(line) || /^\s*\d+\.\s+/.test(line);
     const body = line.replace(/^\s*[-*]\s+/, "").replace(/^\s*(\d+)\.\s+/, "$1. ");
@@ -41,11 +42,11 @@ export function renderAiMarkdown(text: string): ReactNode[] {
     const parts = body.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).filter(Boolean);
     const rendered = parts.map((p, j) => {
       if (p.startsWith("**") && p.endsWith("**")) return <strong key={j}>{p.slice(2, -2)}</strong>;
-      if (p.startsWith("`") && p.endsWith("`")) return <code key={j} className="ai-inline">{p.slice(1, -1)}</code>;
+      if (p.startsWith("`") && p.endsWith("`")) return <code key={j} className={ai.inline}>{p.slice(1, -1)}</code>;
       return <span key={j}>{p}</span>;
     });
 
-    blocks.push(<p key={`l-${i}`} className={isBullet ? "ai-li" : "ai-p"}>{rendered}</p>);
+    blocks.push(<p key={`l-${i}`} className={isBullet ? ai.li : ai.p}>{rendered}</p>);
   });
 
   if (codeBuffer.length > 0) flushCode("code-tail");

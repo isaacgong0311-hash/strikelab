@@ -3,6 +3,7 @@ import { useState, useCallback } from "react";
 import dynamic from "next/dynamic";
 import { loadPythonRuntime } from "@/lib/pythonRuntime";
 import styles from "./PracticeProblem.module.css";
+import ai from "./aiText.module.css";
 
 const MiniEditor = dynamic(() => import("@/components/MiniEditor"), { ssr: false });
 
@@ -96,7 +97,7 @@ export default function PracticeProblem({ lessonId }: { lessonId: string }) {
     return (
       <div className={styles.cta} role="status">
         <div className={styles.ctaText}>
-          <span className="ai-thinking" aria-label="Generating"><i /><i /><i /></span>
+          <span className={ai.thinking} aria-label="Generating"><i /><i /><i /></span>
           <span style={{ marginLeft: 10 }}>Writing you a problem…</span>
         </div>
       </div>
