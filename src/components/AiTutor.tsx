@@ -1,6 +1,8 @@
 "use client";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { renderAiMarkdown, streamInto } from "./AiMarkdown";
+import ai from "./aiText.module.css";
+import styles from "./AiTutor.module.css";
 
 /**
  * Conversational AI tutor panel.
@@ -97,27 +99,27 @@ export default function AiTutor({
   };
 
   return (
-    <section className="ai-tutor" aria-labelledby="ai-tutor-title">
-      <div className="ai-tutor-head">
-        <h3 id="ai-tutor-title" className="ai-tutor-title">
-          <span className="ai-dot" aria-hidden="true" />
+    <section className={styles.root} aria-labelledby="ai-tutor-title">
+      <div className={styles.head}>
+        <h3 id="ai-tutor-title" className={styles.title}>
+          <span className={ai.dot} aria-hidden="true" />
           AI tutor
         </h3>
-        <button type="button" onClick={onClose} className="ai-close" aria-label="Close tutor">
+        <button type="button" onClick={onClose} className={ai.close} aria-label="Close tutor">
           ✕
         </button>
       </div>
 
-      <div className="ai-thread" ref={scrollRef}>
+      <div className={styles.thread} ref={scrollRef}>
         {messages.length === 0 ? (
-          <div className="ai-empty">
-            <p className="ai-empty-lead">
+          <div>
+            <p className={styles.emptyLead}>
               Ask about this lesson. I can see your code and the error — I&apos;ll give you the
               next step, not the answer.
             </p>
-            <div className="ai-starters">
+            <div className={styles.starters}>
               {STARTERS.map((s) => (
-                <button key={s} type="button" className="ai-starter" onClick={() => send(s)}>
+                <button key={s} type="button" className={styles.starter} onClick={() => send(s)}>
                   {s}
                 </button>
               ))}
@@ -125,13 +127,13 @@ export default function AiTutor({
           </div>
         ) : (
           messages.map((m, i) => (
-            <div key={i} className={`ai-msg ${m.role}`}>
+            <div key={i} className={`${styles.msg} ${styles[m.role]}`}>
               {m.role === "assistant" && m.content === "" ? (
-                <span className="ai-thinking" aria-label="Thinking">
+                <span className={ai.thinking} aria-label="Thinking">
                   <i /><i /><i />
                 </span>
               ) : m.role === "user" ? (
-                <p className="ai-p">{m.content}</p>
+                <p className={ai.p}>{m.content}</p>
               ) : (
                 renderAiMarkdown(m.content)
               )}
@@ -140,7 +142,7 @@ export default function AiTutor({
         )}
       </div>
 
-      <form className="ai-composer" onSubmit={onSubmit}>
+      <form className={styles.composer} onSubmit={onSubmit}>
         <label htmlFor="ai-tutor-question" className="sl-visually-hidden">Ask the AI tutor a question</label>
         <textarea
           id="ai-tutor-question"
@@ -150,10 +152,10 @@ export default function AiTutor({
           onKeyDown={onKeyDown}
           rows={1}
           placeholder={streaming ? "Replying…" : "Ask a question…"}
-          className="ai-input"
+          className={styles.input}
           disabled={streaming}
         />
-        <button type="submit" className="ai-send" disabled={streaming || !input.trim()}>
+        <button type="submit" className={styles.send} disabled={streaming || !input.trim()}>
           Send
         </button>
       </form>

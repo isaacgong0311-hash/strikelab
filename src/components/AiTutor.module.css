@@ -1,0 +1,118 @@
+/* AI tutor panel in the lesson exercise area. Moved from globals.css (.ai-*)
+   unchanged. Dot, close button, dots and reply text: aiText.module.css. */
+.root {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  background: var(--paper-2);
+  overflow: hidden;
+  max-height: 460px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-3);
+  flex-shrink: 0;
+}
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.thread {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 120px;
+}
+
+/* Empty state — starters beat a blank input box for a stuck student. */
+.emptyLead {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  margin-bottom: 12px;
+}
+.starters { display: flex; flex-wrap: wrap; gap: 7px; }
+.starter {
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 12px;
+  padding: 7px 12px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--line-2);
+  background: var(--paper-2);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: border-color .12s, color .12s, background .12s;
+}
+.starter:hover {
+  border-color: var(--grass);
+  color: var(--grass);
+  background: var(--grass-tint);
+}
+
+.msg { font-size: 13.5px; line-height: 1.65; }
+.msg.user {
+  align-self: flex-end;
+  max-width: 85%;
+  background: var(--grass-tint);
+  border: 1px solid rgba(20,112,56,0.18);
+  color: var(--ink);
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+}
+.msg.assistant { color: var(--ink-2); max-width: 100%; }
+.msg.assistant strong { color: var(--ink); font-weight: 700; }
+
+.composer {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid var(--line);
+  background: var(--paper-3);
+  flex-shrink: 0;
+}
+.input {
+  flex: 1;
+  resize: none;
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-2);
+  background: var(--paper-2);
+  color: var(--ink);
+  outline: none;
+  transition: border-color .12s;
+  max-height: 110px;
+}
+.input:focus { border-color: var(--grass); }
+.input:disabled { opacity: .6; }
+.send {
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--grass);
+  color: #fff;
+  cursor: pointer;
+  transition: background var(--sl-motion-fast) var(--sl-ease);
+}
+.send:hover:not(:disabled) { background: var(--grass-d); }
+.send:disabled { opacity: .45; cursor: default; background: var(--line-2); }
