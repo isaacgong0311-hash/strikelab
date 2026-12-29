@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 // Chromebook got a hamburger and no links. These widths are where laptops and
 // school Chromebooks actually sit.
 const WIDTHS = [1024, 1100, 1280, 1366, 1440];
-const VISITOR_LINKS = ["Seasons", "Lessons", "Market Lab", "For clubs", "For parents"];
+const VISITOR_LINKS = ["Play", "More games", "Lessons", "Seasons", "For clubs"];
 
 /** A student with some progress sees the widest bar: streak and XP pills as well. */
 async function withProgress(page: Page) {
@@ -29,13 +29,13 @@ for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/");
     const nav = page.getByRole("navigation", { name: "Primary navigation" });
-    for (const name of VISITOR_LINKS) await expect(nav.getByRole("link", { name })).toBeVisible();
+    for (const name of VISITOR_LINKS) await expect(nav.getByRole("link", { name, exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Open menu" })).toBeHidden();
     await expectBarFits(page);
 
     await withProgress(page);
     await page.goto("/lessons");
-    for (const name of VISITOR_LINKS) await expect(nav.getByRole("link", { name })).toBeVisible();
+    for (const name of VISITOR_LINKS) await expect(nav.getByRole("link", { name, exact: true })).toBeVisible();
     await expectBarFits(page);
   });
 }
@@ -49,16 +49,16 @@ for (const width of [768, 1000]) {
     await expectBarFits(page);
     await page.getByRole("button", { name: "Open menu" }).click();
     const menu = page.getByRole("dialog", { name: "Mobile navigation" });
-    for (const name of VISITOR_LINKS) await expect(menu.getByRole("link", { name })).toBeVisible();
+    for (const name of VISITOR_LINKS) await expect(menu.getByRole("link", { name, exact: true })).toBeVisible();
   });
 }
 
-test("the header button opens the practice round, which needs no account", async ({ page }) => {
+test("the header button opens the daily game, which needs no account", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
-  const cta = page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: /Try a practice round/ });
-  await expect(cta).toHaveAttribute("href", /\/seasons\/practice\?src=nav/);
+  const cta = page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Play today's five" });
+  await expect(cta).toHaveAttribute("href", "/play");
   await cta.click();
-  await expect(page).toHaveURL(/\/seasons\/practice/);
-  await expect(page.getByRole("heading", { level: 1, name: /Try a season challenge/ })).toBeVisible();
+  await expect(page).toHaveURL(/\/play$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Ballpark" })).toBeVisible();
 });

@@ -47,12 +47,7 @@ test("the pilot page previews the scorecard and the invite message, labelled as 
 
 test("the homepage gives leaders their own door and doesn't promise zero prep", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("link", { name: "Bring your club" }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "Bring it to your club or class" })).toHaveAttribute("href", /\/clubs\?src=home/);
   await expect(page.getByText(/No prep\./)).toHaveCount(0);
   await expect(page.getByText(/Zero prep/)).toHaveCount(0);
-  // The loop (train, compete, prove) leads; the club section follows it.
-  const loop = await page.locator("#home-loop").boundingBox();
-  const clubs = await page.locator("#home-clubs").boundingBox();
-  expect(loop && clubs && loop.y < clubs.y).toBe(true);
-  await expect(page.getByRole("link", { name: "Set up your club" })).toHaveAttribute("href", /\/pilot\?src=home-clubs/);
 });

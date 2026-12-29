@@ -12,4 +12,4 @@ export const SITE_URL = "https://strikelab.dev";
 
 export const SITE_NAME = "StrikeLab";
 export const SITE_DESCRIPTION =
-  "Learn quant finance, then prove it: high-school students price options, code the Greeks and backtest strategies in real Python in the browser, then compete in free seasons of timed challenges and earn a record they can show. Free for students.";
+  "A free daily number-guessing game that trains you to think like a trader: five quick guesses, a bet on each, and a score to beat. Free lessons and coding challenges for students who want to go further.";

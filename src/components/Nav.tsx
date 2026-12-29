@@ -17,7 +17,7 @@ const PRIMARY: NavItem[] = [
   { href: "/lessons",     label: "Lessons" },
   { href: "/train",       label: "Train" },
   { href: "/lab",         label: "Market Lab" },
-  { href: "/playground",  label: "Playground" },
+  { href: "/play",        label: "Play" },
   { href: "/seasons",     label: "Seasons" },
 ];
 
@@ -36,16 +36,14 @@ const TEACHER: NavItem[] = [
   { href: "/dashboard", label: "Dashboard" },
 ];
 
-// Signed-out visitors: seasons first (proving-ground direction, PLAN.md
-// 2026-10-16), then the training surfaces, then one door each for club
-// leaders and parents. Pricing and the demo stay in the footer and on /clubs.
+// Signed-out visitors: the daily game first, then more games, then the
+// deeper surfaces. Market Lab, parents and pricing are in the footer.
 const VISITOR: NavItem[] = [
-  { href: "/seasons",    label: "Seasons" },
+  { href: "/play",       label: "Play" },
+  { href: "/train",      label: "More games" },
   { href: "/lessons",    label: "Lessons" },
-  { href: "/train",      label: "Train" },
-  { href: "/lab",        label: "Market Lab" },
+  { href: "/seasons",    label: "Seasons" },
   { href: "/clubs",      label: "For clubs" },
-  { href: "/intensive",  label: "For parents" },
 ];
 
 // The season announcement shows only on these marketing pages, never in a
@@ -315,7 +313,7 @@ export default function Nav() {
                   <ActionLink href="/sign-in" variant="ghost" size="sm">Sign in</ActionLink>
                 </span>
                 <span className={styles.cta}>
-                  <ActionLink href="/seasons/practice?src=nav" size="sm">Try a practice round</ActionLink>
+                  <ActionLink href="/play" size="sm">Play today&apos;s five</ActionLink>
                 </span>
               </>
             )}
