@@ -20,6 +20,7 @@ test("a plain sign-up is unchanged and leaves the account type to the visitor", 
 
 test("the season page's sign-up button carries the visitor into the season flow", async ({ page }) => {
   await page.goto("/seasons");
-  const join = page.getByRole("main").getByRole("link", { name: "Create a free account to play" });
+  // The label drops "to play" once the season ends; the link must work either way.
+  const join = page.getByRole("main").getByRole("link", { name: /^Create a free account( to play)?$/ });
   await expect(join).toHaveAttribute("href", "/sign-up?next=%2Fseasons");
 });
