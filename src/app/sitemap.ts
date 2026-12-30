@@ -22,7 +22,8 @@ const STATIC_PAGES: {
 }[] = [
   { path: "/lab", updated: "2026-10-21", priority: 0.9, freq: "monthly" },
   { path: "/start", updated: "2026-10-21", priority: 0.8, freq: "monthly" },
-  { path: "/", updated: "2026-12-29", priority: 1.0, freq: "daily" },
+  { path: "/", updated: "2026-12-30", priority: 1.0, freq: "weekly" },
+  { path: "/amc8", updated: "2026-12-30", priority: 0.9, freq: "weekly" },
   { path: "/play", updated: "2026-12-29", priority: 0.9, freq: "daily" },
   { path: "/train", updated: "2026-11-29", priority: 0.9, freq: "weekly" },
   { path: "/train/sprint", updated: "2026-11-29", priority: 0.7, freq: "monthly" },

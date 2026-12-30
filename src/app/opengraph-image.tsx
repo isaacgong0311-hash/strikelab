@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { SITE_URL } from "@/lib/site";
 
-export const alt = "StrikeLab: how good is your gut?";
+export const alt = "StrikeLab: where did your AMC 8 points go?";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -42,11 +42,11 @@ export default function OpengraphImage() {
               letterSpacing: "-0.02em",
             }}
           >
-            How good is your gut?
+            Where did your points go?
           </div>
           <div style={{ fontSize: 30, color: "#9bbfae", maxWidth: 900 }}>
-            Five quick guesses a day. Name a number, then bet on how close you
-            are. Free, no account.
+            Sort the misses on your AMC 8 practice test and get a plan up to test
+            day. Free, no account.
           </div>
         </div>
 

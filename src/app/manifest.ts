@@ -2,12 +2,12 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "StrikeLab: daily guessing game",
+    name: "StrikeLab: AMC 8 practice-test review",
     short_name: "StrikeLab",
     description:
-      "Five quick number guesses a day, and the trading ideas behind them. Free.",
+      "Find out where your AMC 8 practice-test points went, and get a plan up to test day. Free.",
     id: "/",
-    start_url: "/play",
+    start_url: "/amc8",
     scope: "/",
     display: "standalone",
     orientation: "portrait",

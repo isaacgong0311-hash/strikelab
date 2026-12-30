@@ -1,0 +1,9 @@
+.page { box-sizing: border-box; width: min(100%, 40rem); margin: 0 auto; padding: clamp(1.25rem, 4vw, 2.5rem) 16px 4rem; color: var(--sl-text); }
+.title { margin: 0; font: 800 clamp(1.875rem, 5.5vw, 2.75rem)/1.05 var(--sl-font-display); letter-spacing: -0.035em; text-wrap: balance; }
+.lede { margin: 0.5rem 0 1.25rem; color: var(--sl-text-muted); font-size: 1.0625rem; line-height: 1.5; }
+.notes { margin-top: 2.5rem; }
+.notes h2 { margin: 0 0 0.75rem; font: 800 1.375rem/1.2 var(--sl-font-display); letter-spacing: -0.02em; }
+.notes dl { margin: 0; }
+.notes dt { padding-top: 0.875rem; border-top: 1px solid var(--sl-border); font-weight: 700; }
+.notes dd { margin: 0.25rem 0 0.875rem; color: var(--sl-text-muted); line-height: 1.55; }
+.fine { color: var(--sl-text-muted); font-size: 0.875rem; line-height: 1.5; }

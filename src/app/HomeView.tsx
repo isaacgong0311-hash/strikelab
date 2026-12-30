@@ -1,10 +1,9 @@
 import Link from "next/link";
-import Ballpark from "@/components/ballpark/Ballpark";
+import TestReview from "@/components/amc8/TestReview";
 import LearningNextStep from "@/components/LearningNextStep";
 import { MarketTeaser, PuzzleTeaser, SprintTeaser } from "@/components/train/Teasers";
 import train from "@/components/train/train.module.css";
-import { BETS } from "@/lib/ballpark/game";
-import { dayNumberFor } from "@/lib/ballpark/questions";
+import { TEST_WINDOW } from "@/lib/amc8/review";
 import { TRACKS } from "@/lib/tracks";
 import home from "./home.module.css";
 
@@ -16,29 +15,33 @@ const GAMES = [
 ];
 
 /**
- * The homepage is the game: today's first question is on screen before any
- * explanation, with no account. More games, lessons and clubs sit below it.
+ * The homepage is the tool: a student who just took an AMC 8 practice test can
+ * mark their misses before reading anything. Games, lessons and clubs sit below.
  */
 export default function HomeView() {
+  const today = new Date().toISOString().slice(0, 10);
   return (
     <div className={home.page}>
       <section className={`${home.wrap} ${home.hero}`} aria-labelledby="home-title">
         <div className={home.intro}>
-          <h1 id="home-title" className={home.headline}>How good is your gut?</h1>
-          <p className={home.lede}>Five quick guesses a day. Name a number, then bet on how close you are.</p>
-          <ul className={home.rules} aria-label="How scoring works">
-            {BETS.map((b) => <li key={b.id}><span>{b.label}</span><strong>{b.points}</strong></li>)}
-            <li><span>Miss your bet</span><strong>0</strong></li>
+          <h1 id="home-title" className={home.headline}>Where did your points go?</h1>
+          <p className={home.lede}>Just took an AMC 8 practice test? Sort your misses and get a study plan up to test day.</p>
+          <ul className={home.rules} aria-label="What you get">
+            <li><span>The points you already knew how to get</span></li>
+            <li><span>The topics to learn first</span></li>
+            <li><span>A dated plan, ending the day before</span></li>
           </ul>
-          <p className={home.fine}>Free, no account. Everyone gets the same five.</p>
+          <p className={home.fine}>
+            Free, no account.{today <= TEST_WINDOW.last ? " This year's AMC 8 is January 21 to 27." : ""}
+          </p>
           <LearningNextStep />
         </div>
-        <Ballpark serverDay={dayNumberFor(new Date().toISOString().slice(0, 10))} />
+        <TestReview />
       </section>
 
       <section className={home.band} aria-labelledby="home-games">
         <div className={home.wrap}>
-          <h2 id="home-games" className={home.h2}>Got more than two minutes?</h2>
+          <h2 id="home-games" className={home.h2}>Keep your mental math sharp</h2>
           <ul className={train.drills}>
             {GAMES.map((g) => (
               <li key={g.href} className={train.drill}>
@@ -56,20 +59,20 @@ export default function HomeView() {
 
       <section className={`${home.wrap} ${home.deeper}`} aria-labelledby="home-deeper">
         <div>
-          <h2 id="home-deeper" className={home.h2}>This is how traders think.</h2>
+          <h2 id="home-deeper" className={home.h2}>More from StrikeLab</h2>
           <p className={home.body}>
-            Make a fast estimate, decide how sure you are, and size the bet to match. If you like the game, there&apos;s a
-            whole field built on it.
+            Free games, lessons and challenges for students who like hard problems.
           </p>
         </div>
         <ul className={home.doors}>
-          <li><Link href="/lessons?src=home">Learn the finance behind it</Link><span>{TOTAL_LESSONS} free lessons, with Python in your browser</span></li>
+          <li><Link href="/play">Ballpark</Link><span>Five quick number guesses a day, and a score to send a friend</span></li>
+          <li><Link href="/lessons?src=home">Quant finance lessons</Link><span>{TOTAL_LESSONS} free lessons, with Python in your browser</span></li>
           <li><Link href="/seasons?src=home">Seasons</Link><span>Timed coding challenges, ranked under a handle</span></li>
           <li><Link href="/clubs?src=home">Bring it to your club or class</Link><span>Free invite link and meeting plans</span></li>
         </ul>
       </section>
       <p className={`${home.wrap} ${home.trust}`}>
-        Your Ballpark scores stay on your device. No ads, no data sales. <Link href="/trust">How StrikeLab handles student data</Link>
+        Your test review and game scores stay on your device. No ads, no data sales. StrikeLab isn&apos;t affiliated with the MAA, which runs the AMC 8. <Link href="/trust">How StrikeLab handles student data</Link>
       </p>
     </div>
   );
