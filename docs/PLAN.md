@@ -1,9 +1,13 @@
 # StrikeLab: the plan on one page
 
-**Updated:** 2026-12-06. **This page wins** over the older plans in `docs/superpowers/plans/` on what to do next. They still hold the detail: metric definitions (`docs/gtm/metric-glossary.md`), proof thresholds (the company-design spec), the build queue (mega plan §7).
+**Updated:** 2026-12-30. **This page wins** over the older plans in `docs/superpowers/plans/` on what to do next. They still hold the detail: metric definitions (`docs/gtm/metric-glossary.md`), proof thresholds (the company-design spec), the build queue (mega plan §7).
 
 ## Where we are
-**Direction (2026-12-29, Isaac): the front door is a daily game.** Isaac asked for a new premise that is easier to get users with. Ballpark (`/` and `/play`, code in `src/lib/ballpark`) is five number guesses a day with a bet on each: no account, the same five for everyone, and a challenge link after every round. Lessons, seasons and clubs stay live behind it. The paragraph below describes the direction it replaces at the front of the site.
+**Direction (2026-12-30, Isaac asked for a pivot; the pick below is the agent's proposal until he confirms it): help students get their lost points back on the AMC 8.** A student marks what they missed on a practice test, says why, and gets a dated plan up to test day (`/` and `/amc8`, code in `src/lib/amc8`). Why this: families already pay for contest prep, Isaac has been the student, and the test is Jan 21 to 27. Reasons, prices seen and rejected ideas: `docs/gtm/decision-log.md`, 2026-12-30.
+
+**The test, and when to stop.** By Jan 20: 10 students review a real practice test while Isaac watches, and 3 parents pay for a person to go through one test with their child. If fewer than 5 of the 10 come back with a second test, the plan isn't useful; fix that before promoting it. If 0 of 10 parents asked will pay, parents of AMC 8 students aren't the buyer. Asking parents, setting a price and taking money are Isaac's.
+
+**Direction (2026-12-29, Isaac): the front door is a daily game.** Isaac asked for a new premise that is easier to get users with. Ballpark (`/` and `/play`, code in `src/lib/ballpark`) is five number guesses a day with a bet on each: no account, the same five for everyone, and a challenge link after every round. Lessons, seasons and clubs stay live behind it. Ballpark is now a side game.
 
 **Direction (2026-10-16): StrikeLab is a proving ground.** Free four-week seasons of timed challenges, a defended capstone and a verified record; parents pay for a January intensive; sponsors fund seasons later; clubs are chapters. Spec: `docs/superpowers/specs/2026-10-16-strikelab-proving-ground-design.md`. Build plan for the Oct 31 milestone: `docs/superpowers/plans/2026-10-16-seasons-and-waitlist.md` (built: `/seasons`, timed attempts, handles, leaderboards, `/intensive` waitlist).
 

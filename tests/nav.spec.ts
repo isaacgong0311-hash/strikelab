@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 // Chromebook got a hamburger and no links. These widths are where laptops and
 // school Chromebooks actually sit.
 const WIDTHS = [1024, 1100, 1280, 1366, 1440];
-const VISITOR_LINKS = ["Play", "More games", "Lessons", "Seasons", "For clubs"];
+const VISITOR_LINKS = ["AMC 8", "Play", "More games", "Lessons", "Seasons", "For clubs"];
 
 /** A student with some progress sees the widest bar: streak and XP pills as well. */
 async function withProgress(page: Page) {
@@ -53,12 +53,12 @@ for (const width of [768, 1000]) {
   });
 }
 
-test("the header button opens the daily game, which needs no account", async ({ page }) => {
+test("the header button opens the test review, which needs no account", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
-  const cta = page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Play today's five" });
-  await expect(cta).toHaveAttribute("href", "/play");
+  const cta = page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Review a test" });
+  await expect(cta).toHaveAttribute("href", "/amc8");
   await cta.click();
-  await expect(page).toHaveURL(/\/play$/);
-  await expect(page.getByRole("heading", { level: 1, name: "Ballpark" })).toBeVisible();
+  await expect(page).toHaveURL(/\/amc8$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Where did your points go?" })).toBeVisible();
 });

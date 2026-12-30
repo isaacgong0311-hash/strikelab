@@ -20,6 +20,7 @@ const NAV_GROUPS: { title: string; links: FooterLink[] }[] = [
   {
     title: "Product",
     links: [
+      { href: "/amc8",       label: "AMC 8 test review" },
       { href: "/play",       label: "Play today's five" },
       { href: "/train",      label: "More games" },
       { href: "/lessons",    label: "Lessons" },
@@ -82,8 +83,8 @@ export default function Footer() {
               </span>
             </Link>
             <p className={styles.blurb}>
-              Five quick guesses a day, and the trading ideas behind them.
-              Free, no account needed to play.
+              Find out where your practice-test points went, and get them back.
+              Free, no account needed.
             </p>
           </div>
 

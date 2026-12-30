@@ -12,4 +12,4 @@ export const SITE_URL = "https://strikelab.dev";
 
 export const SITE_NAME = "StrikeLab";
 export const SITE_DESCRIPTION =
-  "A free daily number-guessing game that trains you to think like a trader: five quick guesses, a bet on each, and a score to beat. Free lessons and coding challenges for students who want to go further.";
+  "A free AMC 8 practice-test review: mark the problems you missed, say what happened, and get a dated study plan up to test day. No account needed.";

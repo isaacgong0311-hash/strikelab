@@ -10,10 +10,10 @@ async function answer(page: Page, guess: number, bet: RegExp) {
 }
 
 for (const width of [375, 1280]) {
-  test(`a visitor plays the whole daily game from the homepage at ${width}px`, async ({ page }, info) => {
+  test(`a visitor plays the whole daily game at ${width}px`, async ({ page }, info) => {
     await page.setViewportSize({ width, height: 760 });
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/");
+    await page.goto("/play");
     await ready(page);
     const day = await page.evaluate(() => {
       const d = new Date();

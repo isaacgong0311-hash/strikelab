@@ -36,9 +36,10 @@ const TEACHER: NavItem[] = [
   { href: "/dashboard", label: "Dashboard" },
 ];
 
-// Signed-out visitors: the daily game first, then more games, then the
+// Signed-out visitors: the test review first, then the games, then the
 // deeper surfaces. Market Lab, parents and pricing are in the footer.
 const VISITOR: NavItem[] = [
+  { href: "/amc8",       label: "AMC 8" },
   { href: "/play",       label: "Play" },
   { href: "/train",      label: "More games" },
   { href: "/lessons",    label: "Lessons" },
@@ -313,7 +314,7 @@ export default function Nav() {
                   <ActionLink href="/sign-in" variant="ghost" size="sm">Sign in</ActionLink>
                 </span>
                 <span className={styles.cta}>
-                  <ActionLink href="/play" size="sm">Play today&apos;s five</ActionLink>
+                  <ActionLink href="/amc8" size="sm">Review a test</ActionLink>
                 </span>
               </>
             )}
