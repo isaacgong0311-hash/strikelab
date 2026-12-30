@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { SITE_URL } from "@/lib/site";
 
-export const alt = "StrikeLab: learn quant finance, then prove it";
+export const alt = "StrikeLab: how good is your gut?";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -42,11 +42,11 @@ export default function OpengraphImage() {
               letterSpacing: "-0.02em",
             }}
           >
-            Learn quant finance. Then prove it.
+            How good is your gut?
           </div>
           <div style={{ fontSize: 30, color: "#9bbfae", maxWidth: 900 }}>
-            Price options, code the Greeks and backtest strategies in Python,
-            in your browser. Free for students; a six-week lab for clubs.
+            Five quick guesses a day. Name a number, then bet on how close you
+            are. Free, no account.
           </div>
         </div>
 

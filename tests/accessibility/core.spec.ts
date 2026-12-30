@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 
 const PUBLIC_ROUTES = [
   "/",
+  "/play",
   "/lessons",
   "/lesson/inv-1",
   "/playground",

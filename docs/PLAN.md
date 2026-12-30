@@ -3,6 +3,8 @@
 **Updated:** 2026-12-06. **This page wins** over the older plans in `docs/superpowers/plans/` on what to do next. They still hold the detail: metric definitions (`docs/gtm/metric-glossary.md`), proof thresholds (the company-design spec), the build queue (mega plan §7).
 
 ## Where we are
+**Direction (2026-12-29, Isaac): the front door is a daily game.** Isaac asked for a new premise that is easier to get users with. Ballpark (`/` and `/play`, code in `src/lib/ballpark`) is five number guesses a day with a bet on each: no account, the same five for everyone, and a challenge link after every round. Lessons, seasons and clubs stay live behind it. The paragraph below describes the direction it replaces at the front of the site.
+
 **Direction (2026-10-16): StrikeLab is a proving ground.** Free four-week seasons of timed challenges, a defended capstone and a verified record; parents pay for a January intensive; sponsors fund seasons later; clubs are chapters. Spec: `docs/superpowers/specs/2026-10-16-strikelab-proving-ground-design.md`. Build plan for the Oct 31 milestone: `docs/superpowers/plans/2026-10-16-seasons-and-waitlist.md` (built: `/seasons`, timed attempts, handles, leaderboards, `/intensive` waitlist).
 
 ## Now (Dec 6): Season 1 is live, Nov 30 to Dec 20

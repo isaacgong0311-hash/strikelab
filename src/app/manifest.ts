@@ -2,12 +2,12 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "StrikeLab — Learn Options Pricing",
+    name: "StrikeLab: daily guessing game",
     short_name: "StrikeLab",
     description:
-      "Learn Black-Scholes, the Greeks, and options pricing by building a real pricing engine in your browser. Free for high schoolers.",
+      "Five quick number guesses a day, and the trading ideas behind them. Free.",
     id: "/",
-    start_url: "/dashboard",
+    start_url: "/play",
     scope: "/",
     display: "standalone",
     orientation: "portrait",

@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import HomeView from "./HomeView";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
-import { TRACKS } from "@/lib/tracks";
 
-const TOTAL_LESSONS = TRACKS.reduce((n, t) => n + t.lessons.length, 0);
-
-const TITLE = "StrikeLab: learn quant finance, then prove it";
+const TITLE = "StrikeLab: how good is your gut?";
 const DESCRIPTION =
-  `Free for high schoolers: ${TOTAL_LESSONS} hands-on lessons with real Python in your browser, then weekly timed quant challenges ranked under a handle, and a record you can show. Clubs play free too.`;
+  "Five quick number guesses a day, the same for everyone. Guess, bet on how close you are, and challenge a friend. Free, no account.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -24,8 +21,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
-// The hero's season status ("opens in N days", "is live") is relative to today; without this the
-// page is built once and the count drifts.
+// Today's questions are on the page; without this the first paint would show the day it was built.
 export const revalidate = 3600;
 
 export default function Page() {

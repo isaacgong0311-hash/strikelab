@@ -20,8 +20,9 @@ const NAV_GROUPS: { title: string; links: FooterLink[] }[] = [
   {
     title: "Product",
     links: [
+      { href: "/play",       label: "Play today's five" },
+      { href: "/train",      label: "More games" },
       { href: "/lessons",    label: "Lessons" },
-      { href: "/train",      label: "Train" },
       { href: "/lab",        label: "Market Lab" },
       { href: "/playground", label: "Playground" },
       { href: "/seasons",    label: "Seasons" },
@@ -81,8 +82,8 @@ export default function Footer() {
               </span>
             </Link>
             <p className={styles.blurb}>
-              Learn quant finance, then prove it: lessons, real Python and free
-              seasons of timed challenges. Free for students.
+              Five quick guesses a day, and the trading ideas behind them.
+              Free, no account needed to play.
             </p>
           </div>
 
