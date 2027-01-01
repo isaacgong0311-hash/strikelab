@@ -1,0 +1,57 @@
+/* Shared by every AI surface: rendered replies (AiMarkdown), the title dot,
+   the close button and the loading dots. Moved from globals.css (.ai-*) unchanged.
+   Code gets its slashed zero from the global `code, pre` rule there. */
+.dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--grass);
+}
+.close {
+  border: 0; background: none; cursor: pointer;
+  color: var(--ink-3); font-size: 13px; line-height: 1;
+  padding: 4px 6px; border-radius: var(--r-xs);
+  transition: color .12s, background .12s;
+}
+.close:hover { color: var(--ink); background: var(--bg2); }
+
+.p { margin: 0; }
+.li { margin: 0 0 0 14px; text-indent: -14px; }
+.gap { height: 7px; }
+
+.inline {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xs);
+  padding: 1px 5px;
+  color: var(--coral);
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.55;
+  background: var(--night);
+  color: #e6edf3;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  overflow-x: auto;
+  margin: 7px 0;
+}
+.code code { font-family: inherit; }
+
+/* Three-dot thinking indicator */
+.thinking { display: inline-flex; gap: 4px; align-items: center; padding: 4px 0; }
+.thinking i {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--ink-3);
+  animation: bounce 1.1s ease-in-out infinite;
+}
+.thinking i:nth-child(2) { animation-delay: .15s; }
+.thinking i:nth-child(3) { animation-delay: .3s; }
+@keyframes bounce {
+  0%, 70%, 100% { opacity: .3; transform: translateY(0); }
+  35%           { opacity: 1;  transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thinking i { animation: none; opacity: .6; }
+}

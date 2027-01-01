@@ -1,0 +1,49 @@
+/* "Explain this" chip and panel over selected lesson prose. Moved from globals.css
+   (.explain-*) unchanged. */
+.chip {
+  position: absolute;
+  transform: translateX(-50%);
+  z-index: 60;
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-weight: 600; font-size: 12px;
+  padding: 7px 14px;
+  border: 0; border-radius: var(--r-full);
+  background: var(--ink); color: var(--paper);
+  cursor: pointer;
+  box-shadow: var(--sl-shadow-1);
+  animation: chip-in 140ms ease-out;
+}
+.chip:hover { filter: brightness(1.15); }
+@keyframes chip-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(4px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) { .chip { animation: none; } }
+
+.panel {
+  position: absolute;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: min(420px, calc(100vw - 32px));
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  background: var(--paper-2);
+  box-shadow: var(--sl-shadow-2);
+  overflow: hidden;
+}
+.head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-3);
+}
+.quote {
+  font-size: 12px; line-height: 1.45; color: var(--ink-3);
+  font-style: italic;
+}
+.body {
+  padding: 13px;
+  font-size: 13.5px; line-height: 1.65; color: var(--ink-2);
+  max-height: 320px; overflow-y: auto;
+}
+.body strong { color: var(--ink); font-weight: 700; }

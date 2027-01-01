@@ -1,0 +1,57 @@
+/* "Review my solution". Moved from globals.css (.ai-review-*) unchanged. */
+/* Offered after tests pass — opt-in, so a win isn't immediately critiqued. */
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 0 14px 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  background: var(--paper-3);
+}
+.ctaText { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+.ctaText strong { color: var(--ink); }
+.btn {
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-weight: 700; font-size: 13px;
+  padding: 9px 16px;
+  border: 0; border-radius: var(--r-sm);
+  background: var(--grass); color: #fff; cursor: pointer;
+  transition: background var(--sl-motion-fast) var(--sl-ease);
+  white-space: nowrap;
+}
+.btn:hover { background: var(--grass-d); }
+
+.root {
+  margin: 0 14px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  background: var(--paper-2);
+  overflow: hidden;
+}
+.head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-3);
+}
+.title {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2);
+}
+.again {
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--ink-3); background: none; border: 0; cursor: pointer;
+  padding: 3px 7px; border-radius: var(--r-xs);
+  transition: color .12s, background .12s;
+}
+.again:hover { color: var(--ink); background: var(--bg2); }
+.body {
+  padding: 14px;
+  font-size: 13.5px; line-height: 1.65; color: var(--ink-2);
+}
+.body strong { color: var(--ink); font-weight: 700; }

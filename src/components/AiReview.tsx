@@ -1,6 +1,8 @@
 "use client";
 import { useState, useCallback } from "react";
 import { renderAiMarkdown, streamInto } from "./AiMarkdown";
+import ai from "./aiText.module.css";
+import styles from "./AiReview.module.css";
 
 /**
  * "Review my solution" — offered only once the tests pass.
@@ -29,12 +31,12 @@ export default function AiReview({ lessonId, code }: { lessonId: string; code: s
 
   if (state === "idle") {
     return (
-      <div className="ai-review-cta">
-        <div className="ai-review-cta-text">
+      <div className={styles.cta}>
+        <div className={styles.ctaText}>
           <strong>Nice — that passes.</strong> Want it reviewed? Correct isn&apos;t the same as
           idiomatic.
         </div>
-        <button type="button" className="ai-review-btn" onClick={run}>
+        <button type="button" className={styles.btn} onClick={run}>
           Review my solution
         </button>
       </div>
@@ -42,23 +44,23 @@ export default function AiReview({ lessonId, code }: { lessonId: string; code: s
   }
 
   return (
-    <section className="ai-review" aria-labelledby="ai-review-title">
-      <div className="ai-review-head">
-        <h3 id="ai-review-title" className="ai-review-title">
-          <span className="ai-dot" aria-hidden="true" />
+    <section className={styles.root} aria-labelledby="ai-review-title">
+      <div className={styles.head}>
+        <h3 id="ai-review-title" className={styles.title}>
+          <span className={ai.dot} aria-hidden="true" />
           Code review
         </h3>
         {state === "done" && (
-          <button type="button" className="ai-review-again" onClick={run}>
+          <button type="button" className={styles.again} onClick={run}>
             Re-run
           </button>
         )}
       </div>
-      <div className="ai-review-body" aria-busy={state === "loading"}>
+      <div className={styles.body} aria-busy={state === "loading"}>
         {review ? (
           renderAiMarkdown(review)
         ) : (
-          <span className="ai-thinking" aria-label="Reviewing">
+          <span className={ai.thinking} aria-label="Reviewing">
             <i /><i /><i />
           </span>
         )}

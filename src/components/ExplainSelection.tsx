@@ -1,6 +1,8 @@
 "use client";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { renderAiMarkdown, streamInto } from "./AiMarkdown";
+import ai from "./aiText.module.css";
+import styles from "./ExplainSelection.module.css";
 
 /**
  * Select any passage in the lesson prose to get it re-explained.
@@ -89,7 +91,7 @@ export default function ExplainSelection({ lessonId }: { lessonId: string }) {
       {!open && (
         <button
           type="button"
-          className="explain-chip"
+          className={styles.chip}
           style={{ left, top: anchor.y - 42 }}
           onClick={explain}
         >
@@ -98,21 +100,21 @@ export default function ExplainSelection({ lessonId }: { lessonId: string }) {
       )}
 
       {open && (
-        <div className="explain-panel" style={{ left, top: anchor.y - 12 }} ref={panelRef} role="dialog" aria-label="Simplified explanation">
-          <div className="explain-head">
-            <span className="explain-quote">&ldquo;{anchor.text.slice(0, 70)}{anchor.text.length > 70 ? "…" : ""}&rdquo;</span>
+        <div className={styles.panel} style={{ left, top: anchor.y - 12 }} ref={panelRef} role="dialog" aria-label="Simplified explanation">
+          <div className={styles.head}>
+            <span className={styles.quote}>&ldquo;{anchor.text.slice(0, 70)}{anchor.text.length > 70 ? "…" : ""}&rdquo;</span>
             <button
               type="button"
-              className="ai-close"
+              className={ai.close}
               aria-label="Close explanation"
               onClick={() => { setOpen(false); setAnchor(null); }}
             >
               ✕
             </button>
           </div>
-          <div className="explain-body" aria-busy={loading}>
+          <div className={styles.body} aria-busy={loading}>
             {loading && !answer ? (
-              <span className="ai-thinking" aria-label="Thinking"><i /><i /><i /></span>
+              <span className={ai.thinking} aria-label="Thinking"><i /><i /><i /></span>
             ) : (
               renderAiMarkdown(answer)
             )}

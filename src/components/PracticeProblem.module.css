@@ -1,7 +1,7 @@
 /* AI practice problems: offered under a lesson's exercise once its tests pass.
-   Moved from globals.css (.pr-*) unchanged. The loading dots (.ai-thinking)
-   stay global because the AI tutor, code review and explain-a-selection use
-   them too. The output <pre> gets its slashed zero from the global `pre`
+   Moved from globals.css (.pr-*) unchanged. The loading dots come from
+   aiText.module.css, shared with the AI tutor, code review and
+   explain-a-selection. The output <pre> gets its slashed zero from the global `pre`
    rule in globals.css. */
 .cta {
   margin: 0 14px 14px;
