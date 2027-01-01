@@ -1,8 +1,10 @@
 # StrikeLab: the plan on one page
 
-**Updated:** 2026-12-30. **This page wins** over the older plans in `docs/superpowers/plans/` on what to do next. They still hold the detail: metric definitions (`docs/gtm/metric-glossary.md`), proof thresholds (the company-design spec), the build queue (mega plan §7).
+**Updated:** 2026-12-31. **This page wins** over the older plans in `docs/superpowers/plans/` on what to do next. They still hold the detail: metric definitions (`docs/gtm/metric-glossary.md`), proof thresholds (the company-design spec), the build queue (mega plan §7).
 
 ## Where we are
+**Being tried with friends (2026-12-31, Isaac asked for it): One-Off.** A live math game at `/oneoff` (code in `src/lib/oneoff`), reached only by link: not in the menu or search. Everyone makes the same number in a minute, and each idea is worth 100 points split between everyone who had it. No classroom features yet, on purpose. **Test:** play it with 3 groups of friends. If at least 2 groups ask for another game without being prompted, try it on paper or live at a math club; if not, stop. It doesn't replace the AMC 8 direction below unless Isaac says so.
+
 **Direction (2026-12-30, Isaac asked for a pivot; the pick below is the agent's proposal until he confirms it): help students get their lost points back on the AMC 8.** A student marks what they missed on a practice test, says why, and gets a dated plan up to test day (`/` and `/amc8`, code in `src/lib/amc8`). Why this: families already pay for contest prep, Isaac has been the student, and the test is Jan 21 to 27. Reasons, prices seen and rejected ideas: `docs/gtm/decision-log.md`, 2026-12-30.
 
 **The test, and when to stop.** By Jan 20: 10 students review a real practice test while Isaac watches, and 3 parents pay for a person to go through one test with their child. If fewer than 5 of the 10 come back with a second test, the plan isn't useful; fix that before promoting it. If 0 of 10 parents asked will pay, parents of AMC 8 students aren't the buyer. Asking parents, setting a price and taking money are Isaac's.

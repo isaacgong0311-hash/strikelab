@@ -5,6 +5,7 @@ const PUBLIC_ROUTES = [
   "/",
   "/play",
   "/amc8",
+  "/oneoff",
   "/lessons",
   "/lesson/inv-1",
   "/playground",
